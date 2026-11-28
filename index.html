@@ -31,7 +31,7 @@
       <div class="hero-actions">
         <a class="text-link" href="#writing"><span data-fa="رفتن به نوشته‌ها" data-en="Explore the writing">رفتن به نوشته‌ها</span><span aria-hidden="true">↙</span></a>
         <a class="text-link" href="#gallery"><span data-fa="رفتن به عکس‌ها" data-en="Browse photographs">رفتن به عکس‌ها</span><span aria-hidden="true">↙</span></a>
-        <a class="text-link" href="#audio"><span data-fa="رفتن به صوت‌ها" data-en="Listen">رفتن به صوت‌ها</span><span aria-hidden="true">↙</span></a>
+        <a class="text-link" href="#audio"><span data-fa="رفتن به بخش صوت‌ها و ویدیوها" data-en="Audio & video">رفتن به بخش صوت‌ها و ویدیوها</span><span aria-hidden="true">↙</span></a>
         <a class="text-link" href="#about"><span data-fa="درباره‌ی من" data-en="A little about me">درباره‌ی من</span><span aria-hidden="true">↙</span></a>
       </div>
     </section>
@@ -98,7 +98,7 @@
     </section>
 
     <section class="section" id="audio">
-      <div class="section-heading"><div><h2 data-fa="صوت‌ها" data-en="Audio">صوت‌ها</h2></div><span class="muted" data-fa="فایل‌های صوتی" data-en="Audio files">فایل‌های صوتی</span></div>
+      <div class="section-heading"><div><h2 data-fa="صوت‌ها" data-en="Audio">صوت‌ها</h2></div><span class="muted" data-fa="فایل‌های صوتی و ویدئویی" data-en="Audio and video files">فایل‌های صوتی و ویدئویی</span></div>
       <div class="audio-list">
         {% assign audio_files = site.static_files | where_exp: "file", "file.path contains '/audio/'" %}
         {% assign audio_count = 0 %}
