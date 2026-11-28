@@ -37,14 +37,15 @@
         {% assign posts = site.posts %}
         {% if posts.size > 0 %}
           {% for post in posts %}
-            <article class="post-card">
-              <a class="post-card-link" href="{{ post.url | relative_url }}">
-                <div class="post-card-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y/%m/%d" }}</time><span>↙</span></div>
+            <details class="post-card" dir="rtl">
+              <summary class="post-card-summary">
+                <div class="post-card-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y/%m/%d" }}</time><span class="post-toggle-mark" aria-hidden="true">＋</span></div>
                 <h3>{{ post.title }}</h3>
                 {% if post.excerpt %}<p>{{ post.excerpt | strip_html | strip | truncate: 180 }}</p>{% endif %}
-                <span class="post-read-more" data-fa="ادامهٔ نوشته" data-en="Read more">ادامهٔ نوشته</span>
-              </a>
-            </article>
+                <span class="post-read-more" data-fa="نمایش نوشته" data-en="Read post">نمایش نوشته</span>
+              </summary>
+              <div class="inline-post-content" dir="rtl">{{ post.content }}</div>
+            </details>
           {% endfor %}
         {% else %}
           <div class="empty-writing">
