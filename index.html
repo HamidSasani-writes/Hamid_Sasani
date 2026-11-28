@@ -38,7 +38,22 @@
 
     <section class="section" id="writing">
       <div class="section-heading"><div><h2 data-fa="نوشته‌ها" data-en="Writing">نوشته‌ها</h2></div><span class="muted" data-fa="یادداشت‌ها و جستارها" data-en="Notes and essays">یادداشت‌ها و جستارها</span></div>
-      <div class="writing-list" aria-live="polite">
+      <div class="writing-search-wrap">
+        <input
+          class="writing-search"
+          id="writingSearch"
+          type="search"
+          autocomplete="off"
+          aria-label="جست‌وجو در عنوان نوشته‌ها"
+          placeholder="جست‌وجو در عنوان نوشته‌ها..."
+          data-fa-placeholder="جست‌وجو در عنوان نوشته‌ها..."
+          data-en-placeholder="Search post titles..."
+          data-fa=""
+          data-en=""
+        >
+      </div>
+      <p class="writing-search-empty" id="writingSearchEmpty" hidden data-fa="نوشته‌ای با این عنوان پیدا نشد." data-en="No posts found with that title.">نوشته‌ای با این عنوان پیدا نشد.</p>
+      <div class="writing-list" id="writingList" aria-live="polite">
         {% assign posts = site.posts %}
         {% if posts.size > 0 %}
           {% for post in posts %}
@@ -126,5 +141,33 @@
 
   <footer><span>© <span id="year"></span></span><span data-fa="نوشته‌ها، عکس‌ها و صوت‌ها" data-en="Words, images, and sound">نوشته‌ها، عکس‌ها و صوت‌ها</span><a href="#home">↑</a></footer>
   <script src="{{ '/script.js' | relative_url }}"></script>
+  <script>
+    (function () {
+      const input = document.getElementById('writingSearch');
+      const list = document.getElementById('writingList');
+      const empty = document.getElementById('writingSearchEmpty');
+      if (!input || !list) return;
+
+      const cards = Array.from(list.querySelectorAll('.post-card'));
+      const normalize = (value) => value
+        .toLocaleLowerCase()
+        .replace(/[ي]/g, 'ی')
+        .replace(/[ك]/g, 'ک')
+        .replace(/[ً-ٰٟـ]/g, '')
+        .trim();
+
+      input.addEventListener('input', function () {
+        const query = normalize(input.value);
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const title = card.querySelector('h3');
+          const matches = !query || (title && normalize(title.textContent).includes(query));
+          card.hidden = !matches;
+          if (matches) visibleCount++;
+        });
+        if (empty) empty.hidden = visibleCount !== 0 || cards.length === 0;
+      });
+    })();
+  </script>
 </body>
 </html>

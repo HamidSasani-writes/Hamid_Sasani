@@ -158,3 +158,13 @@ body.en .hero h1 { font-family: "DM Sans", "Vazirmatn", sans-serif; }
 /* Contrast adjustment limited strictly to the expanded writing body. */
 .inline-post-content p, .inline-post-content li { color: #f2f0eb; }
 .inline-post-content a { color: #e8bd7e; }
+
+
+/* Search posts by title */
+.writing-search-wrap{margin:-20px 0 28px;max-width:420px}
+.writing-search{width:100%;box-sizing:border-box;padding:13px 16px;border:1px solid var(--line);border-radius:2px;background:rgba(255,255,255,.025);color:var(--text);font:13px "Vazirmatn",sans-serif;outline:none;direction:rtl;transition:border-color .2s,background .2s}
+.writing-search::placeholder{color:var(--muted);opacity:.85}
+.writing-search:focus{border-color:var(--accent);background:rgba(255,255,255,.045)}
+.writing-search-empty{color:var(--muted);font-size:13px;margin:0 0 24px}
+.post-card[hidden]{display:none!important}
+@media(max-width:650px){.writing-search-wrap{margin:-12px 0 22px;max-width:none}.writing-search{font-size:12px}}
