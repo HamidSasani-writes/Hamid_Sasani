@@ -141,3 +141,11 @@ html[lang="fa"] .article-date { direction: ltr; text-align: right; display: inli
 .inline-post-content img { max-width: 100%; height: auto; }
 .post-card[open] .post-read-more { display: none; }
 @media(max-width:650px) { .inline-post-content { font-size: 17px; line-height: 2.3; padding: 24px 0 34px; } }
+
+
+/* Clear visual separation between the site identity and the hero navigation links. */
+.hero-label { margin-bottom: 0 !important; }
+.hero-actions { margin-top: 120px !important; }
+@media (max-width: 650px) {
+  .hero-actions { margin-top: 88px !important; }
+}
