@@ -11,10 +11,10 @@ body.en{font-family:"DM Sans","Vazirmatn",sans-serif;direction:ltr}
 .topbar nav a:hover,.text-link:hover{color:var(--accent)}
 .lang-switch{border:1px solid var(--line);background:transparent;color:var(--accent);padding:7px 13px;border-radius:3px;cursor:pointer;font:600 11px "DM Sans";letter-spacing:.1em}
 main{max-width:1120px;margin:auto;padding:0 34px}
-.hero{min-height:610px;padding:135px 0 100px;position:relative;border-bottom:1px solid var(--line)}
+.hero{min-height:610px;padding:65px 0 100px;position:relative;border-bottom:1px solid var(--line)}
 .eyebrow{font:600 10px "DM Sans";letter-spacing:.18em;color:var(--accent);display:flex;align-items:center;gap:10px}
-.hero-label{color:var(--text)}
-.hero-label .dot{background:var(--text)}
+.hero-label{color:#fff;font-family:"Vazirmatn",sans-serif;font-size:20px;font-weight:500;letter-spacing:0;gap:12px}
+.hero-label .dot{background:#fff}
 .dot{width:6px;height:6px;background:var(--accent);border-radius:50%}
 .hero h1{font-size:clamp(28px,5.4vw,66px);line-height:1.5;letter-spacing:-.045em;font-weight:500;margin:48px 0 48px;color:var(--accent);white-space:nowrap}
 .text-link{display:inline-flex;gap:18px;align-items:center;border-bottom:1px solid #756044;padding-bottom:8px}
@@ -45,7 +45,8 @@ body.en .gallery-photo img{min-height:170px}
   .topbar nav a{font-size:10px}
   .lang-switch{padding:6px 9px}
   main{padding:0 16px}
-  .hero{min-height:530px;padding-top:110px}
+  .hero{min-height:530px;padding-top:55px}
+  .hero-label{font-size:17px}
   .hero h1{font-size:clamp(22px,6.1vw,30px);letter-spacing:-.055em;margin:52px 0 48px}
   .section{padding:75px 0}
   .section-heading{align-items:start;gap:15px}
