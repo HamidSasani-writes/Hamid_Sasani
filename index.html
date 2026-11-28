@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
 </head>
 <body>
   <div class="grain"></div>
@@ -34,11 +34,25 @@
     <section class="section" id="writing">
       <div class="section-heading"><div><p class="eyebrow">01 / JOURNAL</p><h2 data-fa="نوشته‌ها" data-en="Writing">نوشته‌ها</h2></div><span class="muted" data-fa="یادداشت‌ها و جستارها" data-en="Notes and essays">یادداشت‌ها و جستارها</span></div>
       <div class="writing-list" aria-live="polite">
-        <div class="empty-writing">
-          <span class="empty-writing-mark">✳</span>
-          <p data-fa="هنوز نوشته‌ای منتشر نکرده‌ام." data-en="No posts published yet.">هنوز نوشته‌ای منتشر نکرده‌ام.</p>
-          <span class="empty-writing-note" data-fa="نوشته‌های تازه در این بخش قرار خواهند گرفت." data-en="New essays and notes will appear here.">نوشته‌های تازه در این بخش قرار خواهند گرفت.</span>
-        </div>
+        {% assign posts = site.posts %}
+        {% if posts.size > 0 %}
+          {% for post in posts %}
+            <article class="post-card">
+              <a class="post-card-link" href="{{ post.url | relative_url }}">
+                <div class="post-card-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y/%m/%d" }}</time><span>↙</span></div>
+                <h3>{{ post.title }}</h3>
+                {% if post.excerpt %}<p>{{ post.excerpt | strip_html | strip | truncate: 180 }}</p>{% endif %}
+                <span class="post-read-more" data-fa="ادامهٔ نوشته" data-en="Read more">ادامهٔ نوشته</span>
+              </a>
+            </article>
+          {% endfor %}
+        {% else %}
+          <div class="empty-writing">
+            <span class="empty-writing-mark">✳</span>
+            <p data-fa="هنوز نوشته‌ای منتشر نکرده‌ام." data-en="No posts published yet.">هنوز نوشته‌ای منتشر نکرده‌ام.</p>
+            <span class="empty-writing-note" data-fa="نوشته‌های تازه در این بخش قرار خواهند گرفت." data-en="New essays and notes will appear here.">نوشته‌های تازه در این بخش قرار خواهند گرفت.</span>
+          </div>
+        {% endif %}
       </div>
     </section>
 
@@ -75,6 +89,6 @@
   </main>
 
   <footer><span>© <span id="year"></span></span><span data-fa="نوشته‌ها و عکس‌ها" data-en="Words and photographs">نوشته‌ها و عکس‌ها</span><a href="#home">↑</a></footer>
-  <script src="script.js"></script>
+  <script src="{{ '/script.js' | relative_url }}"></script>
 </body>
 </html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ page.excerpt | default: page.title | strip_html | strip_newlines | escape }}">
+  <title>{{ page.title }} — Hamid Sasani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <nav><a href="{{ '/' | relative_url }}#writing">نوشته‌ها</a><a href="{{ '/' | relative_url }}#gallery">عکس‌ها</a><a href="{{ '/' | relative_url }}#about">درباره</a></nav>
+    <a class="lang-switch" href="{{ '/' | relative_url }}">خانه</a>
+  </header>
+  <main class="article-main">
+    <header class="article-header">
+      <p class="eyebrow">WRITING / ESSAY</p>
+      <h1>{{ page.title }}</h1>
+      <time class="article-date" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y/%m/%d" }}</time>
+      <a class="article-back" href="{{ '/' | relative_url }}#writing">← بازگشت به نوشته‌ها</a>
+    </header>
+    <article class="article-content">{{ content }}</article>
+  </main>
+  <footer><span>© {{ site.time | date: "%Y" }}</span><span>HAMID SASANI</span><a href="#">↑</a></footer>
+</body>
+</html>
