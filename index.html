@@ -1,3 +1,5 @@
+---
+---
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -38,9 +40,20 @@
     <section class="section" id="gallery">
       <div class="section-heading"><div><p class="eyebrow">02 / VISUAL NOTES</p><h2 data-fa="عکس‌ها" data-en="Photographs">عکس‌ها</h2></div><span class="muted" data-fa="چیزهایی که دیده‌ام" data-en="Things I've seen">چیزهایی که دیده‌ام</span></div>
       <div class="gallery-grid">
-        <div class="photo-placeholder photo-one"><span>IMAGE 01</span><small data-fa="قاب اول — عکس خودت را جایگزین کن" data-en="Frame one — replace with your photo">قاب اول — عکس خودت را جایگزین کن</small></div>
-        <div class="photo-placeholder photo-two"><span>IMAGE 02</span><small data-fa="قاب دوم — عکس خودت را جایگزین کن" data-en="Frame two — replace with your photo">قاب دوم — عکس خودت را جایگزین کن</small></div>
-        <div class="photo-placeholder photo-three"><span>IMAGE 03</span><small data-fa="قاب سوم — عکس خودت را جایگزین کن" data-en="Frame three — replace with your photo">قاب سوم — عکس خودت را جایگزین کن</small></div>
+        {% assign photos = site.static_files | where_exp: "file", "file.path contains '/photos/'" %}
+        {% assign photo_count = 0 %}
+        {% for photo in photos %}
+          {% assign ext = photo.extname | downcase %}
+          {% if ext == '.jpg' or ext == '.jpeg' or ext == '.png' or ext == '.webp' or ext == '.gif' %}
+            {% assign photo_count = photo_count | plus: 1 %}
+            <a class="gallery-photo" href="{{ photo.path | relative_url }}" target="_blank" rel="noopener">
+              <img src="{{ photo.path | relative_url }}" alt="Photograph {{ photo_count }}" loading="lazy">
+            </a>
+          {% endif %}
+        {% endfor %}
+        {% if photo_count == 0 %}
+          <p class="edit-hint" data-fa="هنوز عکسی اضافه نشده است." data-en="No photographs have been added yet.">هنوز عکسی اضافه نشده است.</p>
+        {% endif %}
       </div>
     </section>
 
