@@ -130,14 +130,14 @@ html[lang="fa"] .article-date { direction: ltr; text-align: right; display: inli
 .post-card-summary:hover h3, .post-card[open] .post-card-summary h3 { color: var(--accent); }
 .post-toggle-mark { display: inline-block; transition: transform .2s ease; }
 .post-card[open] .post-toggle-mark { transform: rotate(45deg); }
-.inline-post-content { border-top: 1px solid var(--line); padding: 30px 0 42px; color: #d1cfca; font-size: 18px; line-height: 2.3; direction: rtl !important; text-align: right !important; unicode-bidi: plaintext; overflow-wrap: anywhere; }
+.inline-post-content { border-top: 1px solid var(--line); padding: 30px 0 42px; color: #f2f0eb; font-size: 18px; line-height: 2.3; direction: rtl !important; text-align: right !important; unicode-bidi: plaintext; overflow-wrap: anywhere; }
 .inline-post-content, .inline-post-content p, .inline-post-content li, .inline-post-content h1, .inline-post-content h2, .inline-post-content h3, .inline-post-content blockquote { direction: rtl !important; text-align: right !important; }
 .inline-post-content p { margin: 0 0 1.3em; }
 .inline-post-content h2, .inline-post-content h3 { color: var(--text); font-weight: 500; line-height: 1.8; margin: 1.8em 0 .6em; }
 .inline-post-content h2 { font-size: 24px; }
 .inline-post-content h3 { font-size: 20px; }
 .inline-post-content a { color: var(--accent); }
-.inline-post-content blockquote { margin: 1.8em 0; padding: 5px 20px; border-right: 2px solid var(--accent); color: #aaa; }
+.inline-post-content blockquote { margin: 1.8em 0; padding: 5px 20px; border-right: 2px solid var(--accent); color: #dedbd4; }
 .inline-post-content img { max-width: 100%; height: auto; }
 .post-card[open] .post-read-more { display: none; }
 @media(max-width:650px) { .inline-post-content { font-size: 17px; line-height: 2.3; padding: 24px 0 34px; } }
@@ -153,3 +153,8 @@ html[lang="fa"] .article-date { direction: ltr; text-align: right; display: inli
 
 /* Keep the English hero title in its original sans-serif style. */
 body.en .hero h1 { font-family: "DM Sans", "Vazirmatn", sans-serif; }
+
+
+/* Contrast adjustment limited strictly to the expanded writing body. */
+.inline-post-content p, .inline-post-content li { color: #f2f0eb; }
+.inline-post-content a { color: #e8bd7e; }
