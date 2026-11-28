@@ -5,8 +5,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="وب‌سایت شخصی حمید ساسانی؛ نوشته‌ها و عکس‌ها">
-  <title>حمید ساسانی — نوشته‌ها و عکس‌ها</title>
+  <meta name="description" content="Hamid Sasani’s personal website — writing and photography">
+  <title>Hamid Sasani — Writing & Photography</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -25,19 +25,19 @@
 
   <main id="home">
     <section class="hero">
-      <p class="eyebrow hero-label"><span class="dot"></span><span data-fa="وب‌سایت شخصیِ حمید ساسانی" data-en="PERSONAL WEBSITE OF HAMID SASANI">وب‌سایت شخصیِ حمید ساسانی</span></p>
-      <h1 data-fa="جایی برای نوشتن و دیدن" data-en="A place to write and see">جایی برای نوشتن و دیدن</h1>
-      <a class="text-link" href="#writing"><span data-fa="رفتن به نوشته‌ها" data-en="Explore the writing">رفتن به نوشته‌ها</span><span aria-hidden="true">↙</span></a>
+      <p class="eyebrow hero-label"><span class="dot"></span><span data-fa="وب‌سایت شخصیِ حمید ساسانی" data-en="HAMID SASANI’S PERSONAL WEBSITE">وب‌سایت شخصیِ حمید ساسانی</span></p>
+      <h1 data-fa="جایی برای نوشتن و دیدن" data-en="A place for words and images">جایی برای نوشتن و دیدن</h1>
+      <a class="text-link" href="#writing"><span data-fa="رفتن به نوشته‌ها" data-en="Read the journal">رفتن به نوشته‌ها</span><span aria-hidden="true">↙</span></a>
       <div class="hero-index">01 <span>—</span> 03</div>
     </section>
 
     <section class="section" id="writing">
-      <div class="section-heading"><div><p class="eyebrow">01 / JOURNAL</p><h2 data-fa="نوشته‌ها" data-en="Selected writing">نوشته‌ها</h2></div><span class="muted" data-fa="یادداشت‌ها و جستارها" data-en="Notes & essays">یادداشت‌ها و جستارها</span></div>
-      <p class="edit-hint" data-fa="نوشته‌ها به‌زودی منتشر می‌شوند." data-en="Writing will be published here soon.">نوشته‌ها به‌زودی منتشر می‌شوند.</p>
+      <div class="section-heading"><div><p class="eyebrow">01 / JOURNAL</p><h2 data-fa="نوشته‌ها" data-en="Writing">نوشته‌ها</h2></div><span class="muted" data-fa="یادداشت‌ها و جستارها" data-en="Notes and essays">یادداشت‌ها و جستارها</span></div>
+      <p class="edit-hint" data-fa="نوشته‌ها به‌زودی منتشر می‌شوند." data-en="New writing coming soon.">نوشته‌ها به‌زودی منتشر می‌شوند.</p>
     </section>
 
     <section class="section" id="gallery">
-      <div class="section-heading"><div><p class="eyebrow">02 / VISUAL NOTES</p><h2 data-fa="عکس‌ها" data-en="Photographs">عکس‌ها</h2></div><span class="muted" data-fa="چیزهایی که دیده‌ام" data-en="Things I've seen">چیزهایی که دیده‌ام</span></div>
+      <div class="section-heading"><div><p class="eyebrow">02 / VISUAL NOTES</p><h2 data-fa="عکس‌ها" data-en="Photographs">عکس‌ها</h2></div><span class="muted" data-fa="چیزهایی که دیده‌ام" data-en="Scenes and moments worth keeping">چیزهایی که دیده‌ام</span></div>
       <div class="gallery-grid">
         {% assign photos = site.static_files | where_exp: "file", "file.path contains '/photos/'" %}
         {% assign photo_count = 0 %}
@@ -51,7 +51,7 @@
           {% endif %}
         {% endfor %}
         {% if photo_count == 0 %}
-          <p class="edit-hint" data-fa="هنوز عکسی اضافه نشده است." data-en="No photographs have been added yet.">هنوز عکسی اضافه نشده است.</p>
+          <p class="edit-hint" data-fa="هنوز عکسی اضافه نشده است." data-en="No photographs yet.">هنوز عکسی اضافه نشده است.</p>
         {% endif %}
       </div>
     </section>
@@ -59,16 +59,16 @@
     <section class="about section" id="about">
       <p class="eyebrow">03 / ABOUT</p>
       <div class="about-layout">
-        <h2 data-fa="درباره‌ی من" data-en="About me">درباره‌ی من</h2>
+        <h2 data-fa="درباره‌ی من" data-en="A little about me">درباره‌ی من</h2>
         <div class="about-copy">
-          <p data-fa="پیاده‌روی، شنا، فلسفه و فیلم از علایق‌ام هستند." data-en="Walking, swimming, philosophy, and films are among my interests.">پیاده‌روی، شنا، فلسفه و فیلم از علایق‌ام هستند.</p>
+          <p data-fa="پیاده‌روی، شنا، فلسفه و فیلم از علایق‌ام هستند." data-en="I enjoy walking, swimming, philosophy, and cinema.">پیاده‌روی، شنا، فلسفه و فیلم از علایق‌ام هستند.</p>
           <p class="email-line"><span data-fa="ایمیل:" data-en="Email:">ایمیل:</span> <a href="mailto:hamidsasani1984@gmail.com">hamidsasani1984@gmail.com</a></p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer><span>© <span id="year"></span></span><span data-fa="نوشته‌ها و عکس‌ها" data-en="Writing & photography">نوشته‌ها و عکس‌ها</span><a href="#home">↑</a></footer>
+  <footer><span>© <span id="year"></span></span><span data-fa="نوشته‌ها و عکس‌ها" data-en="Words and photographs">نوشته‌ها و عکس‌ها</span><a href="#home">↑</a></footer>
   <script src="script.js"></script>
 </body>
 </html>
