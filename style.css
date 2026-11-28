@@ -17,7 +17,7 @@ main{max-width:1120px;margin:auto;padding:0 34px}
 .hero-label{justify-content:center;color:#fff;font-family:"Vazirmatn",sans-serif;font-size:14px;font-weight:500;letter-spacing:0;gap:12px;margin:0 auto 82px}
 .hero-label .dot{background:#fff}
 .dot{width:6px;height:6px;background:var(--accent);border-radius:50%}
-.hero h1{font-family:"Noto Nastaliq Urdu","Vazirmatn",serif;font-size:clamp(23px,4.1vw,43px);line-height:2.05;letter-spacing:0;font-weight:400;margin:0 auto 12px;color:var(--accent);white-space:nowrap;text-align:center;direction:rtl}
+.hero h1{font-family:"Amiri","Vazirmatn",serif;font-size:clamp(23px,4.1vw,43px);line-height:2.05;letter-spacing:0;font-weight:400;margin:0 auto 12px;color:var(--accent);white-space:nowrap;text-align:center;direction:rtl}
 .text-link{display:inline-flex;gap:18px;align-items:center;border-bottom:1px solid #756044;padding-bottom:8px}
 .hero-actions{display:flex;flex-direction:column;align-items:flex-start;gap:15px;direction:rtl}
 body.en .hero-actions{direction:ltr;align-items:flex-start}
@@ -149,3 +149,7 @@ html[lang="fa"] .article-date { direction: ltr; text-align: right; display: inli
 @media (max-width: 650px) {
   .hero-actions { margin-top: 88px !important; }
 }
+
+
+/* Keep the English hero title in its original sans-serif style. */
+body.en .hero h1 { font-family: "DM Sans", "Vazirmatn", sans-serif; }
