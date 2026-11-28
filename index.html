@@ -26,13 +26,13 @@
 
   <main id="home">
     <section class="hero">
-      <p class="eyebrow hero-label"><span class="dot"></span><span data-fa="وب‌سایت شخصیِ حمید ساسانی" data-en="HAMID SASANI’S PERSONAL WEBSITE">وب‌سایت شخصیِ حمید ساسانی</span></p>
       <h1 data-fa="جایی برای نوشتن و دیدن و شنیدن" data-en="A place to write, see, and listen">جایی برای نوشتن و دیدن و شنیدن</h1>
+      <p class="eyebrow hero-label"><span class="dot"></span><span data-fa="وب‌سایت شخصیِ حمید ساسانی" data-en="A personal website by Hamid Sasani">وب‌سایت شخصیِ حمید ساسانی</span></p>
       <div class="hero-actions">
-        <a class="text-link" href="#writing"><span data-fa="رفتن به نوشته‌ها" data-en="Go to writing">رفتن به نوشته‌ها</span><span aria-hidden="true">↙</span></a>
-        <a class="text-link" href="#gallery"><span data-fa="رفتن به عکس‌ها" data-en="Go to photographs">رفتن به عکس‌ها</span><span aria-hidden="true">↙</span></a>
-        <a class="text-link" href="#audio"><span data-fa="رفتن به صوت‌ها" data-en="Go to audio">رفتن به صوت‌ها</span><span aria-hidden="true">↙</span></a>
-        <a class="text-link" href="#about"><span data-fa="درباره‌ی من" data-en="About me">درباره‌ی من</span><span aria-hidden="true">↙</span></a>
+        <a class="text-link" href="#writing"><span data-fa="رفتن به نوشته‌ها" data-en="Explore the writing">رفتن به نوشته‌ها</span><span aria-hidden="true">↙</span></a>
+        <a class="text-link" href="#gallery"><span data-fa="رفتن به عکس‌ها" data-en="Browse photographs">رفتن به عکس‌ها</span><span aria-hidden="true">↙</span></a>
+        <a class="text-link" href="#audio"><span data-fa="رفتن به صوت‌ها" data-en="Listen">رفتن به صوت‌ها</span><span aria-hidden="true">↙</span></a>
+        <a class="text-link" href="#about"><span data-fa="درباره‌ی من" data-en="A little about me">درباره‌ی من</span><span aria-hidden="true">↙</span></a>
       </div>
       <div class="hero-index">01 <span>—</span> 04</div>
     </section>
@@ -84,7 +84,7 @@
     </section>
 
     <section class="section" id="audio">
-      <div class="section-heading"><div><p class="eyebrow">03 / AUDIO</p><h2 data-fa="صوت‌ها" data-en="Audio">صوت‌ها</h2></div><span class="muted" data-fa="خوانش‌ها و فایل‌های صوتی" data-en="Readings and audio recordings">خوانش‌ها و فایل‌های صوتی</span></div>
+      <div class="section-heading"><div><p class="eyebrow">03 / AUDIO</p><h2 data-fa="صوت‌ها" data-en="Audio">صوت‌ها</h2></div><span class="muted" data-fa="خوانش‌ها و فایل‌های صوتی" data-en="Music, readings, and recordings">خوانش‌ها و فایل‌های صوتی</span></div>
       <div class="audio-list">
         {% assign audio_files = site.static_files | where_exp: "file", "file.path contains '/audio/'" %}
         {% assign audio_count = 0 %}
@@ -126,7 +126,7 @@
     </section>
   </main>
 
-  <footer><span>© <span id="year"></span></span><span data-fa="نوشته‌ها، عکس‌ها و صوت‌ها" data-en="Words, photographs, and audio">نوشته‌ها، عکس‌ها و صوت‌ها</span><a href="#home">↑</a></footer>
+  <footer><span>© <span id="year"></span></span><span data-fa="نوشته‌ها، عکس‌ها و صوت‌ها" data-en="Words, images, and sound">نوشته‌ها، عکس‌ها و صوت‌ها</span><a href="#home">↑</a></footer>
   <script src="{{ '/script.js' | relative_url }}"></script>
 </body>
 </html>

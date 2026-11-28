@@ -14,10 +14,10 @@ body.en{font-family:"DM Sans","Vazirmatn",sans-serif;direction:ltr}
 main{max-width:1120px;margin:auto;padding:0 34px}
 .hero{min-height:610px;padding:65px 0 100px;position:relative;border-bottom:1px solid var(--line)}
 .eyebrow{font:600 10px "DM Sans";letter-spacing:.18em;color:var(--accent);display:flex;align-items:center;gap:10px}
-.hero-label{color:#fff;font-family:"Vazirmatn",sans-serif;font-size:14px;font-weight:500;letter-spacing:0;gap:12px}
+.hero-label{justify-content:center;color:#fff;font-family:"Vazirmatn",sans-serif;font-size:14px;font-weight:500;letter-spacing:0;gap:12px}
 .hero-label .dot{background:#fff}
 .dot{width:6px;height:6px;background:var(--accent);border-radius:50%}
-.hero h1{font-family:"Noto Serif Arabic","Vazirmatn",serif;font-size:clamp(17px,4.1vw,46px);line-height:1.65;letter-spacing:-.035em;font-weight:600;margin:58px auto 38px;color:var(--accent);white-space:nowrap;text-align:center;direction:rtl}
+.hero h1{font-family:"Noto Serif Arabic","Vazirmatn",serif;font-size:clamp(17px,4.1vw,46px);line-height:1.65;letter-spacing:-.035em;font-weight:600;margin:0 auto 18px;color:var(--accent);white-space:nowrap;text-align:center;direction:rtl}
 .text-link{display:inline-flex;gap:18px;align-items:center;border-bottom:1px solid #756044;padding-bottom:8px}
 .hero-actions{display:flex;flex-direction:column;align-items:flex-start;gap:15px;direction:rtl}
 body.en .hero-actions{direction:ltr;align-items:flex-start}
@@ -62,7 +62,7 @@ body.en .gallery-photo img{min-height:170px}
   main{padding:0 16px}
   .hero{min-height:530px;padding-top:55px}
   .hero-label{font-size:12px}
-  .hero h1{font-size:clamp(17px,5.1vw,30px);letter-spacing:-.04em;margin:52px auto 32px;text-align:center}
+  .hero h1{font-size:clamp(17px,5.1vw,30px);letter-spacing:-.04em;margin:0 auto 16px;text-align:center}
   .section{padding:75px 0}
   .section-heading{align-items:start;gap:15px}
   .section-heading h2,.about h2{font-size:29px}
