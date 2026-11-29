@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/comments.css' | relative_url }}">
 </head>
 <body>
   <div class="grain"></div>
@@ -57,7 +58,7 @@
         {% assign posts = site.posts %}
         {% if posts.size > 0 %}
           {% for post in posts %}
-            <details class="post-card" dir="rtl">
+            <details class="post-card" data-post-slug="{{ post.slug | default: post.title | slugify | escape }}" dir="rtl">
               <summary class="post-card-summary">
                 <div class="post-card-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y/%m/%d" }}</time><span class="post-toggle-mark" aria-hidden="true">＋</span></div>
                 <h3>{{ post.title }}</h3>
@@ -169,5 +170,7 @@
       });
     })();
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="{{ '/comments.js' | relative_url }}"></script>
 </body>
 </html>
