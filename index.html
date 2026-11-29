@@ -40,25 +40,14 @@
     <section class="section" id="writing">
       <div class="section-heading"><div><h2 data-fa="نوشته‌ها" data-en="Writing">نوشته‌ها</h2></div><span class="muted" data-fa="یادداشت‌ها و جستارها" data-en="Notes and essays">یادداشت‌ها و جستارها</span></div>
       <div class="writing-search-wrap">
-        <input
-          class="writing-search"
-          id="writingSearch"
-          type="search"
-          autocomplete="off"
-          aria-label="جست‌وجو در عنوان نوشته‌ها"
-          placeholder="جست‌وجو در عنوان نوشته‌ها..."
-          data-fa-placeholder="جست‌وجو در عنوان نوشته‌ها..."
-          data-en-placeholder="Search post titles..."
-          data-fa=""
-          data-en=""
-        >
+        <input class="writing-search" id="writingSearch" type="search" autocomplete="off" aria-label="جست‌وجو در عنوان نوشته‌ها" placeholder="جست‌وجو در عنوان نوشته‌ها..." data-fa-placeholder="جست‌وجو در عنوان نوشته‌ها..." data-en-placeholder="Search post titles..." data-fa="" data-en="">
       </div>
       <p class="writing-search-empty" id="writingSearchEmpty" hidden data-fa="نوشته‌ای با این عنوان پیدا نشد." data-en="No posts found with that title.">نوشته‌ای با این عنوان پیدا نشد.</p>
       <div class="writing-list" id="writingList" aria-live="polite">
         {% assign posts = site.posts %}
         {% if posts.size > 0 %}
           {% for post in posts %}
-            <details class="post-card" dir="rtl">
+            <details class="post-card" data-post-slug="{{ post.slug | default: post.title | slugify | escape }}" dir="rtl">
               <summary class="post-card-summary">
                 <div class="post-card-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y/%m/%d" }}</time><span class="post-toggle-mark" aria-hidden="true">＋</span></div>
                 <h3>{{ post.title }}</h3>
@@ -92,9 +81,7 @@
             </a>
           {% endif %}
         {% endfor %}
-        {% if photo_count == 0 %}
-          <p class="edit-hint" data-fa="هنوز عکسی اضافه نشده است." data-en="No photographs yet.">هنوز عکسی اضافه نشده است.</p>
-        {% endif %}
+        {% if photo_count == 0 %}<p class="edit-hint" data-fa="هنوز عکسی اضافه نشده است." data-en="No photographs yet.">هنوز عکسی اضافه نشده است.</p>{% endif %}
       </div>
     </section>
 
@@ -120,11 +107,7 @@
           {% endif %}
         {% endfor %}
         {% if audio_count == 0 %}
-          <div class="empty-writing">
-            <span class="empty-writing-mark">♫</span>
-            <p data-fa="هنوز فایل صوتی‌ای منتشر نکرده‌ام." data-en="No audio files published yet.">هنوز فایل صوتی‌ای منتشر نکرده‌ام.</p>
-            <span class="empty-writing-note" data-fa="فایل‌های صوتی تازه در این بخش قرار خواهند گرفت." data-en="New recordings will appear here.">فایل‌های صوتی تازه در این بخش قرار خواهند گرفت.</span>
-          </div>
+          <div class="empty-writing"><span class="empty-writing-mark">♫</span><p data-fa="هنوز فایل صوتی‌ای منتشر نکرده‌ام." data-en="No audio files published yet.">هنوز فایل صوتی‌ای منتشر نکرده‌ام.</p><span class="empty-writing-note" data-fa="فایل‌های صوتی تازه در این بخش قرار خواهند گرفت." data-en="New recordings will appear here.">فایل‌های صوتی تازه در این بخش قرار خواهند گرفت.</span></div>
         {% endif %}
       </div>
     </section>
@@ -148,15 +131,8 @@
       const list = document.getElementById('writingList');
       const empty = document.getElementById('writingSearchEmpty');
       if (!input || !list) return;
-
       const cards = Array.from(list.querySelectorAll('.post-card'));
-      const normalize = (value) => value
-        .toLocaleLowerCase()
-        .replace(/[ي]/g, 'ی')
-        .replace(/[ك]/g, 'ک')
-        .replace(/[ً-ٰٟـ]/g, '')
-        .trim();
-
+      const normalize = (value) => value.toLocaleLowerCase().replace(/[ي]/g, 'ی').replace(/[ك]/g, 'ک').replace(/[ً-ٰٟـ]/g, '').trim();
       input.addEventListener('input', function () {
         const query = normalize(input.value);
         let visibleCount = 0;
@@ -170,5 +146,7 @@
       });
     })();
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="{{ '/comments.js' | relative_url }}"></script>
 </body>
 </html>
