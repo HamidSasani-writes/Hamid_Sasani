@@ -1,0 +1,204 @@
+/* Comments section — Hamid Sasani website
+   Dark theme, Persian RTL, responsive layout.
+   Uses the existing CSS variables: --line, --text, --accent, --muted, --panel.
+*/
+
+.comments-section {
+  margin-top: 64px;
+  padding: 38px 0 70px;
+  border-top: 1px solid var(--line);
+  direction: rtl;
+  text-align: right;
+}
+
+.comments-heading {
+  margin: 0 0 28px;
+  color: var(--text);
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.8;
+}
+
+.comments-heading small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.comments-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 0 0 38px;
+}
+
+.comment-item {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.comment-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.comment-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 9px;
+}
+
+.comment-author {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.comment-date {
+  color: var(--muted);
+  font: 10px "DM Sans", sans-serif;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.comment-body {
+  color: #c9c7c1;
+  font-size: 14px;
+  line-height: 2.15;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.comments-empty,
+.comments-status {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+}
+
+.comments-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  max-width: 680px;
+  margin-top: 28px;
+}
+
+.comments-form label {
+  display: block;
+  margin-bottom: 6px;
+  color: #b9b9b6;
+  font-size: 12px;
+}
+
+.comments-form input,
+.comments-form textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  outline: none;
+  background: rgba(255,255,255,.025);
+  color: var(--text);
+  font: 13px "Vazirmatn", sans-serif;
+  direction: rtl;
+  text-align: right;
+  transition: border-color .2s, background .2s;
+}
+
+.comments-form textarea {
+  min-height: 135px;
+  resize: vertical;
+  line-height: 2;
+}
+
+.comments-form input::placeholder,
+.comments-form textarea::placeholder {
+  color: var(--muted);
+  opacity: .85;
+}
+
+.comments-form input:focus,
+.comments-form textarea:focus {
+  border-color: var(--accent);
+  background: rgba(255,255,255,.045);
+}
+
+.comments-form button {
+  justify-self: start;
+  min-width: 130px;
+  padding: 10px 20px;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  font: 500 13px "Vazirmatn", sans-serif;
+  transition: color .2s, background .2s, opacity .2s;
+}
+
+.comments-form button:hover {
+  background: var(--accent);
+  color: #0b0c0e;
+}
+
+.comments-form button:disabled {
+  cursor: wait;
+  opacity: .55;
+}
+
+.comments-error {
+  color: #e28b8b;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.comments-success {
+  color: #8bc9a5;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+body.en .comments-section {
+  direction: ltr;
+  text-align: left;
+}
+
+body.en .comments-form input,
+body.en .comments-form textarea {
+  direction: ltr;
+  text-align: left;
+}
+
+body.en .comments-form button {
+  justify-self: start;
+}
+
+@media (max-width: 650px) {
+  .comments-section {
+    margin-top: 48px;
+    padding: 30px 0 55px;
+  }
+
+  .comments-heading {
+    font-size: 22px;
+  }
+
+  .comment-item {
+    padding: 17px 0;
+  }
+
+  .comment-body {
+    font-size: 13px;
+  }
+
+  .comments-form button {
+    width: 100%;
+  }
+}
