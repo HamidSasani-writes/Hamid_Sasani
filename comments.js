@@ -1,4 +1,3 @@
-
 /* =========================================
    HAMID SASANI - COMMENTS SYSTEM
    Supabase Anonymous Comments
@@ -8,80 +7,50 @@
   "use strict";
 
   const SUPABASE_URL = "https://onibwnsqysuhqqmovjlb.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_Lt17UYP4OwVMGnq0K5EBsw_yQ3DEcWy";
 
-  const SUPABASE_KEY =
-    "sb_publishable_Lt17UYP4OwVMGnq0K5EBsw_yQ3DEcWy";
+  if (!window.supabase || !window.supabase.createClient) {
+    console.error("Supabase JS library did not load.");
+    return;
+  }
 
-  const db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  // Prevent HTML injection in comments
   function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
     })[char]);
   }
 
-  // Persian date
   function formatDate(value) {
     return new Date(value).toLocaleDateString("fa-IR", {
-      year: "numeric",
-      month: "long",
-      day: "numeric"
+      year: "numeric", month: "long", day: "numeric"
     });
   }
 
-  // Create comments section
   function createComments(container, postSlug) {
-
     const section = document.createElement("section");
     section.className = "comments-section";
     section.dir = "rtl";
-
     section.innerHTML = `
       <div class="comments-heading">
         <h3>دیدگاه‌ها</h3>
         <span class="comments-count">...</span>
       </div>
-
       <div class="comments-list">
         <p class="comments-loading">در حال دریافت دیدگاه‌ها...</p>
       </div>
-
       <form class="comments-form">
         <h4>دیدگاه خود را بنویسید</h4>
-
-        <input
-          class="comment-name"
-          type="text"
-          name="author_name"
-          placeholder="نام شما"
-          maxlength="50"
-          required
-          autocomplete="name"
-        >
-
-        <textarea
-          class="comment-content"
-          name="content"
-          placeholder="متن دیدگاه..."
-          maxlength="2000"
-          rows="4"
-          required
-        ></textarea>
-
+        <input class="comment-name" type="text" name="author_name"
+          placeholder="نام شما" maxlength="50" required autocomplete="name">
+        <textarea class="comment-content" name="content"
+          placeholder="متن دیدگاه..." maxlength="2000" rows="4" required></textarea>
         <div class="comments-form-footer">
           <span class="comments-message"></span>
           <button type="submit">ارسال دیدگاه</button>
         </div>
-      </form>
-    `;
+      </form>`;
 
     container.appendChild(section);
 
@@ -93,9 +62,7 @@
     const message = section.querySelector(".comments-message");
     const submitButton = form.querySelector("button");
 
-    // Load comments
     async function loadComments() {
-
       const { data, error } = await db
         .from("comments")
         .select("id, author_name, content, created_at")
@@ -103,16 +70,14 @@
         .order("created_at", { ascending: true });
 
       if (error) {
-        list.innerHTML =
-          '<p class="comments-error">دریافت دیدگاه‌ها با مشکل مواجه شد.</p>';
+        console.error("Loading comments failed:", error);
+        list.innerHTML = '<p class="comments-error">دریافت دیدگاه‌ها با مشکل مواجه شد.</p>';
         return;
       }
 
       count.textContent = `${data.length} دیدگاه`;
-
       if (!data.length) {
-        list.innerHTML =
-          '<p class="comments-empty">هنوز دیدگاهی ثبت نشده است. اولین نفر باشید.</p>';
+        list.innerHTML = '<p class="comments-empty">هنوز دیدگاهی ثبت نشده است. اولین نفر باشید.</p>';
         return;
       }
 
@@ -123,14 +88,11 @@
             <time>${escapeHTML(formatDate(comment.created_at))}</time>
           </div>
           <p>${escapeHTML(comment.content).replace(/\n/g, "<br>")}</p>
-        </article>
-      `).join("");
+        </article>`).join("");
     }
 
-    // Submit a comment
     form.addEventListener("submit", async event => {
       event.preventDefault();
-
       const authorName = nameInput.value.trim();
       const content = contentInput.value.trim();
 
@@ -138,7 +100,6 @@
         message.textContent = "نام و متن دیدگاه را وارد کنید.";
         return;
       }
-
       if (authorName.length > 50 || content.length > 2000) {
         message.textContent = "طول متن یا نام بیش از حد مجاز است.";
         return;
@@ -148,16 +109,19 @@
       submitButton.textContent = "در حال ارسال...";
       message.textContent = "";
 
-      const { error } = await db
+      const { data, error } = await db
         .from("comments")
         .insert([{
           post_slug: postSlug,
           author_name: authorName,
           content: content
-        }]);
+        }])
+        .select("id, author_name, content, created_at")
+        .single();
 
       if (error) {
-        message.textContent = "ارسال دیدگاه ناموفق بود. دوباره تلاش کنید.";
+        console.error("Submitting comment failed:", error);
+        message.textContent = "خطا: " + error.message;
         submitButton.disabled = false;
         submitButton.textContent = "ارسال دیدگاه";
         return;
@@ -165,54 +129,29 @@
 
       contentInput.value = "";
       message.textContent = "دیدگاه شما با موفقیت ثبت شد.";
-
       await loadComments();
-
       submitButton.disabled = false;
       submitButton.textContent = "ارسال دیدگاه";
     });
 
-    // Initial load
     loadComments();
 
-    // Live updates from other visitors
     db.channel("comments-" + postSlug)
-      .on(
-        "postgres_changes",
-        {
-          event: "INSERT",
-          schema: "public",
-          table: "comments",
-          filter: "post_slug=eq." + postSlug
-        },
-        () => loadComments()
-      )
+      .on("postgres_changes", {
+        event: "INSERT", schema: "public", table: "comments",
+        filter: "post_slug=eq." + postSlug
+      }, () => loadComments())
       .subscribe();
   }
 
-  // Homepage: comments under each expanded post
-  document.querySelectorAll(".post-card[data-post-slug]")
-    .forEach(card => {
-      const content = card.querySelector(".inline-post-content");
+  document.querySelectorAll(".post-card[data-post-slug]").forEach(card => {
+    const content = card.querySelector(".inline-post-content");
+    if (content) createComments(content, card.dataset.postSlug);
+  });
 
-      if (content) {
-        const slug = card.dataset.postSlug;
-        createComments(content, slug);
-      }
-    });
-
-  // Individual article page
-  const article = document.querySelector(
-    ".article-main[data-post-slug]"
-  );
-
+  const article = document.querySelector(".article-main[data-post-slug]");
   if (article) {
     const content = article.querySelector(".article-content");
-
-    if (content) {
-      createComments(content, article.dataset.postSlug);
-    }
+    if (content) createComments(content, article.dataset.postSlug);
   }
-
 })();
-
