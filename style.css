@@ -457,3 +457,46 @@ html[data-theme="light"] .post-card[open] {
   }
 }
 
+
+/* Minimal Persian tile-inspired corner ornaments for the homepage hero. */
+.hero {
+  overflow: hidden;
+  isolation: isolate;
+  border-bottom: 1px solid var(--line);
+}
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  width: clamp(112px, 19vw, 235px);
+  height: clamp(100px, 15vw, 175px);
+  pointer-events: none;
+  opacity: .94;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: top left;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 190'%3E%3Cg fill='none' stroke='%23c99a45' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M-8 8 C35 8 38 47 73 58 C102 68 119 43 145 33 C174 22 194 39 211 58 C227 76 238 91 268 92'/%3E%3Cpath d='M-6 25 C27 27 36 62 65 76 C91 88 112 71 132 58'/%3E%3Cpath d='M40 45 C27 32 16 35 13 47 C26 55 35 54 40 45Z' fill='%230e4560'/%3E%3Cpath d='M76 65 C62 50 51 56 52 69 C64 77 72 75 76 65Z' fill='%230d6570'/%3E%3Cpath d='M112 58 C103 42 91 45 91 58 C101 67 108 66 112 58Z' fill='%230e4560'/%3E%3Cpath d='M153 38 C146 24 133 27 134 40 C143 48 150 46 153 38Z' fill='%230d6570'/%3E%3Cpath d='M191 47 C183 32 171 35 172 48 C181 56 188 55 191 47Z' fill='%230e4560'/%3E%3C/g%3E%3Cg fill='%230d6570' stroke='%23d5ad70' stroke-width='1.5'%3E%3Cpath d='M26 86c-13-12-11-23-2-25 10 8 11 17 2 25Z'/%3E%3Cpath d='M91 100c-13-12-11-23-2-25 10 8 11 17 2 25Z'/%3E%3Cpath d='M177 81c-13-12-11-23-2-25 10 8 11 17 2 25Z'/%3E%3C/g%3E%3Cg fill='%23d5ad70'%3E%3Ccircle cx='39' cy='111' r='3'/%3E%3Ccircle cx='123' cy='86' r='3'/%3E%3Ccircle cx='211' cy='91' r='3'/%3E%3C/g%3E%3Cg fill='%230e4560' stroke='%23d5ad70' stroke-width='1.6'%3E%3Cpath d='M10 117c-9-13-4-23 5-22 7 10 5 18-5 22Z'/%3E%3Cpath d='M10 117c13-9 23-4 22 5-10 7-18 5-22-5Z'/%3E%3Cpath d='M10 117c9 13 4 23-5 22-7-10-5-18 5-22Z'/%3E%3Cpath d='M10 117c-13 9-23 4-22-5 10-7 18-5 22 5Z'/%3E%3Ccircle cx='10' cy='117' r='3' fill='%23d5ad70'/%3E%3C/g%3E%3C/svg%3E");
+}
+.hero::before { left: 0; }
+.hero::after {
+  right: 0;
+  transform: scaleX(-1);
+}
+.hero h1,
+.hero-label,
+.hero-actions,
+.hero-index {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 650px) {
+  .hero::before,
+  .hero::after {
+    width: 92px;
+    height: 90px;
+    opacity: .82;
+  }
+  .hero { padding-top: 78px; }
+}
