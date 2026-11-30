@@ -186,7 +186,7 @@ body.en .hero h1 { font-family: "DM Sans", "Vazirmatn", sans-serif; }
   .inline-post-content li,
   .inline-post-content blockquote,
   .inline-post-content td {
-    font-size: 15px !important;
+    font-size: 16px !important;
     line-height: 1.8 !important;
   }
 }
@@ -256,5 +256,13 @@ body.en .hero h1 { font-family: "DM Sans", "Vazirmatn", sans-serif; }
 .inline-post-content h4,
 .inline-post-content strong,
 .inline-post-content em {
+  font-family: "Noto Naskh Arabic", serif !important;
+}
+
+/* Apply Noto Naskh Arabic to post titles and the site identity line only */
+.post-card h3,
+.post-card-summary h3,
+.article-header h1,
+.hero-label {
   font-family: "Noto Naskh Arabic", serif !important;
 }
