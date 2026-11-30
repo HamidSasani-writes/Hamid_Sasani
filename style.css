@@ -552,3 +552,45 @@ html[data-theme="light"] .post-card[open] {
     height: 25px;
   }
 }
+
+
+/* Restore the original dark, open editorial layout; keep only the section ornaments. */
+.section {
+  margin: 0;
+  padding: 105px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+.section-heading {
+  padding-bottom: 0;
+  border-bottom: 0;
+  margin-bottom: 45px;
+}
+.post-card {
+  padding-inline: 0;
+  background: transparent;
+}
+.post-card[open] { background: transparent; }
+.post-card-summary { padding-top: 27px; padding-bottom: 30px; }
+.inline-post-content { padding-bottom: 42px; }
+.audio-item {
+  padding: 22px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  margin-bottom: 0;
+  background: transparent;
+}
+.audio-item:last-child { border-bottom: 1px solid var(--line); }
+html[data-theme="light"] .section,
+html[data-theme="light"] .post-card,
+html[data-theme="light"] .post-card[open],
+html[data-theme="light"] .audio-item { background: transparent; }
+@media (max-width: 650px) {
+  .section { margin: 0; padding: 75px 0; border-radius: 0; }
+  .section-heading { padding-bottom: 0; margin-bottom: 45px; }
+  .post-card { padding-inline: 0; }
+  .audio-item { padding: 22px 0; }
+}
