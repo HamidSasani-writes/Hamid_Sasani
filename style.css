@@ -367,3 +367,93 @@ html[data-theme="light"] .grain { opacity: .012; }
     padding-inline: 2px;
   }
 }
+
+/* Section framing: subtle editorial panels, preserving the existing layout and themes. */
+.section {
+  position: relative;
+  margin: 42px 0;
+  padding: clamp(30px, 4.2vw, 52px);
+  border: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.section-heading {
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.post-card {
+  padding-inline: 18px;
+  background: rgba(255,255,255,.012);
+}
+.post-card + .post-card {
+  border-top-color: rgba(133,135,138,.24);
+}
+.post-card-summary {
+  padding-top: 24px;
+  padding-bottom: 26px;
+}
+.post-card[open] {
+  background: rgba(255,255,255,.025);
+}
+.inline-post-content {
+  padding-bottom: 30px;
+}
+
+.gallery-grid {
+  gap: 18px;
+}
+.gallery-photo {
+  border-radius: 5px;
+}
+
+.audio-item {
+  padding: 20px 18px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  margin-bottom: 12px;
+  background: rgba(255,255,255,.015);
+}
+.audio-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.about-layout {
+  padding: 4px 0;
+}
+
+html[data-theme="light"] .section {
+  background: var(--panel);
+}
+html[data-theme="light"] .post-card,
+html[data-theme="light"] .audio-item {
+  background: rgba(0,0,0,.018);
+}
+html[data-theme="light"] .post-card[open] {
+  background: rgba(0,0,0,.03);
+}
+
+@media (max-width: 650px) {
+  .section {
+    margin: 24px 0;
+    padding: 25px 17px;
+    border-radius: 7px;
+  }
+  .section-heading {
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+  }
+  .post-card {
+    padding-inline: 12px;
+  }
+  .audio-item {
+    padding: 17px 12px;
+  }
+  .gallery-grid {
+    gap: 12px;
+  }
+}
+
