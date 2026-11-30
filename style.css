@@ -333,3 +333,18 @@ html[data-theme="light"] .grain { opacity: .012; }
     color: #111111 !important;
   }
 }
+
+
+/* Stronger contrast for long-form writing on mobile in light mode. */
+@media (max-width: 650px) {
+  html[data-theme="light"] .inline-post-content,
+  html[data-theme="light"] .inline-post-content p,
+  html[data-theme="light"] .inline-post-content li,
+  html[data-theme="light"] .inline-post-content blockquote,
+  html[data-theme="light"] .article-content,
+  html[data-theme="light"] .article-content p,
+  html[data-theme="light"] .article-content li,
+  html[data-theme="light"] .article-content blockquote {
+    color: #111111 !important;
+  }
+}
