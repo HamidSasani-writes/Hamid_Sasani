@@ -173,6 +173,54 @@
   <script src="{{ '/script.js' | relative_url }}"></script>
   <script>
     (function () {
+      const dateElements = Array.from(document.querySelectorAll('.post-card time[datetime]'));
+      if (!dateElements.length) return;
+
+      const gregorianDates = new Map(
+        dateElements.map((element) => [element, element.textContent.trim()])
+      );
+
+      function updatePostDates() {
+        const isPersian = document.documentElement.lang.toLowerCase().startsWith('fa');
+
+        dateElements.forEach((element) => {
+          if (!isPersian) {
+            element.textContent = gregorianDates.get(element);
+            return;
+          }
+
+          const dateValue = element.getAttribute('datetime');
+          const match = dateValue && dateValue.match(/^(\\d{4})-(\\d{2})-(\\d{2})/);
+          if (!match) return;
+
+          const date = new Date(Date.UTC(
+            Number(match[1]),
+            Number(match[2]) - 1,
+            Number(match[3]),
+            12
+          ));
+
+          element.textContent = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+            calendar: 'persian',
+            numberingSystem: 'arab',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            timeZone: 'UTC'
+          }).format(date);
+        });
+      }
+
+      updatePostDates();
+
+      new MutationObserver(updatePostDates).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['lang']
+      });
+    })();
+  </script>
+  <script>
+    (function () {
       const input = document.getElementById('writingSearch');
       const list = document.getElementById('writingList');
       const empty = document.getElementById('writingSearchEmpty');
