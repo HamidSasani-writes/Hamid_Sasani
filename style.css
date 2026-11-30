@@ -678,3 +678,50 @@ html[data-theme="light"] .audio-item {
     padding: 22px 0 !important;
   }
 }
+
+
+
+/* Richer botanical flourishes around the four section ornaments. */
+.section-heading h2,
+.about-layout > h2 {
+  gap: 9px !important;
+}
+.section-heading h2::before,
+.about-layout > h2::before {
+  flex: 0 0 54px !important;
+  width: 54px !important;
+  height: 46px !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: contain !important;
+  opacity: .98 !important;
+}
+
+/* Writing — pen and leaf, framed by fine curling stems. */
+#writing .section-heading h2::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 56'%3E%3Cg fill='none' stroke='%23c99a45' stroke-width='1.35' stroke-linecap='round'%3E%3Cpath d='M3 43 C12 43 9 31 17 29 C24 27 27 35 22 39 C18 42 14 38 17 35 M69 13 C59 13 63 25 54 27 C47 29 44 21 49 17 C53 14 57 18 54 21'/%3E%3Cpath d='M5 16 C14 7 22 10 25 17 M67 40 C58 49 50 46 47 39'/%3E%3C/g%3E%3Cg fill='%230e4560' stroke='%233b91a0' stroke-width='1.1'%3E%3Cpath d='M8 26 C2 17 7 12 15 16 C17 22 14 26 8 26Z'/%3E%3Cpath d='M64 30 C70 39 65 44 57 40 C55 34 58 30 64 30Z'/%3E%3C/g%3E%3Cpath d='M27 42 Q31 20 49 10 Q48 29 31 44 Z' fill='none' stroke='%23d5ad70' stroke-width='1.7'/%3E%3Cpath d='M29 42 L48 12 M35 32 Q30 26 27 26' fill='none' stroke='%233b91a0' stroke-width='1.4'/%3E%3Ccircle cx='49' cy='10' r='2' fill='%23d5ad70'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Photos — geometric rosette with small leaves and curling tendrils. */
+#gallery .section-heading h2::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 56'%3E%3Cg fill='none' stroke='%23c99a45' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M2 42 C13 42 10 31 18 29 C24 27 27 33 23 37 C20 40 16 37 18 34 M70 14 C59 14 62 25 54 27 C48 29 45 23 49 19 C52 16 56 19 54 22'/%3E%3Cpath d='M8 12 C16 6 21 10 23 16 M64 44 C56 50 50 46 48 40'/%3E%3C/g%3E%3Cg fill='%230e4560' stroke='%23d5ad70' stroke-width='1.1'%3E%3Cpath d='M8 25 C1 18 5 12 13 15 C17 20 14 25 8 25Z'/%3E%3Cpath d='M64 31 C71 38 67 44 59 41 C55 36 58 31 64 31Z'/%3E%3C/g%3E%3Cg transform='translate(36 28)' fill='none' stroke='%23d5ad70' stroke-width='1.35'%3E%3Cellipse cy='-10' rx='3.5' ry='6'/%3E%3Cellipse cy='10' rx='3.5' ry='6'/%3E%3Cellipse cx='-10' rx='6' ry='3.5'/%3E%3Cellipse cx='10' rx='6' ry='3.5'/%3E%3Cellipse cx='-7' cy='-7' rx='3.5' ry='6' transform='rotate(-45 -7 -7)'/%3E%3Cellipse cx='7' cy='7' rx='3.5' ry='6' transform='rotate(-45 7 7)'/%3E%3Cellipse cx='7' cy='-7' rx='3.5' ry='6' transform='rotate(45 7 -7)'/%3E%3Cellipse cx='-7' cy='7' rx='3.5' ry='6' transform='rotate(45 -7 7)'/%3E%3Ccircle r='2.2' fill='%233b91a0' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Audio/video — sound waves growing from delicate botanical curls. */
+#audio .section-heading h2::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 56'%3E%3Cg fill='none' stroke='%23c99a45' stroke-width='1.35' stroke-linecap='round'%3E%3Cpath d='M3 42 C13 42 10 31 18 29 C24 27 27 33 23 37 C20 40 16 37 18 34 M69 14 C59 14 62 25 54 27 C48 29 45 23 49 19 C52 16 56 19 54 22'/%3E%3Cpath d='M8 13 C16 7 21 10 23 16 M64 43 C56 49 50 46 48 40'/%3E%3C/g%3E%3Cg fill='%230e4560' stroke='%233b91a0' stroke-width='1.1'%3E%3Cpath d='M8 25 C2 17 6 13 14 16 C17 21 14 25 8 25Z'/%3E%3Cpath d='M64 31 C70 39 66 43 58 40 C55 35 58 31 64 31Z'/%3E%3C/g%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M23 21 Q28 11 33 21 T43 21 T53 21' stroke='%23d5ad70' stroke-width='1.8'/%3E%3Cpath d='M23 29 Q28 19 33 29 T43 29 T53 29' stroke='%233b91a0' stroke-width='1.6'/%3E%3Cpath d='M23 37 Q28 27 33 37 T43 37 T53 37' stroke='%23d5ad70' stroke-width='1.3'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* About — nested diamond with fine curling stems and jewel-toned leaves. */
+#about .about-layout > h2::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 56'%3E%3Cg fill='none' stroke='%23c99a45' stroke-width='1.35' stroke-linecap='round'%3E%3Cpath d='M3 42 C13 42 10 31 18 29 C24 27 27 33 23 37 C20 40 16 37 18 34 M69 14 C59 14 62 25 54 27 C48 29 45 23 49 19 C52 16 56 19 54 22'/%3E%3Cpath d='M8 13 C16 7 21 10 23 16 M64 43 C56 49 50 46 48 40'/%3E%3C/g%3E%3Cg fill='%230e4560' stroke='%23d5ad70' stroke-width='1.1'%3E%3Cpath d='M8 25 C2 17 6 13 14 16 C17 21 14 25 8 25Z'/%3E%3Cpath d='M64 31 C70 39 66 43 58 40 C55 35 58 31 64 31Z'/%3E%3C/g%3E%3Cpath d='M36 8 L54 28 L36 48 L18 28 Z' fill='none' stroke='%23d5ad70' stroke-width='1.7'/%3E%3Cpath d='M36 15 L47 28 L36 41 L25 28 Z' fill='none' stroke='%233b91a0' stroke-width='1.5'/%3E%3Cpath d='M36 20 L43 28 L36 36 L29 28 Z' fill='none' stroke='%230e4560' stroke-width='1.3'/%3E%3Ccircle cx='36' cy='28' r='2' fill='%23d5ad70'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 650px) {
+  .section-heading h2::before,
+  .about-layout > h2::before {
+    flex-basis: 46px !important;
+    width: 46px !important;
+    height: 40px !important;
+  }
+}
