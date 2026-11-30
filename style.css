@@ -367,3 +367,26 @@ html[data-theme="light"] .grain { opacity: .012; }
     padding-inline: 2px;
   }
 }
+
+/* Dusty rose color for published post titles only */
+.post-card h3,
+.post-card-summary h3,
+.article-header h1 {
+  color: #C69A9A !important;
+}
+
+.post-card-link:hover h3,
+.post-card-summary:hover h3,
+.post-card[open] .post-card-summary h3 {
+  color: #C69A9A !important;
+}
+
+/* Darker dusty rose for readable titles in the light theme */
+html[data-theme="light"] .post-card h3,
+html[data-theme="light"] .post-card-summary h3,
+html[data-theme="light"] .article-header h1,
+html[data-theme="light"] .post-card-link:hover h3,
+html[data-theme="light"] .post-card-summary:hover h3,
+html[data-theme="light"] .post-card[open] .post-card-summary h3 {
+  color: #985F67 !important;
+}
