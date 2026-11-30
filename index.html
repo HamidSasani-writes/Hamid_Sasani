@@ -22,7 +22,10 @@
       <a href="#audio" data-fa="صوت‌ها" data-en="Audio">صوت‌ها</a>
       <a href="#about" data-fa="درباره" data-en="About">درباره</a>
     </nav>
-    <button class="lang-switch" id="langSwitch" type="button">EN</button>
+    <div class="topbar-controls">
+      <button class="theme-switch" id="themeSwitch" type="button" aria-label="تغییر به حالت روشن" title="تغییر تم">☼</button>
+      <button class="lang-switch" id="langSwitch" type="button">EN</button>
+    </div>
   </header>
 
   <main id="home">
@@ -141,6 +144,32 @@
   </main>
 
   <footer><span>© <span id="year"></span></span><span data-fa="نوشته‌ها، عکس‌ها و صوت‌ها" data-en="Words, images, and sound">نوشته‌ها، عکس‌ها و صوت‌ها</span><a href="#home">↑</a></footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const button = document.getElementById('themeSwitch');
+      if (!button) return;
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        button.textContent = theme === 'light' ? '☾' : '☼';
+        button.setAttribute('aria-label', theme === 'light' ? 'تغییر به حالت تاریک' : 'تغییر به حالت روشن');
+        button.setAttribute('title', theme === 'light' ? 'حالت تاریک' : 'حالت روشن');
+      }
+
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('hamid-site-theme'); } catch (e) {}
+      applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+
+      button.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyTheme(next);
+        try { localStorage.setItem('hamid-site-theme', next); } catch (e) {}
+      });
+    })();
+  </script>
+
   <script src="{{ '/script.js' | relative_url }}"></script>
   <script>
     (function () {
