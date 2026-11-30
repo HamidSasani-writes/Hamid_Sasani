@@ -788,26 +788,23 @@ html[data-theme="light"] .audio-item {
 }
 
 
-/* Final shared ivy treatment: the vine physically frames each heading. */
-.section-heading h2,
-.about-layout > h2 {
-  position: relative !important;
-  display: inline-block !important;
-  width: max-content !important;
-  max-width: 100% !important;
-  padding: 13px 24px 15px !important;
-  margin: 4px 0 0 !important;
-  line-height: 1.65 !important;
-  isolation: isolate !important;
-  z-index: 0 !important;
-  overflow: visible !important;
-}
-
-/* Remove the earlier individual pen/flower/wave/diamond icons. */
+/* FINAL FIX: one shared ivy vine around all four section titles. */
 .section-heading h2::before,
 .about-layout > h2::before {
   content: none !important;
   display: none !important;
+  background: none !important;
+}
+
+.section-heading h2,
+.about-layout > h2 {
+  position: relative !important;
+  display: inline-block !important;
+  isolation: isolate;
+  overflow: visible !important;
+  padding: 18px 30px 20px !important;
+  margin: -12px -18px -8px !important;
+  z-index: 0;
 }
 
 .section-heading h2::after,
@@ -815,10 +812,10 @@ html[data-theme="light"] .audio-item {
   content: "" !important;
   display: block !important;
   position: absolute !important;
-  inset: -10px -12px -10px -12px !important;
   z-index: -1 !important;
+  inset: -9px -10px -9px -10px !important;
   pointer-events: none !important;
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%2090'%3E%3Cg%20fill='none'%20stroke='%23c99a45'%20stroke-width='1.7'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M18%2072%20C7%2058%209%2036%2022%2021%20C34%207%2054%207%2070%2012%20C99%2020%20119%208%20148%2010%20C180%2012%20201%207%20227%2013%20C254%2019%20278%2012%20287%2030%20C296%2047%20289%2065%20276%2076%20C263%2087%20244%2083%20231%2077'/%3E%3Cpath%20d='M22%2021%20C10%2017%208%208%2017%205%20C27%206%2030%2014%2022%2021'/%3E%3Cpath%20d='M70%2012%20C64%201%2070%20-3%2080%203%20C85%208%2080%2014%2070%2012'/%3E%3Cpath%20d='M148%2010%20C143%200%20151%20-3%20159%203%20C163%208%20158%2012%20148%2010'/%3E%3Cpath%20d='M227%2013%20C226%202%20235%200%20242%207%20C245%2013%20237%2017%20227%2013'/%3E%3Cpath%20d='M287%2030%20C299%2023%20305%2031%20298%2040%20C292%2044%20286%2039%20287%2030'/%3E%3Cpath%20d='M276%2076%20C284%2087%20277%2094%20267%2088%20C263%2082%20268%2076%20276%2076'/%3E%3C/g%3E%3Cg%20fill='%230e4560'%20stroke='%233b91a0'%20stroke-width='1.2'%3E%3Cpath%20d='M43%2013%20C31%202%2037%20-5%2049%201%20C56%207%2052%2013%2043%2013Z'/%3E%3Cpath%20d='M105%2014%20C98%201%20105%20-4%20115%204%20C119%2010%20114%2015%20105%2014Z'/%3E%3Cpath%20d='M190%2011%20C183%20-1%20191%20-5%20200%203%20C204%209%20199%2014%20190%2011Z'/%3E%3Cpath%20d='M260%2018%20C254%205%20262%202%20270%2011%20C273%2017%20268%2021%20260%2018Z'/%3E%3Cpath%20d='M291%2056%20C304%2051%20308%2059%20298%2067%20C291%2069%20287%2063%20291%2056Z'/%3E%3Cpath%20d='M247%2082%20C252%2095%20243%2098%20236%2088%20C235%2081%20241%2078%20247%2082Z'/%3E%3Cpath%20d='M45%2082%20C34%2091%2028%2084%2036%2075%20C43%2072%2048%2077%2045%2082Z'/%3E%3C/g%3E%3Cg%20fill='none'%20stroke='%233b91a0'%20stroke-width='1.1'%20stroke-linecap='round'%3E%3Cpath%20d='M43%2013%20Q45%206%2049%201%20M105%2014%20Q108%207%20115%204%20M190%2011%20Q194%205%20200%203%20M260%2018%20Q264%2012%20270%2011%20M291%2056%20Q296%2060%20298%2067%20M247%2082%20Q242%2088%20236%2088%20M45%2082%20Q40%2081%2036%2075'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%20110'%3E%3Cg%20fill='none'%20stroke='%23c99a45'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M22%2086%20C4%2068%2013%2040%2035%2027%20C57%2014%2075%2028%2091%2019%20C112%207%20125%2023%20146%2016%20C172%207%20188%2023%20207%2016%20C231%207%20248%2024%20270%2017%20C293%2010%20313%2023%20332%2031%20C359%2043%20383%2066%20367%2087%20C354%20103%20330%2094%20315%2086'/%3E%3Cpath%20d='M35%2027%20C24%2012%2030%203%2043%207%20C54%2012%2050%2023%2035%2027'/%3E%3Cpath%20d='M91%2019%20C82%203%2091%20-3%20103%205%20C111%2013%20104%2021%2091%2019'/%3E%3Cpath%20d='M146%2016%20C140%201%20151%20-4%20161%205%20C166%2013%20158%2019%20146%2016'/%3E%3Cpath%20d='M207%2016%20C202%201%20213%20-3%20223%206%20C228%2014%20219%2020%20207%2016'/%3E%3Cpath%20d='M270%2017%20C267%202%20279%20-2%20288%208%20C291%2016%20281%2021%20270%2017'/%3E%3Cpath%20d='M332%2031%20C335%2015%20348%2014%20353%2027%20C354%2037%20342%2039%20332%2031'/%3E%3Cpath%20d='M367%2087%20C381%2088%20386%20101%20373%20105%20C361%20106%20357%2095%20367%2087'/%3E%3Cpath%20d='M315%2086%20C313%20102%20300%20106%20294%2094%20C292%2084%20304%2079%20315%2086'/%3E%3Cpath%20d='M72%2091%20C62%20104%2049%2099%2053%2087%20C58%2078%2068%2081%2072%2091'/%3E%3C/g%3E%3Cg%20fill='%230e4560'%20stroke='%233b91a0'%20stroke-width='1.5'%3E%3Cpath%20d='M56%2035%20C39%2019%2045%209%2061%2014%20C72%2023%2067%2034%2056%2035Z'/%3E%3Cpath%20d='M119%2028%20C104%2012%20112%203%20126%2010%20C135%2019%20130%2029%20119%2028Z'/%3E%3Cpath%20d='M178%2028%20C163%2012%20171%203%20185%2010%20C194%2019%20189%2029%20178%2028Z'/%3E%3Cpath%20d='M239%2028%20C224%2012%20232%203%20246%2010%20C255%2019%20250%2029%20239%2028Z'/%3E%3Cpath%20d='M300%2029%20C288%2012%20297%206%20310%2015%20C316%2025%20309%2033%20300%2029Z'/%3E%3Cpath%20d='M350%2057%20C369%2044%20376%2055%20363%2068%20C352%2072%20345%2065%20350%2057Z'/%3E%3Cpath%20d='M337%2091%20C345%20108%20334%20113%20324%20100%20C321%2089%20330%2084%20337%2091Z'/%3E%3Cpath%20d='M91%2088%20C80%20105%2068%2099%2074%2085%20C82%2077%2089%2080%2091%2088Z'/%3E%3C/g%3E%3Cg%20fill='none'%20stroke='%233b91a0'%20stroke-width='1.2'%20stroke-linecap='round'%3E%3Cpath%20d='M56%2035%20Q58%2023%2061%2014%20M119%2028%20Q122%2017%20126%2010%20M178%2028%20Q181%2017%20185%2010%20M239%2028%20Q242%2017%20246%2010%20M300%2029%20Q304%2020%20310%2015%20M350%2057%20Q359%2057%20363%2068%20M337%2091%20Q331%2096%20324%20100%20M91%2088%20Q82%2087%2074%2085'/%3E%3C/g%3E%3C/svg%3E") !important;
   background-repeat: no-repeat !important;
   background-position: center !important;
   background-size: 100% 100% !important;
@@ -828,10 +825,11 @@ html[data-theme="light"] .audio-item {
 @media (max-width: 650px) {
   .section-heading h2,
   .about-layout > h2 {
-    padding: 10px 18px 12px !important;
+    padding: 15px 24px 17px !important;
+    margin: -9px -12px -6px !important;
   }
   .section-heading h2::after,
   .about-layout > h2::after {
-    inset: -8px -9px -8px -9px !important;
+    inset: -7px -8px -7px -8px !important;
   }
 }
