@@ -594,3 +594,87 @@ html[data-theme="light"] .audio-item { background: transparent; }
   .post-card { padding-inline: 0; }
   .audio-item { padding: 22px 0; }
 }
+
+
+
+/* Final layout correction: open sections, original dark canvas, full-width post rows. */
+:root {
+  --bg: #0b0c0e;
+}
+html:not([data-theme="light"]) body {
+  background: #0b0c0e;
+}
+.section {
+  position: relative;
+  margin: 0 !important;
+  padding: 105px 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.section-heading {
+  padding: 0 !important;
+  border: 0 !important;
+  margin-bottom: 45px !important;
+}
+.post-card {
+  margin: 0 !important;
+  padding-inline: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.post-card[open] {
+  background: transparent !important;
+}
+.post-card-summary {
+  padding-inline: 0 !important;
+}
+.inline-post-content {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.audio-item {
+  margin: 0 !important;
+  padding: 22px 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.audio-item:last-child {
+  border-bottom: 1px solid var(--line) !important;
+}
+html[data-theme="light"] .section,
+html[data-theme="light"] .post-card,
+html[data-theme="light"] .post-card[open],
+html[data-theme="light"] .inline-post-content,
+html[data-theme="light"] .audio-item {
+  background: transparent !important;
+}
+@media (max-width: 650px) {
+  .section {
+    margin: 0 !important;
+    padding: 75px 0 !important;
+  }
+  .section-heading {
+    margin-bottom: 45px !important;
+  }
+  .post-card,
+  .post-card-summary {
+    padding-inline: 0 !important;
+  }
+  .inline-post-content {
+    padding-inline: 0 !important;
+  }
+  .audio-item {
+    padding: 22px 0 !important;
+  }
+}
