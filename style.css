@@ -186,7 +186,7 @@ body.en .hero h1 { font-family: "DM Sans", "Vazirmatn", sans-serif; }
   .inline-post-content li,
   .inline-post-content blockquote,
   .inline-post-content td {
-    font-size: 14px !important;
+    font-size: 15px !important;
     line-height: 1.8 !important;
   }
 }
