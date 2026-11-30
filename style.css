@@ -725,3 +725,43 @@ html[data-theme="light"] .audio-item {
     height: 40px !important;
   }
 }
+
+
+/* One shared living ivy flourish beneath all four section titles. */
+.section-heading h2,
+.about-layout > h2 {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 5px !important;
+}
+
+.section-heading h2::before,
+.about-layout > h2::before {
+  content: none !important;
+  display: none !important;
+}
+
+.section-heading h2::after,
+.about-layout > h2::after {
+  content: "";
+  display: block !important;
+  width: 190px !important;
+  max-width: 100% !important;
+  height: 30px !important;
+  margin-top: 1px !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20220%2034'%3E%3Cg%20fill='none'%20stroke='%23c99a45'%20stroke-width='1.25'%20stroke-linecap='round'%3E%3Cpath%20d='M3%2025%20C22%2025%2017%2012%2031%2013%20C40%2014%2040%2025%2032%2025%20C26%2025%2026%2018%2031%2017'/%3E%3Cpath%20d='M38%2022%20C56%2022%2055%209%2069%2010%20C78%2011%2079%2021%2071%2022%20C65%2023%2064%2016%2069%2014'/%3E%3Cpath%20d='M83%2020%20C101%2020%2099%207%20113%208%20C122%209%20122%2019%20114%2020%20C108%2020%20108%2013%20113%2012'/%3E%3Cpath%20d='M128%2019%20C146%2019%20145%208%20158%209%20C167%2010%20167%2020%20159%2020%20C153%2020%20153%2013%20158%2012'/%3E%3Cpath%20d='M174%2021%20C190%2021%20190%2011%20202%2012%20C211%2013%20211%2022%20203%2023%20C197%2023%20197%2016%20202%2015'/%3E%3C/g%3E%3Cg%20fill='%230e4560'%20stroke='%233b91a0'%20stroke-width='1'%3E%3Cpath%20d='M17%2018%20C8%2010%2011%205%2020%208%20C24%2012%2023%2017%2017%2018Z'/%3E%3Cpath%20d='M48%2015%20C42%205%2047%202%2054%208%20C56%2013%2053%2016%2048%2015Z'/%3E%3Cpath%20d='M91%2013%20C84%204%2089%200%2097%206%20C99%2010%2096%2014%2091%2013Z'/%3E%3Cpath%20d='M139%2013%20C132%204%20137%201%20145%207%20C147%2011%20144%2014%20139%2013Z'/%3E%3Cpath%20d='M185%2015%20C178%206%20183%203%20191%209%20C193%2013%20190%2016%20185%2015Z'/%3E%3C/g%3E%3Cg%20fill='none'%20stroke='%233b91a0'%20stroke-width='1.15'%20stroke-linecap='round'%3E%3Cpath%20d='M24%2026%20Q26%2019%2032%2020%20M57%2022%20Q60%2014%2067%2015%20M103%2020%20Q106%2012%20112%2013%20M151%2020%20Q154%2013%20160%2014%20M195%2022%20Q198%2016%20204%2017'/%3E%3C/g%3E%3Cg%20fill='%23d5ad70'%3E%3Ccircle%20cx='3'%20cy='25'%20r='1.5'/%3E%3Ccircle%20cx='218'%20cy='25'%20r='1.5'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right center !important;
+  background-size: 100% 100% !important;
+  opacity: .9 !important;
+}
+
+@media (max-width: 650px) {
+  .section-heading h2::after,
+  .about-layout > h2::after {
+    width: 155px !important;
+    height: 26px !important;
+  }
+}
