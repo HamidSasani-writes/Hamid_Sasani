@@ -170,13 +170,13 @@ body.en .hero h1 { font-family: "DM Sans", "Vazirmatn", sans-serif; }
 @media(max-width:650px){.writing-search-wrap{margin:-12px 0 22px;max-width:none}.writing-search{font-size:12px}}
 
 
-/* Larger font for published post content only */
+/* More compact typography for published post content only */
 .inline-post-content p,
 .inline-post-content li,
 .inline-post-content blockquote,
 .inline-post-content td {
-  font-size: 23px !important;
-  line-height: 2 !important;
+  font-size: 19px !important;
+  line-height: 1.85 !important;
 }
 
 @media (max-width: 768px) {
@@ -184,8 +184,8 @@ body.en .hero h1 { font-family: "DM Sans", "Vazirmatn", sans-serif; }
   .inline-post-content li,
   .inline-post-content blockquote,
   .inline-post-content td {
-    font-size: 18px !important;
-    line-height: 1.9 !important;
+    font-size: 16px !important;
+    line-height: 1.8 !important;
   }
 }
 
