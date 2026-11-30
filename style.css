@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap");
+
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Arabic:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap');
 *{box-sizing:border-box}
 :root{--bg:#0b0c0e;--panel:#111316;--text:#e9e7e2;--muted:#85878a;--line:#292b2f;--accent:#d5ad70}
@@ -237,4 +239,22 @@ body.en .hero h1 { font-family: "DM Sans", "Vazirmatn", sans-serif; }
   .article-content { font-size: 17px; }
   .article-content h2 { font-size: 25px; }
   .article-content h3 { font-size: 22px; }
+}
+
+
+/* Experimental typeface: Noto Naskh Arabic for published post text only */
+.inline-post-content {
+  font-family: "Noto Naskh Arabic", serif !important;
+}
+.inline-post-content p,
+.inline-post-content li,
+.inline-post-content blockquote,
+.inline-post-content td,
+.inline-post-content h1,
+.inline-post-content h2,
+.inline-post-content h3,
+.inline-post-content h4,
+.inline-post-content strong,
+.inline-post-content em {
+  font-family: "Noto Naskh Arabic", serif !important;
 }
