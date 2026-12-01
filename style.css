@@ -625,3 +625,44 @@ html[data-theme="light"] .audio-item {
     padding: 22px 0 !important;
   }
 }
+
+
+/* Delicate botanical ornament above each main section title. */
+.section-heading h2,
+.about h2 {
+  position: relative;
+  display: inline-block;
+  padding-top: 54px;
+  isolation: isolate;
+}
+.section-heading h2::before,
+.about h2::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -8px;
+  right: -14px;
+  width: clamp(145px, 19vw, 205px);
+  height: 82px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20140%22%3E%0A%3Cg%20fill%3D%22none%22%20stroke%3D%22%23d5ad70%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%3E%0A%3Cpath%20d%3D%22M8%20116%20C58%20104%2054%2057%20104%2049%20C145%2042%20160%2083%20198%2079%20C239%2075%20247%2029%20310%2013%22%2F%3E%0A%3Cpath%20d%3D%22M70%2087%20C91%2079%20105%2063%20119%2043%22%2F%3E%0A%3Cpath%20d%3D%22M166%2075%20C187%2059%20203%2047%20220%2029%22%2F%3E%0A%3Cpath%20d%3D%22M224%2075%20C247%2085%20270%2069%20294%2045%22%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20fill%3D%22%230d6570%22%20stroke%3D%22%23d5ad70%22%20stroke-width%3D%221.25%22%3E%0A%3Cpath%20d%3D%22M62%2088%20C38%2084%2032%2065%2043%2057%20C63%2062%2070%2075%2062%2088Z%22%2F%3E%0A%3Cpath%20d%3D%22M103%2054%20C83%2043%2083%2024%2096%2018%20C113%2030%20115%2044%20103%2054Z%22%2F%3E%0A%3Cpath%20d%3D%22M144%2068%20C124%2076%20108%2066%20112%2052%20C131%2044%20143%2052%20144%2068Z%22%2F%3E%0A%3Cpath%20d%3D%22M190%2078%20C174%2094%20156%2089%20155%2075%20C169%2061%20184%2064%20190%2078Z%22%2F%3E%0A%3Cpath%20d%3D%22M226%2039%20C207%2034%20202%2017%20213%209%20C231%2018%20236%2030%20226%2039Z%22%2F%3E%0A%3Cpath%20d%3D%22M267%2064%20C249%2051%20252%2034%20266%2030%20C282%2044%20281%2057%20267%2064Z%22%2F%3E%0A%3Cpath%20d%3D%22M292%2044%20C281%2025%20291%2012%20306%2015%20C314%2033%20307%2043%20292%2044Z%22%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20fill%3D%22%23d5ad70%22%3E%0A%3Ccircle%20cx%3D%2227%22%20cy%3D%22107%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%2282%22%20cy%3D%2265%22%20r%3D%222.7%22%2F%3E%0A%3Ccircle%20cx%3D%22133%22%20cy%3D%2235%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%22177%22%20cy%3D%2260%22%20r%3D%222.7%22%2F%3E%0A%3Ccircle%20cx%3D%22245%22%20cy%3D%2258%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%22281%22%20cy%3D%2225%22%20r%3D%223%22%2F%3E%0A%3Ccircle%20cx%3D%22306%22%20cy%3D%2213%22%20r%3D%223.2%22%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E") no-repeat right top / contain;
+  pointer-events: none;
+  opacity: .96;
+}
+body.en .section-heading h2::before,
+body.en .about h2::before {
+  right: -14px;
+  left: auto;
+}
+@media (max-width: 650px) {
+  .section-heading h2,
+  .about h2 {
+    padding-top: 45px;
+  }
+  .section-heading h2::before,
+  .about h2::before {
+    top: -7px;
+    right: -9px;
+    width: 145px;
+    height: 66px;
+  }
+}
