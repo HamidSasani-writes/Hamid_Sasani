@@ -1,0 +1,23 @@
+/* Persian Markdown italics — loaded after style.css */
+/* Markdown *text* and _text_ render as <em> inside post content. */
+.inline-post-content em,
+.inline-post-content i {
+  font-family: "Noto Naskh Arabic", "Vazirmatn", serif;
+  font-style: oblique 18deg;
+  font-weight: 500;
+  font-synthesis: style;
+  letter-spacing: 0;
+}
+
+/* Preserve bold when Markdown uses ***bold italic***. */
+.inline-post-content strong em,
+.inline-post-content em strong {
+  font-weight: 700;
+  font-style: oblique 18deg;
+}
+
+/* Keep English italics conventional. */
+body.en .inline-post-content em,
+body.en .inline-post-content i {
+  font-style: italic;
+}
