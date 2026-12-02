@@ -681,3 +681,235 @@ body.en .section-heading h2::after, body.en .about h2::after { left: auto; right
   body.en .section-heading h2, body.en .about h2 { padding: 6px 0 6px 66px !important; }
   body.en .section-heading h2::after, body.en .about h2::after { right: -66px; }
 }
+
+
+/* MOBILE LAYOUT REPAIR — restore a fluid, non-clipping layout on narrow screens. */
+@media screen and (max-width: 650px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+
+  .topbar {
+    width: 100%;
+    min-height: 66px;
+    height: auto;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 12px;
+  }
+  .topbar nav {
+    display: flex;
+    flex: 1 1 225px;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px 13px;
+    overflow: visible;
+  }
+  .topbar nav a {
+    display: inline-block;
+    flex: 0 0 auto;
+    font-size: 11px;
+    line-height: 1.8;
+    white-space: nowrap;
+  }
+  .topbar-controls {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 7px;
+  }
+  .lang-switch { padding: 6px 9px; font-size: 11px; }
+  .theme-switch { width: 32px; height: 32px; }
+
+  main {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 0 18px;
+  }
+  .hero {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 72px 0 64px;
+    overflow: hidden;
+  }
+  .hero h1 {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 8px;
+    margin: 0 auto 12px;
+    font-size: clamp(23px, 6.2vw, 32px);
+    line-height: 1.9;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  .hero-label {
+    max-width: 100%;
+    margin: 0 auto 0 !important;
+    padding: 0 8px;
+    font-size: 13px;
+    text-align: center;
+    line-height: 2;
+  }
+  .hero-actions {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 54px !important;
+    gap: 13px;
+    align-items: flex-start;
+  }
+  .text-link {
+    max-width: 100%;
+    font-size: 13px;
+    gap: 12px;
+  }
+
+  .section {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 62px 0 !important;
+    overflow: hidden;
+  }
+  .section-heading {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin: 0 0 28px !important;
+  }
+  .section-heading > div { min-width: 0; max-width: 100%; }
+  .section-heading h2, .about h2 {
+    display: inline-block !important;
+    max-width: 100%;
+    padding: 5px 58px 5px 0 !important;
+    margin: 0;
+    font-size: clamp(24px, 7vw, 30px) !important;
+    line-height: 1.7;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .section-heading h2::before, .about h2::before {
+    right: 0;
+    width: 42px;
+    height: 42px;
+    background-size: 22px 22px;
+  }
+  .section-heading h2::after, .about h2::after {
+    left: -48px;
+    width: 40px;
+  }
+  .section-heading .muted {
+    max-width: 100%;
+    font-size: 11px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+
+  .writing-search-wrap {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 22px;
+  }
+  .writing-search {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 12px 13px;
+    font-size: 13px;
+  }
+  .writing-list, .post-card { width: 100%; max-width: 100%; min-width: 0; }
+  .post-card { overflow: hidden; }
+  .post-card-summary {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 22px 0 25px !important;
+    overflow-wrap: anywhere;
+  }
+  .post-card-meta {
+    width: 100%;
+    max-width: 100%;
+    gap: 12px;
+    font-size: 11px;
+  }
+  .post-card-summary h3, .post-card h3 {
+    max-width: 100%;
+    margin: 12px 0 8px;
+    font-size: clamp(18px, 5.2vw, 22px) !important;
+    line-height: 1.9;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  .post-card-summary p, .post-card p {
+    max-width: 100%;
+    margin: 0 0 12px;
+    font-size: 13px;
+    line-height: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .post-read-more { font-size: 11px; }
+  .inline-post-content {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0;
+    margin: 0;
+    padding: 22px 0 30px !important;
+    font-size: 17px;
+    line-height: 2.1;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  .inline-post-content img, .article-content img { max-width: 100%; height: auto; }
+
+  .gallery-grid { width: 100%; max-width: 100%; grid-template-columns: 1fr; }
+  .gallery-photo { width: 100%; max-width: 100%; min-width: 0; }
+  .gallery-photo img { width: 100%; max-width: 100%; }
+  .audio-list, .audio-item { width: 100%; max-width: 100%; min-width: 0; }
+  .audio-item audio { width: 100%; max-width: 100%; }
+  .about-layout { width: 100%; max-width: 100%; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .about-copy, .about-copy p { max-width: 100%; overflow-wrap: anywhere; }
+  footer {
+    width: 100%;
+    max-width: 100%;
+    padding: 24px 18px 32px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  body.en .section-heading h2, body.en .about h2 { padding: 5px 0 5px 58px !important; }
+  body.en .section-heading h2::before, body.en .about h2::before { left: 0; right: auto; }
+  body.en .section-heading h2::after, body.en .about h2::after { right: -48px; left: auto; }
+}
+
+@media screen and (max-width: 380px) {
+  .topbar { padding-inline: 10px; gap: 8px; }
+  .topbar nav { flex-basis: 205px; gap: 6px 10px; }
+  .topbar nav a { font-size: 10px; }
+  main { padding-inline: 15px; }
+  .hero h1 { font-size: 23px; }
+  .section-heading h2, .about h2 { font-size: 24px !important; padding-right: 54px !important; }
+  .section-heading h2::before, .about h2::before { width: 39px; height: 39px; }
+  body.en .section-heading h2, body.en .about h2 { padding-left: 54px !important; padding-right: 0 !important; }
+}
