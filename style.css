@@ -1023,3 +1023,29 @@ body.en .about h2::after { left: auto !important; right: -104px !important; tran
   .section-heading h2::before, .about h2::before { width: 68px !important; height: 68px !important; }
   body.en .section-heading h2, body.en .about h2 { padding-left: 74px !important; padding-right: 0 !important; }
 }
+
+
+/* PERSIAN EMPHASIS FIX — preserve the original font and keep dots/diacritics undistorted.
+   Persian Markdown *emphasis* is highlighted without synthetic slanting. */
+html[lang="fa"] .inline-post-content em,
+html[lang="fa"] .inline-post-content i,
+html[lang="fa"] .article-content em,
+html[lang="fa"] .article-content i {
+  font-family: "Noto Naskh Arabic", serif !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+  color: var(--accent) !important;
+  text-shadow: 0 0 0.01px currentColor;
+  letter-spacing: 0 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+/* Keep English italics unchanged. */
+body.en .inline-post-content em,
+body.en .inline-post-content i,
+body.en .article-content em,
+body.en .article-content i {
+  font-style: italic !important;
+  color: inherit;
+}
