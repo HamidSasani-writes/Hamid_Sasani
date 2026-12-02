@@ -4,7 +4,7 @@
 .inline-post-content em,
 .inline-post-content i {
   font-family: "Noto Naskh Arabic", serif !important;
-  font-style: oblique 8deg !important;
+  font-style: oblique 22deg !important;
   font-weight: 500;
   font-synthesis: style;
   letter-spacing: 0;
@@ -16,7 +16,7 @@
 .inline-post-content b em,
 .inline-post-content em b {
   font-weight: 700;
-  font-style: oblique 8deg !important;
+  font-style: oblique 22deg !important;
 }
 
 /* English passages retain the familiar, restrained italic style. */
