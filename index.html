@@ -102,7 +102,7 @@
     </section>
 
     <section class="section" id="audio">
-      <div class="section-heading"><div><h2 data-fa="صوت‌ها و ویدئوها" data-en="Audio & Video">صوت‌ها و ویدئوها</h2></div><span class="muted" data-fa="صوت‌ها و ویدئوها" data-en="Audio and video files">صوت‌ها و ویدئوها</span></div>
+      <div class="section-heading"><div><h2 data-fa="صوت‌ها و ویدئوها" data-en="Audio">صوت‌ها و ویدئوها</h2></div><span class="muted" data-fa="صوت‌ها و ویدئوها" data-en="Audio and video files">صوت‌ها و ویدئوها</span></div>
       <div class="audio-list">
         {% assign audio_files = site.static_files | where_exp: "file", "file.path contains '/audio/'" %}
         {% assign audio_count = 0 %}
