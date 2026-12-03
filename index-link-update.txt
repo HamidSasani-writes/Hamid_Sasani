@@ -1,10 +1,5 @@
-در فایل index.html فقط این تغییر را بده:
+این یک خط را در فایل index.html، داخل بخش <head> و بلافاصله بعد از خط بارگذاری style.css قرار بده:
 
-خط فعلی:
-<link rel="stylesheet" href="{{ '/persian-markdown-italic.css' | relative_url }}?v=1">
+<link rel="stylesheet" href="{{ '/writing-pencil-icon-fix.css' | relative_url }}?v=20261203-pen-ring-fix">
 
-خط جدید:
-<link rel="stylesheet" href="{{ '/persian-markdown-italic.css' | relative_url }}?v=20261203-restore">
-
-بقیه کد index.html و فایل style.css را تغییر نده.
-فایل persian-markdown-italic.css را با فایل داخل این بسته جایگزین کن.
+نکته: اگر همین فایل قبلاً در ریشهٔ مخزن وجود دارد، فایل جدید را جایگزین آن کن. نام فایل باید دقیقاً writing-pencil-icon-fix.css باشد.
