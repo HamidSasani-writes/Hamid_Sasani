@@ -1,18 +1,18 @@
-/*
-  Persian Markdown italic + bold-italic restoration.
-  Replace the existing persian-markdown-italic.css with this file.
-  Loaded AFTER style.css, these rules override the old gold emphasis rule.
-*/
+/* Persian Markdown italics — real Amiri Italic face.
+   Replace the repository's existing persian-markdown-italic.css with this file.
+   This stylesheet is loaded after style.css. */
 
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@1,400;1,700&display=swap');
+
+/* Persian italic text only */
 html[lang="fa"] .inline-post-content em,
 html[lang="fa"] .inline-post-content i,
 html[lang="fa"] .article-content em,
 html[lang="fa"] .article-content i {
-  font-family: "Noto Naskh Arabic", serif !important;
-  font-style: oblique 18deg !important;
-  font-weight: 500 !important;
-  color: inherit !important;
-  font-synthesis: style !important;
+  font-family: "Amiri", serif !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  font-synthesis: none !important;
   letter-spacing: 0 !important;
   text-decoration: none !important;
   text-shadow: none !important;
@@ -20,17 +20,18 @@ html[lang="fa"] .article-content i {
   filter: none !important;
 }
 
-/* Preserve bold when Markdown uses ***bold italic***. */
+/* Preserve bold in Markdown bold-italic (***text***). */
 html[lang="fa"] .inline-post-content strong em,
 html[lang="fa"] .inline-post-content em strong,
 html[lang="fa"] .article-content strong em,
 html[lang="fa"] .article-content em strong {
+  font-family: "Amiri", serif !important;
+  font-style: italic !important;
   font-weight: 700 !important;
-  font-style: oblique 18deg !important;
-  color: inherit !important;
+  font-synthesis: none !important;
 }
 
-/* Keep English italics conventional. */
+/* Leave English italic styling unchanged. */
 body.en .inline-post-content em,
 body.en .inline-post-content i,
 body.en .article-content em,
