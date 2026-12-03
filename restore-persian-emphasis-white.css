@@ -1,0 +1,9 @@
+/* Restore the original text color for Persian italic/emphasis.
+   Only the color changes: font, weight, italic treatment, spacing,
+   and punctuation positioning remain exactly as currently defined. */
+html[lang="fa"] .inline-post-content em,
+html[lang="fa"] .inline-post-content i,
+html[lang="fa"] .article-content em,
+html[lang="fa"] .article-content i {
+  color: #f2f0eb !important;
+}
