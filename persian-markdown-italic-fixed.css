@@ -1,0 +1,41 @@
+/* Persian Markdown italics — remove the gold accent override.
+   Replace the existing persian-markdown-italic.css with this file. */
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@1,400;1,700&display=swap');
+
+/* Persian italic: retain the dedicated font and inherit the surrounding text color. */
+html[lang="fa"] .inline-post-content em,
+html[lang="fa"] .inline-post-content i,
+html[lang="fa"] .article-content em,
+html[lang="fa"] .article-content i {
+  font-family: "Amiri", serif !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  font-synthesis: none !important;
+  color: inherit !important;
+  text-shadow: none !important;
+  letter-spacing: 0 !important;
+  text-decoration: none !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+/* Preserve bold weight in Markdown bold-italic. */
+html[lang="fa"] .inline-post-content strong em,
+html[lang="fa"] .inline-post-content em strong,
+html[lang="fa"] .article-content strong em,
+html[lang="fa"] .article-content em strong {
+  font-family: "Amiri", serif !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+  color: inherit !important;
+}
+
+/* Keep English italics unchanged. */
+body.en .inline-post-content em,
+body.en .inline-post-content i,
+body.en .article-content em,
+body.en .article-content i {
+  font-style: italic !important;
+  color: inherit !important;
+}
