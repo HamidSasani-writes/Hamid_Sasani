@@ -1,0 +1,61 @@
+/* Persian Markdown italics — Amiri Italic.
+   Replace the repository's persian-markdown-italic.css with this file.
+   Explicitly neutralizes the site's gold accent color on italic text,
+   including italic text inside links and links inside italic text. */
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@1,400;1,700&display=swap');
+
+html[lang="fa"] .inline-post-content em,
+html[lang="fa"] .inline-post-content i,
+html[lang="fa"] .article-content em,
+html[lang="fa"] .article-content i,
+html[lang="fa"] .inline-post-content em a,
+html[lang="fa"] .inline-post-content a em,
+html[lang="fa"] .inline-post-content i a,
+html[lang="fa"] .inline-post-content a i,
+html[lang="fa"] .article-content em a,
+html[lang="fa"] .article-content a em,
+html[lang="fa"] .article-content i a,
+html[lang="fa"] .article-content a i {
+  font-family: "Amiri", serif !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  font-synthesis: none !important;
+  color: inherit !important;
+  text-shadow: none !important;
+  letter-spacing: 0 !important;
+  text-decoration: none !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+html[lang="fa"] .inline-post-content strong em,
+html[lang="fa"] .inline-post-content em strong,
+html[lang="fa"] .article-content strong em,
+html[lang="fa"] .article-content em strong {
+  font-family: "Amiri", serif !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+  font-synthesis: none !important;
+  color: inherit !important;
+}
+
+/* The light-theme long-form text color in style.css is #292929. */
+html[lang="fa"][data-theme="light"] .inline-post-content em,
+html[lang="fa"][data-theme="light"] .inline-post-content i,
+html[lang="fa"][data-theme="light"] .article-content em,
+html[lang="fa"][data-theme="light"] .article-content i,
+html[lang="fa"][data-theme="light"] .inline-post-content em a,
+html[lang="fa"][data-theme="light"] .inline-post-content a em,
+html[lang="fa"][data-theme="light"] .article-content em a,
+html[lang="fa"][data-theme="light"] .article-content a em {
+  color: #292929 !important;
+}
+
+/* Leave English italic styling unchanged. */
+body.en .inline-post-content em,
+body.en .inline-post-content i,
+body.en .article-content em,
+body.en .article-content i {
+  font-style: italic !important;
+}
