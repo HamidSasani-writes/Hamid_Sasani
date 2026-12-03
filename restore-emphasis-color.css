@@ -1,0 +1,8 @@
+/* Restore the original text color for Persian emphasized text.
+   Keep the existing Persian font, weight, and dot-safe styling unchanged. */
+html[lang="fa"] .inline-post-content em,
+html[lang="fa"] .inline-post-content i,
+html[lang="fa"] .article-content em,
+html[lang="fa"] .article-content i {
+  color: inherit !important;
+}
