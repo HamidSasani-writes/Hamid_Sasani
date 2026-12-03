@@ -1,0 +1,10 @@
+در فایل index.html فقط این تغییر را بده:
+
+خط فعلی:
+<link rel="stylesheet" href="{{ '/persian-markdown-italic.css' | relative_url }}?v=1">
+
+خط جدید:
+<link rel="stylesheet" href="{{ '/persian-markdown-italic.css' | relative_url }}?v=20261203-restore">
+
+بقیه کد index.html و فایل style.css را تغییر نده.
+فایل persian-markdown-italic.css را با فایل داخل این بسته جایگزین کن.

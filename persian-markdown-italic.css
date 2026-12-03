@@ -1,29 +1,40 @@
-/* Elegant Persian Markdown italics for the expanded writing area.
-   Jekyll/Kramdown converts *text* and _text_ into <em> automatically. */
+/*
+  Persian Markdown italic + bold-italic restoration.
+  Replace the existing persian-markdown-italic.css with this file.
+  Loaded AFTER style.css, these rules override the old gold emphasis rule.
+*/
 
-.inline-post-content em,
-.inline-post-content i {
+html[lang="fa"] .inline-post-content em,
+html[lang="fa"] .inline-post-content i,
+html[lang="fa"] .article-content em,
+html[lang="fa"] .article-content i {
   font-family: "Noto Naskh Arabic", serif !important;
-  font-style: oblique 14deg !important;
-  font-weight: 500;
-  font-synthesis: style;
-  letter-spacing: 0;
+  font-style: oblique 18deg !important;
+  font-weight: 500 !important;
+  color: inherit !important;
+  font-synthesis: style !important;
+  letter-spacing: 0 !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  transform: none !important;
+  filter: none !important;
 }
 
-/* Keep bold-italic combinations visibly balanced. */
-.inline-post-content strong em,
-.inline-post-content em strong,
-.inline-post-content b em,
-.inline-post-content em b {
-  font-weight: 700;
-  font-style: oblique 14deg !important;
+/* Preserve bold when Markdown uses ***bold italic***. */
+html[lang="fa"] .inline-post-content strong em,
+html[lang="fa"] .inline-post-content em strong,
+html[lang="fa"] .article-content strong em,
+html[lang="fa"] .article-content em strong {
+  font-weight: 700 !important;
+  font-style: oblique 18deg !important;
+  color: inherit !important;
 }
 
-/* English passages retain the familiar, restrained italic style. */
+/* Keep English italics conventional. */
 body.en .inline-post-content em,
 body.en .inline-post-content i,
-body.en .inline-post-content strong em,
-body.en .inline-post-content em strong {
-  font-family: inherit !important;
+body.en .article-content em,
+body.en .article-content i {
   font-style: italic !important;
+  color: inherit !important;
 }
