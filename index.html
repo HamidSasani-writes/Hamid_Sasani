@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=20261202-ivy-final">
-  <link rel="stylesheet" href="{{ '/persian-markdown-italic.css' | relative_url }}?v=20261202-italic-3">
+  <link rel="stylesheet" href="{{ '/persian-markdown-italic.css' | relative_url }}?v=20261203-italic-4">
   <link rel="stylesheet" href="{{ '/comments.css' | relative_url }}">
 </head>
 <body>
@@ -28,7 +28,6 @@
       <button class="lang-switch" id="langSwitch" type="button">EN</button>
     </div>
   </header>
-
   <main id="home">
     <section class="hero">
       <h1 data-fa="جایی برای نوشتن و دیدن و شنیدن" data-en="A place to write, see, and listen">جایی برای نوشتن و دیدن و شنیدن</h1>
@@ -40,7 +39,6 @@
         <a class="text-link" href="#about"><span data-fa="درباره‌ی من" data-en="A little about me">درباره‌ی من</span><span aria-hidden="true">↙</span></a>
       </div>
     </section>
-
     <section class="section" id="writing">
       <div class="section-heading"><div><h2 data-fa="نوشته‌ها" data-en="Writing">نوشته‌ها</h2></div></div>
       <div class="writing-search-wrap">
@@ -81,7 +79,6 @@
         {% endif %}
       </div>
     </section>
-
     <section class="section" id="gallery">
       <div class="section-heading"><div><h2 data-fa="عکس‌ها" data-en="Photographs">عکس‌ها</h2></div><span class="muted" data-fa="چیزهایی که دیده‌ام" data-en="Scenes and moments worth keeping">چیزهایی که دیده‌ام</span></div>
       <div class="gallery-grid">
@@ -101,7 +98,6 @@
         {% endif %}
       </div>
     </section>
-
     <section class="section" id="audio">
       <div class="section-heading"><div><h2 data-fa="صوت‌ها و ویدئوها" data-en="Audio">صوت‌ها و ویدئوها</h2></div><span class="muted" data-fa="صوت‌ها و ویدئوها" data-en="Audio and video files">صوت‌ها و ویدئوها</span></div>
       <div class="audio-list">
@@ -132,7 +128,6 @@
         {% endif %}
       </div>
     </section>
-
     <section class="about section" id="about">
       <div class="about-layout">
         <h2 data-fa="درباره‌ی من" data-en="A little about me">درباره‌ی من</h2>
@@ -143,7 +138,6 @@
       </div>
     </section>
   </main>
-
   <footer><span>© <span id="year"></span></span><span data-fa="نوشته‌ها، عکس‌ها و صوت‌ها" data-en="Words, images, and sound">نوشته‌ها، عکس‌ها و صوت‌ها</span><a href="#home">↑</a></footer>
 
   <script>
@@ -151,14 +145,12 @@
       const root = document.documentElement;
       const button = document.getElementById('themeSwitch');
       if (!button) return;
-
       function applyTheme(theme) {
         root.setAttribute('data-theme', theme);
         button.textContent = theme === 'light' ? '☾' : '☼';
         button.setAttribute('aria-label', theme === 'light' ? 'تغییر به حالت تاریک' : 'تغییر به حالت روشن');
         button.setAttribute('title', theme === 'light' ? 'حالت تاریک' : 'حالت روشن');
       }
-
       let savedTheme = null;
       try { savedTheme = localStorage.getItem('hamid-site-theme'); } catch (e) {}
       applyTheme(savedTheme === 'light' ? 'light' : 'dark');
@@ -170,7 +162,6 @@
       });
     })();
   </script>
-
   <script src="{{ '/script.js' | relative_url }}"></script>
   <script>
     (function () {
@@ -183,7 +174,6 @@
 
       function updatePostDates() {
         const isPersian = document.documentElement.lang.toLowerCase().startsWith('fa');
-
         dateElements.forEach((element) => {
           if (!isPersian) {
             element.textContent = gregorianDates.get(element);
@@ -191,7 +181,7 @@
           }
 
           const dateValue = element.getAttribute('datetime');
-          const match = dateValue && dateValue.match(/^(\\d{4})-(\\d{2})-(\\d{2})/);
+          const match = dateValue && dateValue.match(/^(\d{4})-(\d{2})-(\d{2})/);
           if (!match) return;
 
           const date = new Date(Date.UTC(
@@ -200,7 +190,6 @@
             Number(match[3]),
             12
           ));
-
           element.textContent = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
             calendar: 'persian',
             numberingSystem: 'arab',
@@ -213,7 +202,6 @@
       }
 
       updatePostDates();
-
       new MutationObserver(updatePostDates).observe(document.documentElement, {
         attributes: true,
         attributeFilter: ['lang']
@@ -226,7 +214,6 @@
       const list = document.getElementById('writingList');
       const empty = document.getElementById('writingSearchEmpty');
       if (!input || !list) return;
-
       const cards = Array.from(list.querySelectorAll('.post-card'));
       const normalize = (value) => value
         .toLocaleLowerCase()
@@ -234,7 +221,6 @@
         .replace(/[ك]/g, 'ک')
         .replace(/[ً-ٰٟـ]/g, '')
         .trim();
-
       input.addEventListener('input', function () {
         const query = normalize(input.value);
         let visibleCount = 0;
