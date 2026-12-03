@@ -1,0 +1,43 @@
+/* Persian Markdown italics — Amiri Italic.
+   Replace the existing persian-markdown-italic.css with this file.
+   Persian italic text inherits its surrounding text color (no gold accent). */
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@1,400;1,700&display=swap');
+
+html body:not(.en) .inline-post-content em,
+html body:not(.en) .inline-post-content i,
+html body:not(.en) .article-content em,
+html body:not(.en) .article-content i {
+  font-family: "Amiri", "Noto Naskh Arabic", serif !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  font-synthesis: none !important;
+  display: inline !important;
+  transform: none !important;
+  color: inherit !important;
+  letter-spacing: 0 !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+/* Preserve bold in Markdown bold-italic (***text***). */
+html body:not(.en) .inline-post-content strong em,
+html body:not(.en) .inline-post-content em strong,
+html body:not(.en) .article-content strong em,
+html body:not(.en) .article-content em strong {
+  font-family: "Amiri", "Noto Naskh Arabic", serif !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+  font-synthesis: none !important;
+  color: inherit !important;
+}
+
+/* English italic styling remains unchanged. */
+body.en .inline-post-content em,
+body.en .inline-post-content i,
+body.en .article-content em,
+body.en .article-content i {
+  font-style: italic !important;
+  color: inherit !important;
+}
