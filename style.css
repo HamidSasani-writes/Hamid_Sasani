@@ -1049,3 +1049,9 @@ body.en .article-content i {
   font-style: italic !important;
   color: inherit;
 }
+/* Keep the top navigation visible while scrolling */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+}
