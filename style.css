@@ -1055,3 +1055,28 @@ body.en .article-content i {
     top: 0;
     z-index: 9999;
 }
+/*
+ * Sticky top navigation fix
+ * Add this file's contents to the VERY END of style.css.
+ * Keeps the existing responsive layout and both color themes.
+ */
+
+.topbar {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  background: var(--bg);
+  isolation: isolate;
+}
+
+/* Keep anchor-linked sections from hiding underneath the sticky menu. */
+html {
+  scroll-padding-top: 90px;
+}
+
+@media (max-width: 650px) {
+  html {
+    scroll-padding-top: 78px;
+  }
+}
