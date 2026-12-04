@@ -1,47 +1,46 @@
-/* Restore native italic appearance for Persian Markdown text.
-   Keep the site's existing font, remove the gold emphasis color,
-   and let the browser render the normal italic style. */
+/* Restore native Persian italics without changing the site's typeface.
+   This is the stylesheet currently loaded by index.html. */
 
 html[lang="fa"] .inline-post-content em,
 html[lang="fa"] .inline-post-content i,
 html[lang="fa"] .article-content em,
-html[lang="fa"] .article-content i,
-html[lang="fa"] .inline-post-content em a,
+html[lang="fa"] .article-content i {
+  font-family: inherit !important;
+  font-style: italic !important;
+  font-weight: inherit !important;
+  color: inherit !important;
+  text-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+  letter-spacing: inherit !important;
+}
+
+/* Italic text inside links should not inherit the link's gold accent. */
 html[lang="fa"] .inline-post-content a em,
-html[lang="fa"] .inline-post-content i a,
 html[lang="fa"] .inline-post-content a i,
-html[lang="fa"] .article-content em a,
+html[lang="fa"] .inline-post-content em a,
+html[lang="fa"] .inline-post-content i a,
 html[lang="fa"] .article-content a em,
-html[lang="fa"] .article-content i a,
-html[lang="fa"] .article-content a i {
-  font-family: inherit !important;
-  font-style: italic !important;
-  color: inherit !important;
-  font-weight: inherit;
-  letter-spacing: normal;
-  text-decoration: none;
-  text-shadow: none;
-  transform: none;
-  filter: none;
+html[lang="fa"] .article-content a i,
+html[lang="fa"] .article-content em a,
+html[lang="fa"] .article-content i a {
+  color: var(--text) !important;
 }
 
-/* Bold-italic Markdown keeps the bold weight inherited from <strong>. */
-html[lang="fa"] .inline-post-content strong em,
-html[lang="fa"] .inline-post-content em strong,
-html[lang="fa"] .article-content strong em,
-html[lang="fa"] .article-content em strong {
-  font-family: inherit !important;
-  font-style: italic !important;
-  color: inherit !important;
-  font-weight: 700;
+/* Preserve the normal light-theme reading color. */
+html[lang="fa"][data-theme="light"] .inline-post-content em,
+html[lang="fa"][data-theme="light"] .inline-post-content i,
+html[lang="fa"][data-theme="light"] .article-content em,
+html[lang="fa"][data-theme="light"] .article-content i,
+html[lang="fa"][data-theme="light"] .inline-post-content a em,
+html[lang="fa"][data-theme="light"] .inline-post-content a i,
+html[lang="fa"][data-theme="light"] .inline-post-content em a,
+html[lang="fa"][data-theme="light"] .inline-post-content i a,
+html[lang="fa"][data-theme="light"] .article-content a em,
+html[lang="fa"][data-theme="light"] .article-content a i,
+html[lang="fa"][data-theme="light"] .article-content em a,
+html[lang="fa"][data-theme="light"] .article-content i a {
+  color: var(--text) !important;
 }
 
-/* English italic text also keeps the site's normal text color. */
-body.en .inline-post-content em,
-body.en .inline-post-content i,
-body.en .article-content em,
-body.en .article-content i {
-  font-family: inherit !important;
-  font-style: italic !important;
-  color: inherit !important;
-}
+/* Do not alter English italics. */
