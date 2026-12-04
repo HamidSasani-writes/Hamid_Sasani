@@ -1,41 +1,47 @@
-/* Persian Markdown italics — real Amiri Italic face.
-   Replace the repository's existing persian-markdown-italic.css with this file.
-   This stylesheet is loaded after style.css. */
+/* Restore native italic appearance for Persian Markdown text.
+   Keep the site's existing font, remove the gold emphasis color,
+   and let the browser render the normal italic style. */
 
-@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@1,400;1,700&display=swap');
-
-/* Persian italic text only */
 html[lang="fa"] .inline-post-content em,
 html[lang="fa"] .inline-post-content i,
 html[lang="fa"] .article-content em,
-html[lang="fa"] .article-content i {
-  font-family: "Amiri", serif !important;
+html[lang="fa"] .article-content i,
+html[lang="fa"] .inline-post-content em a,
+html[lang="fa"] .inline-post-content a em,
+html[lang="fa"] .inline-post-content i a,
+html[lang="fa"] .inline-post-content a i,
+html[lang="fa"] .article-content em a,
+html[lang="fa"] .article-content a em,
+html[lang="fa"] .article-content i a,
+html[lang="fa"] .article-content a i {
+  font-family: inherit !important;
   font-style: italic !important;
-  font-weight: 400 !important;
-  font-synthesis: none !important;
-  letter-spacing: 0 !important;
-  text-decoration: none !important;
-  text-shadow: none !important;
-  transform: none !important;
-  filter: none !important;
+  color: inherit !important;
+  font-weight: inherit;
+  letter-spacing: normal;
+  text-decoration: none;
+  text-shadow: none;
+  transform: none;
+  filter: none;
 }
 
-/* Preserve bold in Markdown bold-italic (***text***). */
+/* Bold-italic Markdown keeps the bold weight inherited from <strong>. */
 html[lang="fa"] .inline-post-content strong em,
 html[lang="fa"] .inline-post-content em strong,
 html[lang="fa"] .article-content strong em,
 html[lang="fa"] .article-content em strong {
-  font-family: "Amiri", serif !important;
+  font-family: inherit !important;
   font-style: italic !important;
-  font-weight: 700 !important;
-  font-synthesis: none !important;
+  color: inherit !important;
+  font-weight: 700;
 }
 
-/* Leave English italic styling unchanged. */
+/* English italic text also keeps the site's normal text color. */
 body.en .inline-post-content em,
 body.en .inline-post-content i,
 body.en .article-content em,
 body.en .article-content i {
+  font-family: inherit !important;
   font-style: italic !important;
   color: inherit !important;
 }
