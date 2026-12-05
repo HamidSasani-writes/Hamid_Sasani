@@ -1,1 +1,132 @@
 
+---
+---
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Photography gallery — Hamid Sasani">
+  <title>عکس‌ها — Hamid Sasani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=20261205-gallery">
+  <link rel="stylesheet" href="{{ '/persian-markdown-italic.css' | relative_url }}?v=20261203-italic-5">
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="brand" href="{{ '/' | relative_url }}" data-fa="حمید ساسانی" data-en="Hamid Sasani">حمید ساسانی</a>
+    <div class="topbar-controls">
+      <a class="gallery-home-link" href="{{ '/' | relative_url }}" data-fa="بازگشت به سایت" data-en="Back to site">بازگشت به سایت</a>
+      <button class="theme-switch" id="themeSwitch" type="button" aria-label="تغییر به حالت روشن" title="تغییر تم">☼</button>
+      <button class="lang-switch" id="langSwitch" type="button">EN</button>
+    </div>
+  </header>
+
+  <main class="gallery-page">
+    <section class="section gallery-page-section" id="gallery">
+      <div class="section-heading">
+        <div><h2 data-fa="عکس‌ها" data-en="Photographs">عکس‌ها</h2></div>
+        <span class="muted" data-fa="چیزهایی که دیده‌ام" data-en="Scenes and moments worth keeping">چیزهایی که دیده‌ام</span>
+      </div>
+
+      <div class="gallery-grid">
+        {% assign photos = site.static_files | where_exp: "file", "file.path contains '/photos/'" %}
+        {% assign photo_count = 0 %}
+        {% for photo in photos %}
+          {% assign ext = photo.extname | downcase %}
+          {% if ext == '.jpg' or ext == '.jpeg' or ext == '.png' or ext == '.webp' or ext == '.gif' %}
+            {% assign photo_count = photo_count | plus: 1 %}
+            <button class="gallery-photo gallery-photo-button" type="button"
+              data-full="{{ photo.path | relative_url }}"
+              aria-label="Open photograph {{ photo_count }}">
+              <img src="{{ photo.path | relative_url }}" alt="Photograph {{ photo_count }}" loading="lazy">
+            </button>
+          {% endif %}
+        {% endfor %}
+        {% if photo_count == 0 %}
+          <p class="edit-hint" data-fa="هنوز عکسی اضافه نشده است." data-en="No photographs yet.">هنوز عکسی اضافه نشده است.</p>
+        {% endif %}
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span></span>
+    <span data-fa="عکس‌ها" data-en="Photography">عکس‌ها</span>
+    <a href="{{ '/' | relative_url }}">↑</a>
+  </footer>
+
+  <div class="photo-lightbox" id="photoLightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Close">×</button>
+    <button class="lightbox-prev" type="button" aria-label="Previous photograph">‹</button>
+    <img class="lightbox-image" id="lightboxImage" src="" alt="">
+    <button class="lightbox-next" type="button" aria-label="Next photograph">›</button>
+    <span class="lightbox-counter" id="lightboxCounter"></span>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const btn = document.getElementById('themeSwitch');
+      const apply = t => {
+        root.setAttribute('data-theme', t);
+        btn.textContent = t === 'light' ? '☾' : '☼';
+        btn.setAttribute('aria-label', t === 'light' ? 'تغییر به حالت تاریک' : 'تغییر به حالت روشن');
+      };
+      let saved = null;
+      try { saved = localStorage.getItem('hamid-site-theme'); } catch {}
+      apply(saved === 'light' ? 'light' : 'dark');
+      btn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        apply(next);
+        try { localStorage.setItem('hamid-site-theme', next); } catch {}
+      });
+    })();
+
+    (() => {
+      const btns = [...document.querySelectorAll('.gallery-photo-button')];
+      const box = document.getElementById('photoLightbox');
+      const img = document.getElementById('lightboxImage');
+      const num = document.getElementById('lightboxCounter');
+      const [close, prev, next] = ['.lightbox-close', '.lightbox-prev', '.lightbox-next'].map(s => box.querySelector(s));
+      let i = 0;
+
+      const show = n => {
+        if (!btns.length) return;
+        i = (n + btns.length) % btns.length;
+        img.src = btns[i].dataset.full;
+        img.alt = btns[i].querySelector('img').alt;
+        num.textContent = `${i + 1} / ${btns.length}`;
+      };
+      const open = n => {
+        show(n);
+        box.classList.add('is-open');
+        box.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      };
+      const dismiss = () => {
+        box.classList.remove('is-open');
+        box.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        img.src = '';
+      };
+
+      btns.forEach((b, n) => b.addEventListener('click', () => open(n)));
+      close.addEventListener('click', dismiss);
+      prev.addEventListener('click', () => show(i - 1));
+      next.addEventListener('click', () => show(i + 1));
+      box.addEventListener('click', e => { if (e.target === box) dismiss(); });
+      document.addEventListener('keydown', e => {
+        if (!box.classList.contains('is-open')) return;
+        if (e.key === 'Escape') dismiss();
+        if (e.key === 'ArrowLeft') show(i + 1);
+        if (e.key === 'ArrowRight') show(i - 1);
+      });
+    })();
+  </script>
+  <script src="{{ '/script.js' | relative_url }}"></script>
+</body>
+  </html>
