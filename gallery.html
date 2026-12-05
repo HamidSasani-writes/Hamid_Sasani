@@ -1,133 +1,267 @@
 ---
+layout: null
+permalink: /gallery.html
 ---
+
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Photography gallery — Hamid Sasani">
+  <meta name="description" content="گالری عکس‌های حمید ساسانی">
   <title>عکس‌ها — Hamid Sasani</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=20261205-gallery">
-  <link rel="stylesheet" href="{{ '/persian-markdown-italic.css' | relative_url }}?v=20261203-italic-5">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #0b0c0e;
+      --panel: #111316;
+      --text: #e9e7e2;
+      --muted: #85878a;
+      --line: #292b2f;
+      --accent: #d5ad70;
+    }
+    html { background: var(--bg); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Vazirmatn", sans-serif;
+      min-height: 100vh;
+    }
+    body.en { direction: ltr; font-family: "DM Sans", sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    .page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-size: 14px; font-weight: 600; letter-spacing: .02em; }
+    .actions { display: flex; align-items: center; gap: 18px; }
+    .back, .lang {
+      color: var(--muted);
+      font: inherit;
+      font-size: 13px;
+    }
+    .back:hover, .lang:hover { color: var(--accent); }
+    .lang { border: 0; background: none; cursor: pointer; }
+    main { padding: 58px 0 80px; }
+    .eyebrow { color: var(--accent); font-size: 12px; margin: 0 0 12px; }
+    h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 500; margin: 0; }
+    .intro { color: var(--muted); font-size: 14px; margin: 12px 0 34px; }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .photo-card {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      overflow: hidden;
+      background: var(--panel);
+      cursor: zoom-in;
+      aspect-ratio: 4 / 3;
+    }
+    .photo-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .35s ease, opacity .35s ease;
+    }
+    .photo-card:hover img { transform: scale(1.035); opacity: .9; }
+    .empty {
+      border: 1px solid var(--line);
+      padding: 28px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 22px 0 30px;
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+    }
+    .to-top { color: var(--accent); }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 64px;
+      background: rgba(0,0,0,.94);
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .lb-close, .lb-prev, .lb-next {
+      position: absolute;
+      border: 0;
+      background: transparent;
+      color: white;
+      cursor: pointer;
+      font: inherit;
+      font-size: 30px;
+      padding: 8px 14px;
+    }
+    .lb-close { top: 12px; inset-inline-end: 18px; font-size: 34px; }
+    .lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
+    .lb-count {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #bbb;
+      font: 13px "DM Sans", sans-serif;
+      direction: ltr;
+    }
+    @media (max-width: 760px) {
+      .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      main { padding-top: 42px; }
+      .lightbox { padding: 56px 42px; }
+    }
+    @media (max-width: 420px) {
+      .page { width: min(100% - 26px, 1120px); }
+      .photo-grid { gap: 7px; }
+      header { min-height: 66px; }
+      .actions { gap: 12px; }
+    }
+  </style>
 </head>
+
 <body>
-  {% assign test = "فعال" %}
-  <p>آزمایش گالری: {{ test }}</p>
-  <div class="grain"></div>
-  <header class="topbar">
-    <a class="brand" href="{{ '/' | relative_url }}" data-fa="حمید ساسانی" data-en="Hamid Sasani">حمید ساسانی</a>
-    <div class="topbar-controls">
-      <a class="gallery-home-link" href="{{ '/' | relative_url }}" data-fa="بازگشت به سایت" data-en="Back to site">بازگشت به سایت</a>
-      <button class="theme-switch" id="themeSwitch" type="button" aria-label="تغییر به حالت روشن" title="تغییر تم">☼</button>
-      <button class="lang-switch" id="langSwitch" type="button">EN</button>
-    </div>
-  </header>
-
-  <main class="gallery-page">
-    <section class="section gallery-page-section" id="gallery">
-      <div class="section-heading">
-        <div><h2 data-fa="عکس‌ها" data-en="Photographs">عکس‌ها</h2></div>
-        <span class="muted" data-fa="چیزهایی که دیده‌ام" data-en="Scenes and moments worth keeping">چیزهایی که دیده‌ام</span>
+  <div class="page">
+    <header>
+      <a class="brand" href="{{ '/' | relative_url }}">Hamid Sasani</a>
+      <div class="actions">
+        <a class="back" href="{{ '/' | relative_url }}" data-fa="بازگشت به صفحه اصلی" data-en="Back to home">بازگشت به صفحه اصلی</a>
+        <button class="lang" id="langSwitch" type="button">EN</button>
       </div>
+    </header>
 
-      <div class="gallery-grid">
-        {% assign photos = site.static_files | where_exp: "file", "file.path contains '/photos/'" %}
-        {% assign photo_count = 0 %}
-        {% for photo in photos %}
-          {% assign ext = photo.extname | downcase %}
-          {% if ext == '.jpg' or ext == '.jpeg' or ext == '.png' or ext == '.webp' or ext == '.gif' %}
-            {% assign photo_count = photo_count | plus: 1 %}
-            <button class="gallery-photo gallery-photo-button" type="button"
-              data-full="{{ photo.path | relative_url }}"
-              aria-label="Open photograph {{ photo_count }}">
-              <img src="{{ photo.path | relative_url }}" alt="Photograph {{ photo_count }}" loading="lazy">
-            </button>
-          {% endif %}
-        {% endfor %}
-        {% if photo_count == 0 %}
-          <p class="edit-hint" data-fa="هنوز عکسی اضافه نشده است." data-en="No photographs yet.">هنوز عکسی اضافه نشده است.</p>
+    <main>
+      <p class="eyebrow" data-fa="عکس‌ها" data-en="PHOTOGRAPHY">عکس‌ها</p>
+      <h1 data-fa="چیزهایی که دیده‌ام" data-en="Things I've Seen">چیزهایی که دیده‌ام</h1>
+      <p class="intro" data-fa="مجموعه‌ای از عکس‌ها و لحظه‌ها." data-en="A collection of photographs and moments.">مجموعه‌ای از عکس‌ها و لحظه‌ها.</p>
+
+      {% assign photos = site.static_files | where_exp: "file", "file.path contains '/photos/'" %}
+      {% assign photo_count = 0 %}
+      {% for photo in photos %}
+        {% assign ext = photo.extname | downcase %}
+        {% if ext == '.jpg' or ext == '.jpeg' or ext == '.png' or ext == '.webp' or ext == '.gif' %}
+          {% assign photo_count = photo_count | plus: 1 %}
         {% endif %}
-      </div>
-    </section>
-  </main>
+      {% endfor %}
 
-  <footer>
-    <span>© <span id="year"></span></span>
-    <span data-fa="عکس‌ها" data-en="Photography">عکس‌ها</span>
-    <a href="{{ '/' | relative_url }}">↑</a>
-  </footer>
+      {% if photo_count > 0 %}
+        <div class="photo-grid" id="photoGrid">
+          {% for photo in photos %}
+            {% assign ext = photo.extname | downcase %}
+            {% if ext == '.jpg' or ext == '.jpeg' or ext == '.png' or ext == '.webp' or ext == '.gif' %}
+              <button class="photo-card" type="button" data-full="{{ photo.path | relative_url }}" aria-label="نمایش عکس">
+                <img src="{{ photo.path | relative_url }}" alt="عکس از گالری" loading="lazy">
+              </button>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty" data-fa="هنوز عکسی اضافه نشده است." data-en="No photographs have been added yet.">هنوز عکسی اضافه نشده است.</div>
+      {% endif %}
+    </main>
 
-  <div class="photo-lightbox" id="photoLightbox" aria-hidden="true">
-    <button class="lightbox-close" type="button" aria-label="Close">×</button>
-    <button class="lightbox-prev" type="button" aria-label="Previous photograph">‹</button>
-    <img class="lightbox-image" id="lightboxImage" src="" alt="">
-    <button class="lightbox-next" type="button" aria-label="Next photograph">›</button>
-    <span class="lightbox-counter" id="lightboxCounter"></span>
+    <footer>
+      <span>© <span id="year"></span> Hamid Sasani</span>
+      <a class="to-top" href="#" data-fa="بازگشت به بالا ↑" data-en="Back to top ↑">بازگشت به بالا ↑</a>
+    </footer>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" id="lbClose" type="button" aria-label="بستن">×</button>
+    <button class="lb-prev" id="lbPrev" type="button" aria-label="عکس قبلی">‹</button>
+    <img id="lightboxImage" src="" alt="نمایش بزرگ عکس">
+    <button class="lb-next" id="lbNext" type="button" aria-label="عکس بعدی">›</button>
+    <div class="lb-count" id="lbCount"></div>
   </div>
 
   <script>
-    (() => {
-      const root = document.documentElement;
-      const btn = document.getElementById('themeSwitch');
-      const apply = t => {
-        root.setAttribute('data-theme', t);
-        btn.textContent = t === 'light' ? '☾' : '☼';
-        btn.setAttribute('aria-label', t === 'light' ? 'تغییر به حالت تاریک' : 'تغییر به حالت روشن');
-      };
-      let saved = null;
-      try { saved = localStorage.getItem('hamid-site-theme'); } catch {}
-      apply(saved === 'light' ? 'light' : 'dark');
-      btn.addEventListener('click', () => {
-        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-        apply(next);
-        try { localStorage.setItem('hamid-site-theme', next); } catch {}
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const langSwitch = document.getElementById("langSwitch");
+    let currentLang = "fa";
+
+    langSwitch.addEventListener("click", function () {
+      currentLang = currentLang === "fa" ? "en" : "fa";
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "fa" ? "rtl" : "ltr";
+      document.body.classList.toggle("en", currentLang === "en");
+      document.querySelectorAll("[data-fa][data-en]").forEach(function (el) {
+        el.textContent = el.getAttribute("data-" + currentLang);
       });
-    })();
+      langSwitch.textContent = currentLang === "fa" ? "EN" : "FA";
+      document.title = currentLang === "fa" ? "عکس‌ها — Hamid Sasani" : "Photography — Hamid Sasani";
+    });
 
-    (() => {
-      const btns = [...document.querySelectorAll('.gallery-photo-button')];
-      const box = document.getElementById('photoLightbox');
-      const img = document.getElementById('lightboxImage');
-      const num = document.getElementById('lightboxCounter');
-      const [close, prev, next] = ['.lightbox-close', '.lightbox-prev', '.lightbox-next'].map(s => box.querySelector(s));
-      let i = 0;
+    const cards = Array.from(document.querySelectorAll(".photo-card"));
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const lbCount = document.getElementById("lbCount");
+    let activeIndex = 0;
 
-      const show = n => {
-        if (!btns.length) return;
-        i = (n + btns.length) % btns.length;
-        img.src = btns[i].dataset.full;
-        img.alt = btns[i].querySelector('img').alt;
-        num.textContent = `${i + 1} / ${btns.length}`;
-      };
-      const open = n => {
-        show(n);
-        box.classList.add('is-open');
-        box.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-      };
-      const dismiss = () => {
-        box.classList.remove('is-open');
-        box.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        img.src = '';
-      };
+    function showPhoto(index) {
+      if (!cards.length) return;
+      activeIndex = (index + cards.length) % cards.length;
+      lightboxImage.src = cards[activeIndex].dataset.full;
+      lbCount.textContent = (activeIndex + 1) + " / " + cards.length;
+    }
+    function openLightbox(index) {
+      showPhoto(index);
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      lightboxImage.src = "";
+      document.body.style.overflow = "";
+    }
 
-      btns.forEach((b, n) => b.addEventListener('click', () => open(n)));
-      close.addEventListener('click', dismiss);
-      prev.addEventListener('click', () => show(i - 1));
-      next.addEventListener('click', () => show(i + 1));
-      box.addEventListener('click', e => { if (e.target === box) dismiss(); });
-      document.addEventListener('keydown', e => {
-        if (!box.classList.contains('is-open')) return;
-        if (e.key === 'Escape') dismiss();
-        if (e.key === 'ArrowLeft') show(i + 1);
-        if (e.key === 'ArrowRight') show(i - 1);
-      });
-    })();
+    cards.forEach(function (card, index) {
+      card.addEventListener("click", function () { openLightbox(index); });
+    });
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", function () { showPhoto(activeIndex - 1); });
+    document.getElementById("lbNext").addEventListener("click", function () { showPhoto(activeIndex + 1); });
+    lightbox.addEventListener("click", function (event) {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (!lightbox.classList.contains("open")) return;
+      if (event.key === "Escape") closeLightbox();
+      if (event.key === "ArrowLeft") showPhoto(activeIndex + 1);
+      if (event.key === "ArrowRight") showPhoto(activeIndex - 1);
+    });
   </script>
-  <script src="{{ '/script.js' | relative_url }}"></script>
 </body>
-</html>
+    </html>
