@@ -19,7 +19,7 @@
   <header class="topbar">
     <nav>
       <a href="#writing" data-fa="نوشته‌ها" data-en="Writing">نوشته‌ها</a>
-      <a href="#gallery" data-fa="عکس‌ها" data-en="Photography">عکس‌ها</a>
+      <a href="{{ '/gallery.html' | relative_url }}" data-fa="عکس‌ها" data-en="Photography">عکس‌ها</a>
       <a href="#audio" data-fa="صوت‌ها" data-en="Audio">صوت‌ها</a>
       <a href="#about" data-fa="درباره" data-en="About">درباره</a>
     </nav>
@@ -34,7 +34,7 @@
       <p class="eyebrow hero-label"><span data-fa="وب‌سایتِ شخصیِ حمید ساسانی" data-en="A personal website by Hamid Sasani">وب‌سایتِ شخصیِ حمید ساسانی</span></p>
       <div class="hero-actions">
         <a class="text-link" href="#writing"><span data-fa="رفتن به نوشته‌ها" data-en="Explore the writing">رفتن به نوشته‌ها</span><span aria-hidden="true">↙</span></a>
-        <a class="text-link" href="#gallery"><span data-fa="رفتن به عکس‌ها" data-en="Browse photographs">رفتن به عکس‌ها</span><span aria-hidden="true">↙</span></a>
+        <a class="text-link" href="{{ '/gallery.html' | relative_url }}"><span data-fa="رفتن به عکس‌ها" data-en="Browse photographs">رفتن به عکس‌ها</span><span aria-hidden="true">↙</span></a>
         <a class="text-link" href="#audio"><span data-fa="رفتن به صوت‌ها و ویدئوها" data-en="Audio & video">رفتن به صوت‌ها و ویدئوها</span><span aria-hidden="true">↙</span></a>
         <a class="text-link" href="#about"><span data-fa="درباره‌ی من" data-en="A little about me">درباره‌ی من</span><span aria-hidden="true">↙</span></a>
       </div>
@@ -80,23 +80,14 @@
       </div>
     </section>
     <section class="section" id="gallery">
-      <div class="section-heading"><div><h2 data-fa="عکس‌ها" data-en="Photographs">عکس‌ها</h2></div><span class="muted" data-fa="چیزهایی که دیده‌ام" data-en="Scenes and moments worth keeping">چیزهایی که دیده‌ام</span></div>
-      <div class="gallery-grid">
-        {% assign photos = site.static_files | where_exp: "file", "file.path contains '/photos/'" %}
-        {% assign photo_count = 0 %}
-        {% for photo in photos %}
-          {% assign ext = photo.extname | downcase %}
-          {% if ext == '.jpg' or ext == '.jpeg' or ext == '.png' or ext == '.webp' or ext == '.gif' %}
-            {% assign photo_count = photo_count | plus: 1 %}
-            <a class="gallery-photo" href="{{ photo.path | relative_url }}" target="_blank" rel="noopener">
-              <img src="{{ photo.path | relative_url }}" alt="Photograph {{ photo_count }}" loading="lazy">
-            </a>
-          {% endif %}
-        {% endfor %}
-        {% if photo_count == 0 %}
-          <p class="edit-hint" data-fa="هنوز عکسی اضافه نشده است." data-en="No photographs yet.">هنوز عکسی اضافه نشده است.</p>
-        {% endif %}
+      <div class="section-heading">
+        <div><h2 data-fa="عکس‌ها" data-en="Photographs">عکس‌ها</h2></div>
+        <span class="muted" data-fa="چیزهایی که دیده‌ام" data-en="Scenes and moments worth keeping">چیزهایی که دیده‌ام</span>
       </div>
+      <a class="gallery-entry" href="{{ '/gallery.html' | relative_url }}">
+        <span data-fa="ورود به گالری عکس‌ها" data-en="Enter the photo gallery">ورود به گالری عکس‌ها</span>
+        <span class="gallery-entry-arrow" aria-hidden="true">↙</span>
+      </a>
     </section>
     <section class="section" id="audio">
       <div class="section-heading"><div><h2 data-fa="صوت‌ها و ویدئوها" data-en="Audio">صوت‌ها و ویدئوها</h2></div><span class="muted" data-fa="صوت‌ها و ویدئوها" data-en="Audio and video files">صوت‌ها و ویدئوها</span></div>
@@ -237,4 +228,4 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="{{ '/comments.js' | relative_url }}"></script>
 </body>
-</html>
+    </html>
