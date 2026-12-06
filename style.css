@@ -554,3 +554,43 @@ font-size: 12px !important;
 font-weight: 700 !important;
 }
 }
+/* Footnotes */
+.article-content sup {
+  font-size: 0.72em;
+  vertical-align: super;
+  line-height: 0;
+}
+
+.article-content sup a {
+  color: #d5ad70;
+  text-decoration: none;
+  padding: 0 2px;
+}
+
+.footnotes {
+  margin-top: 55px;
+  padding-top: 20px;
+  border-top: 1px solid #292b2f;
+  font-size: 0.9em;
+  color: #b9b7b2;
+}
+
+.footnotes ol {
+  padding-right: 22px;
+}
+
+.footnotes li {
+  padding: 5px 0;
+  line-height: 2;
+}
+
+.footnotes a {
+  color: #d5ad70;
+  text-decoration: none;
+  margin-right: 6px;
+}
+
+.footnotes a:hover,
+.article-content sup a:hover {
+  color: #ffffff;
+}
