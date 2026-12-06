@@ -595,9 +595,13 @@ font-weight: 700 !important;
 }
 
 .footnotes li::before {
-  content: counter(footnote) ".";
+  content: counter(footnote, persian) ".";
   font-size: 0.7em;
   flex-shrink: 0;
+}
+
+.footnotes li[dir="ltr"]::before {
+  content: counter(footnote, decimal) ".";
 }
 
 .footnotes li[dir="rtl"] {
