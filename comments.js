@@ -1,7 +1,8 @@
+
 /* HAMID SASANI - COMMENTS + REPLIES
    Supabase anonymous comments.
    Collapsible comments section.
-   Persian/English interface follows the page language.
+   Each comments section follows its own post language.
 */
 (() => {
   "use strict";
@@ -15,11 +16,6 @@
   }
 
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-  const isEnglish = () =>
-    document.documentElement.lang.toLowerCase().startsWith("en");
-
-  const t = (fa, en) => isEnglish() ? en : fa;
 
   const style = document.createElement("style");
 
@@ -76,7 +72,10 @@
       transition: transform .2s ease;
     }
 
-    .comments-details[open] .comments-toggle { transform: rotate(45deg); }
+    .comments-details[open] .comments-toggle {
+      transform: rotate(45deg);
+    }
+
     .comments-panel { padding-top: 18px; }
 
     .comment-item {
@@ -220,26 +219,35 @@
       "'": "&#039;"
     })[c]);
 
-  const date = value => {
-    try {
-      return new Date(value).toLocaleDateString(
-        isEnglish() ? "en-US" : "fa-IR",
-        {
-          year: "numeric",
-          month: "long",
-          day: "numeric"
-        }
-      );
-    } catch (_) {
-      return "";
-    }
-  };
-
-  function createComments(container, postSlug) {
+  function createComments(container, postSlug, postLanguage) {
     if (container.querySelector(".comments-section")) return;
+
+    // Language is determined by the individual post, not the whole website.
+    const english = String(postLanguage || "fa")
+      .toLowerCase()
+      .startsWith("en");
+
+    const t = (fa, en) => english ? en : fa;
+
+    const date = value => {
+      try {
+        return new Date(value).toLocaleDateString(
+          english ? "en-US" : "fa-IR",
+          {
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+          }
+        );
+      } catch (_) {
+        return "";
+      }
+    };
 
     const section = document.createElement("section");
     section.className = "comments-section";
+    section.dir = english ? "ltr" : "rtl";
+    section.style.textAlign = english ? "left" : "right";
 
     section.innerHTML = `
       <details class="comments-details">
@@ -285,14 +293,21 @@
     const list = section.querySelector(".comments-list");
     const count = section.querySelector(".comments-count");
     const rootForm = section.querySelector(".comments-form");
+
     let latestRows = [];
 
     function renderRows(rows) {
       const byParent = new Map();
 
       rows.forEach(row => {
-        const key = row.parent_id == null ? "root" : String(row.parent_id);
-        if (!byParent.has(key)) byParent.set(key, []);
+        const key = row.parent_id == null
+          ? "root"
+          : String(row.parent_id);
+
+        if (!byParent.has(key)) {
+          byParent.set(key, []);
+        }
+
         byParent.get(key).push(row);
       });
 
@@ -308,14 +323,20 @@
                 <strong>${esc(row.author_name)}</strong>
                 <time>${esc(date(row.created_at))}</time>
               </div>
+
               <p>${esc(commentText).replace(/\r?\n/g, "<br>")}</p>
+
               <button
                 type="button"
                 class="comment-reply-button"
                 data-reply-to="${esc(id)}"
               >${esc(t("پاسخ دادن", "Reply"))}</button>
+
               <div class="comment-reply-slot"></div>
-              ${replies ? `<div class="comment-replies">${replies}</div>` : ""}
+
+              ${replies
+                ? `<div class="comment-replies">${replies}</div>`
+                : ""}
             </article>
           `;
         }).join("");
@@ -325,7 +346,6 @@
     }
 
     function updateLanguage() {
-      const english = isEnglish();
       section.dir = english ? "ltr" : "rtl";
       section.style.textAlign = english ? "left" : "right";
 
@@ -348,14 +368,21 @@
         count.textContent = english
           ? `${latestRows.length} ${latestRows.length === 1 ? "comment" : "comments"}`
           : `${latestRows.length} دیدگاه`;
+
         list.innerHTML = renderRows(latestRows);
+
       } else if (list.querySelector(".comments-loading")) {
         list.querySelector(".comments-loading").textContent =
           t("در حال دریافت دیدگاه‌ها...", "Loading comments...");
+
       } else {
         count.textContent = english ? "0 comments" : "۰ دیدگاه";
+
         list.innerHTML = `<p class="comments-empty">${esc(
-          t("هنوز دیدگاهی ثبت نشده است. اولین نفر باشید.", "No comments yet. Be the first to comment.")
+          t(
+            "هنوز دیدگاهی ثبت نشده است. اولین نفر باشید.",
+            "No comments yet. Be the first to comment."
+          )
         )}</p>`;
       }
     }
@@ -369,11 +396,16 @@
 
       if (error) {
         console.error("Loading comments failed:", error);
+
         list.innerHTML =
           '<p class="comments-error">' +
-          esc(t("دریافت دیدگاه‌ها ناموفق بود: ", "Could not load comments: ")) +
+          esc(t(
+            "دریافت دیدگاه‌ها ناموفق بود: ",
+            "Could not load comments: "
+          )) +
           esc(error.message) +
           "</p>";
+
         return;
       }
 
@@ -385,18 +417,24 @@
       const name = form.querySelector(
         'input[name="author_name"], .comment-name'
       );
+
       const text = form.querySelector(
         'textarea[name="content"], .comment-content'
       );
+
       const msg = form.querySelector(".comments-message");
       const btn = form.querySelector('button[type="submit"]');
 
       if (!name || !text || !msg || !btn) {
         console.error("Comment form is missing a required element.");
-        if (msg) msg.textContent = t(
-          "فرم دیدگاه به‌درستی بارگذاری نشده است.",
-          "The comment form did not load correctly."
-        );
+
+        if (msg) {
+          msg.textContent = t(
+            "فرم دیدگاه به‌درستی بارگذاری نشده است.",
+            "The comment form did not load correctly."
+          );
+        }
+
         return;
       }
 
@@ -442,25 +480,36 @@
 
         if (error) {
           console.error("Submitting comment failed:", error);
+
           msg.textContent = t("خطا: ", "Error: ") + error.message;
+
           btn.disabled = false;
           btn.textContent = submitLabel;
           return;
         }
 
         text.value = "";
-        msg.textContent = t("با موفقیت ثبت شد.", "Your comment was posted.");
+
+        msg.textContent = t(
+          "با موفقیت ثبت شد.",
+          "Your comment was posted."
+        );
 
         await loadComments();
 
         btn.disabled = false;
         btn.textContent = submitLabel;
+
       } catch (error) {
         console.error("Unexpected comment submission error:", error);
+
         msg.textContent = t(
           "خطای غیرمنتظره: ",
           "Unexpected error: "
-        ) + (error?.message || t("لطفاً دوباره تلاش کنید.", "Please try again."));
+        ) + (
+          error?.message ||
+          t("لطفاً دوباره تلاش کنید.", "Please try again.")
+        );
 
         btn.disabled = false;
         btn.textContent = submitLabel;
@@ -493,6 +542,7 @@
             placeholder="${esc(t("نام شما", "Your name"))}"
             required
           >
+
           <textarea
             name="content"
             maxlength="2000"
@@ -500,6 +550,7 @@
             placeholder="${esc(t("متن پاسخ...", "Write your reply..."))}"
             required
           ></textarea>
+
           <div class="comments-form-footer">
             <span class="comments-message" aria-live="polite"></span>
             <button type="submit">${esc(t("ارسال پاسخ", "Post reply"))}</button>
@@ -528,28 +579,42 @@
         loadComments
       )
       .subscribe();
-
-    section._updateCommentsLanguage = updateLanguage;
   }
 
+  // Comments under posts in the writing section.
   document.querySelectorAll(".post-card[data-post-slug]").forEach(card => {
     const content = card.querySelector(".inline-post-content");
-    if (content) createComments(content, card.dataset.postSlug);
+
+    if (content) {
+      createComments(
+        content,
+        card.dataset.postSlug,
+        card.dataset.postLang || "fa"
+      );
+    }
   });
 
-  const article = document.querySelector(".article-main[data-post-slug]");
+  // Comments on individual article pages.
+  const article = document.querySelector(
+    ".article-main[data-post-slug]"
+  );
+
   if (article) {
     const content = article.querySelector(".article-content");
-    if (content) createComments(content, article.dataset.postSlug);
-  }
 
-  // Update every comments section when the site language changes.
-  new MutationObserver(() => {
-    document.querySelectorAll(".comments-section").forEach(section => {
-      section._updateCommentsLanguage?.();
-    });
-  }).observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["lang"]
-  });
+    if (content) {
+      const articleLanguage =
+        article.dataset.postLang ||
+        article.getAttribute("lang") ||
+        article.closest("[lang]")?.getAttribute("lang") ||
+        document.documentElement.lang ||
+        "fa";
+
+      createComments(
+        content,
+        article.dataset.postSlug,
+        articleLanguage
+      );
+    }
+  }
 })();
