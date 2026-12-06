@@ -1,3 +1,4 @@
+
 /* HAMID SASANI - COMMENTS + REPLIES
    Supabase anonymous comments.
 */
@@ -33,7 +34,7 @@
     }
 
     .comments-heading h3 {
-      font-size: 21px;
+      font-size: 17px;
       font-weight: 500;
       margin: 0 0 18px;
       color: var(--text,#e9e7e2);
@@ -58,12 +59,12 @@
     }
 
     .comment-meta strong {
-      font-size: 13px;
+      font-size: 11px;
       color: var(--accent,#d5ad70);
     }
 
     .comment-item > p {
-      font-size: 14px;
+      font-size: 12px;
       line-height: 2;
       color: var(--text,#e9e7e2);
       white-space: normal;
@@ -82,7 +83,7 @@
       background: none;
       color: var(--accent,#d5ad70);
       font: inherit;
-      font-size: 11px;
+      font-size: 10px;
       padding: 4px 0;
       cursor: pointer;
     }
@@ -318,7 +319,6 @@
 
     async function submitForm(form, parentId = null) {
 
-      // اصلاح اصلی: پشتیبانی از هر دو نوع انتخابگر فرم
       const name = form.querySelector(
         'input[name="author_name"], .comment-name'
       );
