@@ -577,6 +577,19 @@ font-weight: 700 !important;
 
 .footnotes ol {
   padding-inline-start: 25px;
+  list-style-type: decimal;
+}
+
+.footnotes li[dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.footnotes li[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
 }
 
 .footnotes li {
@@ -589,6 +602,7 @@ font-weight: 700 !important;
 
 .footnotes li::marker {
   unicode-bidi: isolate;
+  font-size: 0.7em;
 } 
 .footnotes a {
   color: #d5ad70;
