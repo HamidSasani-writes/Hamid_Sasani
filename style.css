@@ -677,3 +677,20 @@ html[data-theme="light"] .inline-post-content a {
 .footnotes .fn-number {
   font-size: 12px !important;
 }
+/* Comment typography */
+#comments .comment-content,
+#comments .comment-body {
+  font-size: 14px !important;
+  line-height: 1.9 !important;
+}
+
+#comments .comment-author,
+#comments .comment-date {
+  font-size: 11px !important;
+}
+
+#comments textarea,
+#comments input,
+#comments button {
+  font-size: 12px !important;
+  }
