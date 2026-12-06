@@ -202,3 +202,19 @@ body.en .comments-form button {
     width: 100%;
   }
 }
+/* Force comment text size */
+.comments-section .comment-body,
+.comments-section .comment-item > p {
+  font-size: 12px !important;
+  line-height: 1.9 !important;
+}
+
+.comments-section .comment-author,
+.comments-section .comment-meta strong {
+  font-size: 11px !important;
+}
+
+.comments-section .comment-date,
+.comments-section .comment-meta time {
+  font-size: 11px !important;
+}
