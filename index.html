@@ -9,7 +9,7 @@
   <title>Hamid Sasani — Writing, Photography & Audio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=20261206-blue">
   <link rel="stylesheet" href="{{ '/persian-markdown-italic.css' | relative_url }}?v=20261203-italic-5">
   <link rel="stylesheet" href="{{ '/comments.css' | relative_url }}">
@@ -28,6 +28,58 @@
         word-break: normal;
         font-size: clamp(1.8rem, 7.2vw, 2.6rem);
         line-height: 1.25;
+      }
+    }
+
+    /* English post summaries: text and date on the left, toggle mark on the right. */
+    html[lang^="en"] .post-card[dir="ltr"] .post-card-summary {
+      direction: ltr !important;
+      text-align: left !important;
+    }
+
+    html[lang^="en"] .post-card[dir="ltr"] .post-card-summary h3,
+    html[lang^="en"] .post-card[dir="ltr"] .post-card-summary p,
+    html[lang^="en"] .post-card[dir="ltr"] .post-card-summary .post-read-more {
+      direction: ltr !important;
+      text-align: left !important;
+    }
+
+    html[lang^="en"] .post-card[dir="ltr"] .post-card-meta {
+      direction: ltr !important;
+      display: flex !important;
+      flex-direction: row !important;
+      justify-content: space-between !important;
+      align-items: center;
+    }
+
+    /* English article body: keep Inter and reduce only the main reading text. */
+    html[lang^="en"] .inline-post-content[dir="ltr"] {
+      direction: ltr !important;
+      text-align: left !important;
+      font-family: "Inter", Arial, sans-serif !important;
+      font-size: 17px !important;
+    }
+
+    html[lang^="en"] .inline-post-content[dir="ltr"] p,
+    html[lang^="en"] .inline-post-content[dir="ltr"] li,
+    html[lang^="en"] .inline-post-content[dir="ltr"] blockquote,
+    html[lang^="en"] .inline-post-content[dir="ltr"] td {
+      direction: ltr !important;
+      text-align: left !important;
+      font-family: "Inter", Arial, sans-serif !important;
+      font-size: 17px !important;
+    }
+
+    @media (max-width: 650px) {
+      html[lang^="en"] .inline-post-content[dir="ltr"] {
+        font-size: 14px !important;
+      }
+
+      html[lang^="en"] .inline-post-content[dir="ltr"] p,
+      html[lang^="en"] .inline-post-content[dir="ltr"] li,
+      html[lang^="en"] .inline-post-content[dir="ltr"] blockquote,
+      html[lang^="en"] .inline-post-content[dir="ltr"] td {
+        font-size: 14px !important;
       }
     }
   </style>
@@ -185,7 +237,7 @@
 
       function applyTheme(theme) {
         root.setAttribute('data-theme', theme);
-        button.textContent = theme === 'light' ? '☼' : '☾';
+        button.textContent = theme === 'light' ? '☾' : '☼';
         button.setAttribute('aria-label', theme === 'light' ? 'تغییر به حالت تاریک' : 'تغییر به حالت روشن');
         button.setAttribute('title', theme === 'light' ? 'حالت تاریک' : 'حالت روشن');
       }
@@ -353,4 +405,4 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="{{ '/comments.js' | relative_url }}"></script>
 </body>
-    </html>
+  </html>
