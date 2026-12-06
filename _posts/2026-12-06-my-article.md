@@ -20,7 +20,7 @@ date: 2026-12-06
 <div class="footnotes">
   <ol>
     <li id="fn1">
-      گاهی پرهزینه، اما همچنان زیبا را بایو در نظر گرفت.
+      https://c.org/P9sWtyfnh2
       <a href="#ref1">↩</a>
     </li>
   </ol>
