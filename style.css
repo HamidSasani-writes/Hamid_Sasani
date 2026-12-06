@@ -528,8 +528,11 @@ html[data-theme="light"] .post-card[open] {
   border-top: 1px solid var(--line);
   border-radius: 0;
 
-/* Change only the sticky top navigation bar */
-.topbar,
-html[data-theme="light"] .topbar {
-  background: rgba(53, 70, 74, 0.96);
+/* Force the selected color on the sticky navigation bar only */
+html body .topbar {
+  background-color: #35464A !important;
+  background-image: none !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
+
