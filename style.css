@@ -531,7 +531,7 @@ html[data-theme="light"] .post-card[open] {
 /* Sticky top navigation — soft blue */
 html body header.topbar,
 html[data-theme="light"] body header.topbar {
-  background: #526B83 !important;
-  background-color: #526B83 !important;
+  background: #202331 !important;
+  background-color: #202331 !important;
   background-image: none !important;
 }
