@@ -65,7 +65,7 @@
 
     .comments-section .comment-item > p {
       font-family: "Noto Naskh Arabic", serif !important;
-      font-size: 12px !important;
+      font-size: 14px !important;
       line-height: 1.9 !important;
       color: var(--text,#e9e7e2) !important;
       white-space: normal;
