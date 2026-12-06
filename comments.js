@@ -1,4 +1,3 @@
-
 /* HAMID SASANI - COMMENTS + REPLIES
    Supabase anonymous comments.
 */
@@ -63,11 +62,15 @@
       color: var(--accent,#d5ad70);
     }
 
-    .comments-section .comment-item > p {
+    .comments-section .comment-item > p,
+    .comments-section .comment-item > p * {
       font-family: "Noto Naskh Arabic", serif !important;
       font-size: 14px !important;
       line-height: 1.9 !important;
       color: var(--text,#e9e7e2) !important;
+    }
+
+    .comments-section .comment-item > p {
       white-space: normal;
       overflow-wrap: anywhere;
       margin: 8px 0;
