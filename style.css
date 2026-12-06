@@ -597,3 +597,20 @@ font-weight: 700 !important;
 .article-content sup a:hover {
   color: #ffffff;
 }
+/* Footnote precise navigation */
+
+.footnotes li {
+  scroll-margin-top: 20px;
+}
+
+.article-content sup {
+  scroll-margin-top: 100px;
+}
+
+.footnotes li a[href^="#ref"] {
+  scroll-margin-top: 100px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
