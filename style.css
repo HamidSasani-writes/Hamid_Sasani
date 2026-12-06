@@ -576,18 +576,21 @@ font-weight: 700 !important;
 }
 
 .footnotes ol {
-  padding-right: 22px;
+  padding-inline-start: 25px;
 }
 
 .footnotes li {
   padding: 5px 0;
   line-height: 2;
+  text-align: start;
+  direction: auto;
+  unicode-bidi: plaintext;
 }
 
 .footnotes a {
   color: #d5ad70;
   text-decoration: none;
-  margin-right: 6px;
+  margin-inline-start: 6px;
 }
 
 .footnotes a:hover,
