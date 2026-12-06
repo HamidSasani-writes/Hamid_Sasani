@@ -30,5 +30,13 @@
   <footer><span>© {{ site.time | date: "%Y" }}</span><span>HAMID SASANI</span><a href="#">↑</a></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="{{ '/comments.js' | relative_url }}"></script>
+  
+<script>
+document.querySelectorAll('.article-content a').forEach(link => {
+  link.setAttribute('target', '_blank');
+  link.setAttribute('rel', 'noopener noreferrer');
+});
+</script>
+
 </body>
 </html>
