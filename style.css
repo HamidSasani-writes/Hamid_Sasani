@@ -528,11 +528,10 @@ html[data-theme="light"] .post-card[open] {
   border-top: 1px solid var(--line);
   border-radius: 0;
 
-/* Force the selected color on the sticky navigation bar only */
-html body .topbar {
-  background-color: #35464A !important;
+/* Sticky top navigation — soft blue */
+html body header.topbar,
+html[data-theme="light"] body header.topbar {
+  background: #526B83 !important;
+  background-color: #526B83 !important;
   background-image: none !important;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
-
