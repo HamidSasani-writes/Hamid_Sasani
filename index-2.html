@@ -1,0 +1,408 @@
+---
+---
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hamid Sasani’s personal website — writing, photography, and audio">
+  <title>Hamid Sasani — Writing, Photography & Audio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=20261206-blue">
+  <link rel="stylesheet" href="{{ '/persian-markdown-italic.css' | relative_url }}?v=20261203-italic-5">
+  <link rel="stylesheet" href="{{ '/comments.css' | relative_url }}">
+
+  <style>
+    /* English homepage title: allow the full heading to wrap on narrow screens. */
+    @media (max-width: 600px) {
+      html[lang^="en"] .hero h1 {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        overflow-wrap: normal;
+        word-break: normal;
+        font-size: clamp(1.8rem, 7.2vw, 2.6rem);
+        line-height: 1.25;
+      }
+    }
+
+    /* English post summaries: text and date on the left, toggle mark on the right. */
+    html[lang^="en"] .post-card[dir="ltr"] .post-card-summary {
+      direction: ltr !important;
+      text-align: left !important;
+    }
+
+    html[lang^="en"] .post-card[dir="ltr"] .post-card-summary h3,
+    html[lang^="en"] .post-card[dir="ltr"] .post-card-summary p,
+    html[lang^="en"] .post-card[dir="ltr"] .post-card-summary .post-read-more {
+      direction: ltr !important;
+      text-align: left !important;
+    }
+
+    html[lang^="en"] .post-card[dir="ltr"] .post-card-meta {
+      direction: ltr !important;
+      display: flex !important;
+      flex-direction: row !important;
+      justify-content: space-between !important;
+      align-items: center;
+    }
+
+    /* English article body: keep Inter and reduce only the main reading text. */
+    html[lang^="en"] .inline-post-content[dir="ltr"] {
+      direction: ltr !important;
+      text-align: left !important;
+      font-family: "Inter", Arial, sans-serif !important;
+      font-size: 17px !important;
+    }
+
+    html[lang^="en"] .inline-post-content[dir="ltr"] p,
+    html[lang^="en"] .inline-post-content[dir="ltr"] li,
+    html[lang^="en"] .inline-post-content[dir="ltr"] blockquote,
+    html[lang^="en"] .inline-post-content[dir="ltr"] td {
+      direction: ltr !important;
+      text-align: left !important;
+      font-family: "Inter", Arial, sans-serif !important;
+      font-size: 17px !important;
+    }
+
+    @media (max-width: 650px) {
+      html[lang^="en"] .inline-post-content[dir="ltr"] {
+        font-size: 14px !important;
+      }
+
+      html[lang^="en"] .inline-post-content[dir="ltr"] p,
+      html[lang^="en"] .inline-post-content[dir="ltr"] li,
+      html[lang^="en"] .inline-post-content[dir="ltr"] blockquote,
+      html[lang^="en"] .inline-post-content[dir="ltr"] td {
+        font-size: 14px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <nav>
+      <a href="#writing" data-fa="نوشته‌ها" data-en="Writing">نوشته‌ها</a>
+      <a href="{{ '/gallery.html' | relative_url }}" data-fa="عکس‌ها" data-en="Photography">عکس‌ها</a>
+      <a href="#audio" data-fa="صوت‌ها" data-en="Audio">صوت‌ها</a>
+      <a href="#about" data-fa="درباره" data-en="About">درباره</a>
+    </nav>
+    <div class="topbar-controls">
+      <button class="theme-switch" id="themeSwitch" type="button" aria-label="تغییر به حالت روشن" title="تغییر تم">☼</button>
+      <button class="lang-switch" id="langSwitch" type="button">EN</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <h1 data-fa="جایی برای نوشتن و دیدن و شنیدن" data-en="A place to write, see, and listen">جایی برای نوشتن و دیدن و شنیدن</h1>
+      <p class="eyebrow hero-label"><span data-fa="وب‌سایتِ شخصیِ حمید ساسانی" data-en="A personal website by Hamid Sasani">وب‌سایتِ شخصیِ حمید ساسانی</span></p>
+      <div class="hero-actions">
+        <a class="text-link" href="#writing"><span data-fa="رفتن به نوشته‌ها" data-en="Explore the writing">رفتن به نوشته‌ها</span><span aria-hidden="true">↙</span></a>
+        <a class="text-link" href="{{ '/gallery.html' | relative_url }}"><span data-fa="رفتن به عکس‌ها" data-en="Browse photographs">رفتن به عکس‌ها</span><span aria-hidden="true">↙</span></a>
+        <a class="text-link" href="#audio"><span data-fa="رفتن به صوت‌ها و ویدئوها" data-en="Audio & video">رفتن به صوت‌ها و ویدئوها</span><span aria-hidden="true">↙</span></a>
+        <a class="text-link" href="#about"><span data-fa="درباره‌ی من" data-en="A little about me">درباره‌ی من</span><span aria-hidden="true">↙</span></a>
+      </div>
+    </section>
+
+    <section class="section" id="writing">
+      <div class="section-heading"><div><h2 data-fa="نوشته‌ها" data-en="Writing">نوشته‌ها</h2></div></div>
+      <div class="writing-search-wrap">
+        <input
+          class="writing-search"
+          id="writingSearch"
+          type="search"
+          autocomplete="off"
+          aria-label="جست‌وجو در عنوان نوشته‌ها"
+          placeholder="جست‌وجو در عنوان نوشته‌ها..."
+          data-fa-placeholder="جست‌وجو در عنوان نوشته‌ها..."
+          data-en-placeholder="Search post titles..."
+          data-fa=""
+          data-en=""
+        >
+      </div>
+      <p class="writing-search-empty" id="writingSearchEmpty" hidden data-fa="نوشته‌ای با این عنوان پیدا نشد." data-en="No posts found with that title.">نوشته‌ای با این عنوان پیدا نشد.</p>
+
+      <div class="writing-list" id="writingList" aria-live="polite">
+        {% assign posts = site.posts %}
+        {% if posts.size > 0 %}
+          {% for post in posts %}
+            {% assign post_language = post.lang | default: 'fa' | downcase %}
+            <details
+              class="post-card"
+              data-post-lang="{{ post_language | escape }}"
+              data-post-slug="{{ post.slug | default: post.title | slugify | escape }}"
+              dir="{% if post_language == 'en' %}ltr{% else %}rtl{% endif %}"
+            >
+              <summary class="post-card-summary">
+                <div class="post-card-meta">
+                  <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y/%m/%d" }}</time>
+                  <span class="post-toggle-mark" aria-hidden="true">＋</span>
+                </div>
+                <h3>{{ post.title }}</h3>
+                {% if post.excerpt %}
+                  <p>{{ post.excerpt | strip_html | strip | truncate: 180 }}</p>
+                {% endif %}
+                <span class="post-read-more" data-fa="نمایش نوشته" data-en="Read post">نمایش نوشته</span>
+              </summary>
+
+              <div class="inline-post-content" dir="{% if post_language == 'en' %}ltr{% else %}rtl{% endif %}">
+                {{ post.content }}
+              </div>
+            </details>
+          {% endfor %}
+        {% else %}
+          <div class="empty-writing">
+            <span class="empty-writing-mark">✳</span>
+            <p data-fa="هنوز نوشته‌ای منتشر نکرده‌ام." data-en="No posts published yet.">هنوز نوشته‌ای منتشر نکرده‌ام.</p>
+            <span class="empty-writing-note" data-fa="نوشته‌های تازه در این بخش قرار خواهند گرفت." data-en="New essays and notes will appear here.">نوشته‌های تازه در این بخش قرار خواهند گرفت.</span>
+          </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-heading">
+        <div><h2 data-fa="عکس‌ها" data-en="Photographs">عکس‌ها</h2></div>
+        <span class="muted" data-fa="چیزهایی که دیده‌ام" data-en="Scenes and moments worth keeping">چیزهایی که دیده‌ام</span>
+      </div>
+      <a class="gallery-entry" href="{{ '/gallery.html' | relative_url }}">
+        <span data-fa="ورود به گالری عکس‌ها" data-en="Enter the photo gallery">ورود به گالری عکس‌ها</span>
+        <span class="gallery-entry-arrow" aria-hidden="true">↙</span>
+      </a>
+    </section>
+
+    <section class="section" id="audio">
+      <div class="section-heading">
+        <div><h2 data-fa="صوت‌ها و ویدئوها" data-en="Audio">صوت‌ها و ویدئوها</h2></div>
+        <span class="muted" data-fa="صوت‌ها و ویدئوها" data-en="Audio and video files">صوت‌ها و ویدئوها</span>
+      </div>
+      <div class="audio-list">
+        {% assign audio_files = site.static_files | where_exp: "file", "file.path contains '/audio/'" %}
+        {% assign audio_count = 0 %}
+        {% for audio in audio_files %}
+          {% assign ext = audio.extname | downcase %}
+          {% if ext == '.mp3' or ext == '.m4a' or ext == '.wav' or ext == '.ogg' %}
+            {% assign audio_count = audio_count | plus: 1 %}
+            <div class="audio-item" dir="rtl">
+              <div class="audio-item-title">{{ audio.basename | replace: '-', ' ' | replace: '_', ' ' }}</div>
+              <audio controls preload="none">
+                {% if ext == '.mp3' %}<source src="{{ audio.path | relative_url }}" type="audio/mpeg">
+                {% elsif ext == '.m4a' %}<source src="{{ audio.path | relative_url }}" type="audio/mp4">
+                {% elsif ext == '.wav' %}<source src="{{ audio.path | relative_url }}" type="audio/wav">
+                {% elsif ext == '.ogg' %}<source src="{{ audio.path | relative_url }}" type="audio/ogg">{% endif %}
+                <span data-fa="مرورگر شما از پخش این فایل پشتیبانی نمی‌کند." data-en="Your browser does not support this audio file.">مرورگر شما از پخش این فایل پشتیبانی نمی‌کند.</span>
+              </audio>
+            </div>
+          {% endif %}
+        {% endfor %}
+        {% if audio_count == 0 %}
+          <div class="empty-writing">
+            <span class="empty-writing-mark">♫</span>
+            <p data-fa="هنوز فایل صوتی‌ای منتشر نکرده‌ام." data-en="No audio files published yet.">هنوز فایل صوتی‌ای منتشر نکرده‌ام.</p>
+            <span class="empty-writing-note" data-fa="فایل‌های صوتی تازه در این بخش قرار خواهند گرفت." data-en="New recordings will appear here.">فایل‌های صوتی تازه در این بخش قرار خواهند گرفت.</span>
+          </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="about section" id="about">
+      <div class="about-layout">
+        <h2 data-fa="درباره‌ی من" data-en="A little about me">درباره‌ی من</h2>
+        <div class="about-copy">
+          <p data-fa="پیاده‌روی، شنا، فلسفه و فیلم از علایق‌ام هستند." data-en="I enjoy walking, swimming, philosophy, and cinema.">پیاده‌روی، شنا، فلسفه و فیلم از علایق‌ام هستند.</p>
+          <p class="email-line"><span data-fa="ایمیل:" data-en="Email:">ایمیل:</span> <a href="mailto:hamidsasani1984@gmail.com">hamidsasani1984@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span></span>
+    <span data-fa="نوشته‌ها، عکس‌ها و صوت‌ها" data-en="Words, images, and sound">نوشته‌ها، عکس‌ها و صوت‌ها</span>
+    <a href="#home">↑</a>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const button = document.getElementById('themeSwitch');
+      if (!button) return;
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        button.textContent = theme === 'light' ? '☾' : '☼';
+        button.setAttribute('aria-label', theme === 'light' ? 'تغییر به حالت تاریک' : 'تغییر به حالت روشن');
+        button.setAttribute('title', theme === 'light' ? 'حالت تاریک' : 'حالت روشن');
+      }
+
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('hamid-site-theme'); } catch (e) {}
+      applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+
+      button.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyTheme(next);
+        try { localStorage.setItem('hamid-site-theme', next); } catch (e) {}
+      });
+    })();
+  </script>
+
+  <script src="{{ '/script.js' | relative_url }}"></script>
+
+  <script>
+    (function () {
+      const input = document.getElementById('writingSearch');
+      if (!input) return;
+
+      function updateSearchPlaceholder() {
+        const isEnglish = document.documentElement.lang.toLowerCase().startsWith('en');
+
+        input.placeholder = isEnglish
+          ? (input.getAttribute('data-en-placeholder') || 'Search post titles...')
+          : (input.getAttribute('data-fa-placeholder') || 'جست‌وجو در عنوان نوشته‌ها...');
+
+        input.setAttribute(
+          'aria-label',
+          isEnglish ? 'Search post titles' : 'جست‌وجو در عنوان نوشته‌ها'
+        );
+      }
+
+      updateSearchPlaceholder();
+
+      new MutationObserver(updateSearchPlaceholder).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['lang']
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const dateElements = Array.from(document.querySelectorAll('.post-card time[datetime]'));
+      if (!dateElements.length) return;
+
+      const gregorianDates = new Map(
+        dateElements.map((element) => [element, element.textContent.trim()])
+      );
+
+      function updatePostDates() {
+        const isPersian = document.documentElement.lang.toLowerCase().startsWith('fa');
+
+        dateElements.forEach((element) => {
+          if (!isPersian) {
+            element.textContent = gregorianDates.get(element);
+            return;
+          }
+
+          const dateValue = element.getAttribute('datetime');
+          const match = dateValue && dateValue.match(/^(\d{4})-(\d{2})-(\d{2})/);
+          if (!match) return;
+
+          const date = new Date(Date.UTC(
+            Number(match[1]),
+            Number(match[2]) - 1,
+            Number(match[3]),
+            12
+          ));
+
+          element.textContent = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+            calendar: 'persian',
+            numberingSystem: 'arab',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            timeZone: 'UTC'
+          }).format(date);
+        });
+      }
+
+      updatePostDates();
+
+      new MutationObserver(updatePostDates).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['lang']
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const input = document.getElementById('writingSearch');
+      const list = document.getElementById('writingList');
+      const empty = document.getElementById('writingSearchEmpty');
+
+      if (!input || !list) return;
+
+      const cards = Array.from(list.querySelectorAll('.post-card'));
+
+      const languageEmpty = document.createElement('p');
+      languageEmpty.className = 'writing-search-empty';
+      languageEmpty.id = 'writingLanguageEmpty';
+      languageEmpty.hidden = true;
+      languageEmpty.setAttribute('data-fa', 'هنوز نوشته‌ای به این زبان منتشر نکرده‌ام.');
+      languageEmpty.setAttribute('data-en', 'No posts have been published in this language yet.');
+      languageEmpty.textContent = languageEmpty.getAttribute('data-fa');
+      list.appendChild(languageEmpty);
+
+      const normalize = (value) => value
+        .toLocaleLowerCase()
+        .replace(/[ي]/g, 'ی')
+        .replace(/[ك]/g, 'ک')
+        .replace(/[ً-ٰٟـ]/g, '')
+        .trim();
+
+      function updatePosts() {
+        const isEnglish = document.documentElement.lang.toLowerCase().startsWith('en');
+        const currentLanguage = isEnglish ? 'en' : 'fa';
+        const query = normalize(input.value);
+
+        let languageCount = 0;
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const postLanguage = (card.dataset.postLang || 'fa').toLowerCase();
+          const belongsToLanguage = postLanguage === currentLanguage;
+
+          if (belongsToLanguage) languageCount++;
+
+          const title = card.querySelector('h3');
+          const matchesSearch = !query ||
+            (title && normalize(title.textContent).includes(query));
+
+          const visible = belongsToLanguage && matchesSearch;
+          card.hidden = !visible;
+
+          if (visible) visibleCount++;
+        });
+
+        if (empty) {
+          empty.hidden = !(query && languageCount > 0 && visibleCount === 0);
+        }
+
+        languageEmpty.hidden = !(languageCount === 0 && !query);
+        languageEmpty.textContent = isEnglish
+          ? languageEmpty.getAttribute('data-en')
+          : languageEmpty.getAttribute('data-fa');
+      }
+
+      input.addEventListener('input', updatePosts);
+      updatePosts();
+
+      new MutationObserver(updatePosts).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['lang']
+      });
+    })();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="{{ '/comments.js' | relative_url }}"></script>
+</body>
+</html>
