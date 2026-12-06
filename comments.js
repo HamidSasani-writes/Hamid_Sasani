@@ -1,5 +1,7 @@
+
 /* HAMID SASANI - COMMENTS + REPLIES
    Supabase anonymous comments.
+   Collapsible comments section.
 */
 (() => {
   "use strict";
@@ -25,9 +27,32 @@
       text-align: right;
     }
 
+    .comments-details {
+      direction: rtl;
+    }
+
     .comments-heading {
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 0;
+      cursor: pointer;
+      list-style: none;
+      border-bottom: 1px solid var(--line,#292b2f);
+      user-select: none;
+    }
+
+    .comments-heading::-webkit-details-marker {
+      display: none;
+    }
+
+    .comments-heading::marker {
+      content: "";
+    }
+
+    .comments-heading-main {
+      display: flex;
       align-items: center;
       gap: 12px;
     }
@@ -35,7 +60,7 @@
     .comments-heading h3 {
       font-size: 17px !important;
       font-weight: 500;
-      margin: 0 0 18px;
+      margin: 0;
       color: var(--text,#e9e7e2);
     }
 
@@ -43,6 +68,22 @@
     .comment-meta time {
       font-size: 11px !important;
       color: var(--muted,#85878a);
+    }
+
+    .comments-toggle {
+      color: var(--accent,#d5ad70);
+      font-size: 21px;
+      font-weight: 300;
+      line-height: 1;
+      transition: transform .2s ease;
+    }
+
+    .comments-details[open] .comments-toggle {
+      transform: rotate(45deg);
+    }
+
+    .comments-panel {
+      padding-top: 18px;
     }
 
     .comment-item {
@@ -203,40 +244,51 @@
     section.dir = "rtl";
 
     section.innerHTML = `
-      <div class="comments-heading">
-        <h3>دیدگاه‌ها</h3>
-        <span class="comments-count">...</span>
-      </div>
+      <details class="comments-details">
 
-      <div class="comments-list">
-        <p class="comments-loading">در حال دریافت دیدگاه‌ها...</p>
-      </div>
+        <summary class="comments-heading">
+          <span class="comments-heading-main">
+            <h3>دیدگاه‌ها</h3>
+            <span class="comments-count">...</span>
+          </span>
 
-      <form class="comments-form">
-        <h4>دیدگاه خود را بنویسید</h4>
+          <span class="comments-toggle" aria-hidden="true">+</span>
+        </summary>
 
-        <input
-          class="comment-name"
-          type="text"
-          maxlength="50"
-          placeholder="نام شما"
-          required
-          autocomplete="name"
-        >
+        <div class="comments-panel">
 
-        <textarea
-          class="comment-content"
-          maxlength="2000"
-          rows="4"
-          placeholder="متن دیدگاه..."
-          required
-        ></textarea>
+          <div class="comments-list">
+            <p class="comments-loading">در حال دریافت دیدگاه‌ها...</p>
+          </div>
 
-        <div class="comments-form-footer">
-          <span class="comments-message" aria-live="polite"></span>
-          <button type="submit">ارسال دیدگاه</button>
+          <form class="comments-form">
+            <h4>دیدگاه خود را بنویسید</h4>
+
+            <input
+              class="comment-name"
+              type="text"
+              maxlength="50"
+              placeholder="نام شما"
+              required
+              autocomplete="name"
+            >
+
+            <textarea
+              class="comment-content"
+              maxlength="2000"
+              rows="4"
+              placeholder="متن دیدگاه..."
+              required
+            ></textarea>
+
+            <div class="comments-form-footer">
+              <span class="comments-message" aria-live="polite"></span>
+              <button type="submit">ارسال دیدگاه</button>
+            </div>
+          </form>
+
         </div>
-      </form>
+      </details>
     `;
 
     container.appendChild(section);
@@ -392,6 +444,10 @@
         msg.textContent = "با موفقیت ثبت شد.";
 
         await loadComments();
+
+        btn.disabled = false;
+        btn.textContent =
+          parentId === null ? "ارسال دیدگاه" : "ارسال پاسخ";
 
       } catch (error) {
 
