@@ -1,7 +1,7 @@
-
 /* HAMID SASANI - COMMENTS + REPLIES
    Supabase anonymous comments.
    Collapsible comments section.
+   Persian/English interface follows the page language.
 */
 (() => {
   "use strict";
@@ -16,6 +16,11 @@
 
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+  const isEnglish = () =>
+    document.documentElement.lang.toLowerCase().startsWith("en");
+
+  const t = (fa, en) => isEnglish() ? en : fa;
+
   const style = document.createElement("style");
 
   style.textContent = `
@@ -27,9 +32,7 @@
       text-align: right;
     }
 
-    .comments-details {
-      direction: rtl;
-    }
+    .comments-details { direction: inherit; }
 
     .comments-heading {
       display: flex;
@@ -43,13 +46,8 @@
       user-select: none;
     }
 
-    .comments-heading::-webkit-details-marker {
-      display: none;
-    }
-
-    .comments-heading::marker {
-      content: "";
-    }
+    .comments-heading::-webkit-details-marker { display: none; }
+    .comments-heading::marker { content: ""; }
 
     .comments-heading-main {
       display: flex;
@@ -78,13 +76,8 @@
       transition: transform .2s ease;
     }
 
-    .comments-details[open] .comments-toggle {
-      transform: rotate(45deg);
-    }
-
-    .comments-panel {
-      padding-top: 18px;
-    }
+    .comments-details[open] .comments-toggle { transform: rotate(45deg); }
+    .comments-panel { padding-top: 18px; }
 
     .comment-item {
       padding: 16px 0;
@@ -105,7 +98,7 @@
 
     .comments-section .comment-item > p,
     .comments-section .comment-item > p * {
-      font-family: "Noto Naskh Arabic", serif !important;
+      font-family: inherit !important;
       font-size: 14px !important;
       line-height: 1.9 !important;
       color: var(--text,#e9e7e2) !important;
@@ -118,9 +111,16 @@
     }
 
     .comment-replies {
-      margin: 12px 0 0 0;
+      margin: 12px 0 0;
       padding-right: 17px;
       border-right: 2px solid var(--line,#292b2f);
+    }
+
+    .comments-section[dir="ltr"] .comment-replies {
+      padding-right: 0;
+      padding-left: 17px;
+      border-right: 0;
+      border-left: 2px solid var(--line,#292b2f);
     }
 
     .comment-reply-button {
@@ -133,9 +133,7 @@
       cursor: pointer;
     }
 
-    .comment-reply-form {
-      margin: 10px 0 14px;
-    }
+    .comment-reply-form { margin: 10px 0 14px; }
 
     .comments-form,
     .comment-reply-form {
@@ -143,9 +141,7 @@
       gap: 10px;
     }
 
-    .comments-form {
-      margin-top: 24px;
-    }
+    .comments-form { margin-top: 24px; }
 
     .comments-form h4 {
       font-size: 15px;
@@ -163,7 +159,8 @@
       color: var(--text,#e9e7e2);
       font: 13px inherit;
       font-family: inherit;
-      direction: rtl;
+      direction: inherit;
+      text-align: start;
       border-radius: 2px;
     }
 
@@ -225,68 +222,60 @@
 
   const date = value => {
     try {
-      return new Date(value).toLocaleDateString("fa-IR", {
-        year: "numeric",
-        month: "long",
-        day: "numeric"
-      });
+      return new Date(value).toLocaleDateString(
+        isEnglish() ? "en-US" : "fa-IR",
+        {
+          year: "numeric",
+          month: "long",
+          day: "numeric"
+        }
+      );
     } catch (_) {
       return "";
     }
   };
 
   function createComments(container, postSlug) {
-
     if (container.querySelector(".comments-section")) return;
 
     const section = document.createElement("section");
     section.className = "comments-section";
-    section.dir = "rtl";
 
     section.innerHTML = `
       <details class="comments-details">
-
         <summary class="comments-heading">
           <span class="comments-heading-main">
-            <h3>دیدگاه‌ها</h3>
+            <h3 class="comments-title"></h3>
             <span class="comments-count">...</span>
           </span>
-
           <span class="comments-toggle" aria-hidden="true">+</span>
         </summary>
 
         <div class="comments-panel">
-
           <div class="comments-list">
-            <p class="comments-loading">در حال دریافت دیدگاه‌ها...</p>
+            <p class="comments-loading"></p>
           </div>
 
           <form class="comments-form">
-            <h4>دیدگاه خود را بنویسید</h4>
-
+            <h4 class="comments-form-title"></h4>
             <input
               class="comment-name"
               type="text"
               maxlength="50"
-              placeholder="نام شما"
               required
               autocomplete="name"
             >
-
             <textarea
               class="comment-content"
               maxlength="2000"
               rows="4"
-              placeholder="متن دیدگاه..."
               required
             ></textarea>
-
             <div class="comments-form-footer">
               <span class="comments-message" aria-live="polite"></span>
-              <button type="submit">ارسال دیدگاه</button>
+              <button type="submit"></button>
             </div>
           </form>
-
         </div>
       </details>
     `;
@@ -296,9 +285,82 @@
     const list = section.querySelector(".comments-list");
     const count = section.querySelector(".comments-count");
     const rootForm = section.querySelector(".comments-form");
+    let latestRows = [];
+
+    function renderRows(rows) {
+      const byParent = new Map();
+
+      rows.forEach(row => {
+        const key = row.parent_id == null ? "root" : String(row.parent_id);
+        if (!byParent.has(key)) byParent.set(key, []);
+        byParent.get(key).push(row);
+      });
+
+      function renderChildren(parentKey) {
+        return (byParent.get(parentKey) || []).map(row => {
+          const id = String(row.id);
+          const commentText = row.content || row.body || "";
+          const replies = renderChildren(id);
+
+          return `
+            <article class="comment-item" data-comment-id="${esc(id)}">
+              <div class="comment-meta">
+                <strong>${esc(row.author_name)}</strong>
+                <time>${esc(date(row.created_at))}</time>
+              </div>
+              <p>${esc(commentText).replace(/\r?\n/g, "<br>")}</p>
+              <button
+                type="button"
+                class="comment-reply-button"
+                data-reply-to="${esc(id)}"
+              >${esc(t("پاسخ دادن", "Reply"))}</button>
+              <div class="comment-reply-slot"></div>
+              ${replies ? `<div class="comment-replies">${replies}</div>` : ""}
+            </article>
+          `;
+        }).join("");
+      }
+
+      return renderChildren("root");
+    }
+
+    function updateLanguage() {
+      const english = isEnglish();
+      section.dir = english ? "ltr" : "rtl";
+      section.style.textAlign = english ? "left" : "right";
+
+      section.querySelector(".comments-title").textContent =
+        t("دیدگاه‌ها", "Comments");
+
+      section.querySelector(".comments-form-title").textContent =
+        t("دیدگاه خود را بنویسید", "Leave a comment");
+
+      section.querySelector(".comment-name").placeholder =
+        t("نام شما", "Your name");
+
+      section.querySelector(".comment-content").placeholder =
+        t("متن دیدگاه...", "Write your comment...");
+
+      rootForm.querySelector('button[type="submit"]').textContent =
+        t("ارسال دیدگاه", "Post comment");
+
+      if (latestRows.length) {
+        count.textContent = english
+          ? `${latestRows.length} ${latestRows.length === 1 ? "comment" : "comments"}`
+          : `${latestRows.length} دیدگاه`;
+        list.innerHTML = renderRows(latestRows);
+      } else if (list.querySelector(".comments-loading")) {
+        list.querySelector(".comments-loading").textContent =
+          t("در حال دریافت دیدگاه‌ها...", "Loading comments...");
+      } else {
+        count.textContent = english ? "0 comments" : "۰ دیدگاه";
+        list.innerHTML = `<p class="comments-empty">${esc(
+          t("هنوز دیدگاهی ثبت نشده است. اولین نفر باشید.", "No comments yet. Be the first to comment.")
+        )}</p>`;
+      }
+    }
 
     async function loadComments() {
-
       const { data, error } = await db
         .from("comments")
         .select("id, post_slug, parent_id, author_name, content, body, created_at")
@@ -307,92 +369,34 @@
 
       if (error) {
         console.error("Loading comments failed:", error);
-
         list.innerHTML =
-          '<p class="comments-error">دریافت دیدگاه‌ها ناموفق بود: ' +
+          '<p class="comments-error">' +
+          esc(t("دریافت دیدگاه‌ها ناموفق بود: ", "Could not load comments: ")) +
           esc(error.message) +
-          '</p>';
-
+          "</p>";
         return;
       }
 
-      count.textContent = `${data.length} دیدگاه`;
-
-      if (!data.length) {
-        list.innerHTML =
-          '<p class="comments-empty">هنوز دیدگاهی ثبت نشده است. اولین نفر باشید.</p>';
-        return;
-      }
-
-      const byParent = new Map();
-
-      data.forEach(row => {
-        const key = row.parent_id == null ? "root" : String(row.parent_id);
-
-        if (!byParent.has(key)) {
-          byParent.set(key, []);
-        }
-
-        byParent.get(key).push(row);
-      });
-
-      function renderRows(parentKey) {
-
-        return (byParent.get(parentKey) || []).map(row => {
-
-          const id = String(row.id);
-          const commentText = row.content || row.body || "";
-          const replies = renderRows(id);
-
-          return `
-            <article class="comment-item" data-comment-id="${esc(id)}">
-
-              <div class="comment-meta">
-                <strong>${esc(row.author_name)}</strong>
-                <time>${esc(date(row.created_at))}</time>
-              </div>
-
-              <p>${esc(commentText).replace(/\r?\n/g, "<br>")}</p>
-
-              <button
-                type="button"
-                class="comment-reply-button"
-                data-reply-to="${esc(id)}"
-              >پاسخ دادن</button>
-
-              <div class="comment-reply-slot"></div>
-
-              ${replies ? `<div class="comment-replies">${replies}</div>` : ""}
-
-            </article>
-          `;
-
-        }).join("");
-      }
-
-      list.innerHTML = renderRows("root");
+      latestRows = data || [];
+      updateLanguage();
     }
 
     async function submitForm(form, parentId = null) {
-
       const name = form.querySelector(
         'input[name="author_name"], .comment-name'
       );
-
       const text = form.querySelector(
         'textarea[name="content"], .comment-content'
       );
-
       const msg = form.querySelector(".comments-message");
       const btn = form.querySelector('button[type="submit"]');
 
       if (!name || !text || !msg || !btn) {
         console.error("Comment form is missing a required element.");
-
-        if (msg) {
-          msg.textContent = "فرم دیدگاه به‌درستی بارگذاری نشده است.";
-        }
-
+        if (msg) msg.textContent = t(
+          "فرم دیدگاه به‌درستی بارگذاری نشده است.",
+          "The comment form did not load correctly."
+        );
         return;
       }
 
@@ -400,21 +404,30 @@
       const content = text.value.trim();
 
       if (!author || !content) {
-        msg.textContent = "نام و متن دیدگاه را وارد کنید.";
+        msg.textContent = t(
+          "نام و متن دیدگاه را وارد کنید.",
+          "Please enter your name and comment."
+        );
         return;
       }
 
       if (author.length > 50 || content.length > 2000) {
-        msg.textContent = "طول نام یا متن بیش از حد مجاز است.";
+        msg.textContent = t(
+          "طول نام یا متن بیش از حد مجاز است.",
+          "The name or comment is longer than allowed."
+        );
         return;
       }
 
       btn.disabled = true;
-      btn.textContent = "در حال ارسال...";
+      btn.textContent = t("در حال ارسال...", "Submitting...");
       msg.textContent = "";
 
-      try {
+      const submitLabel = parentId === null
+        ? t("ارسال دیدگاه", "Post comment")
+        : t("ارسال پاسخ", "Post reply");
 
+      try {
         const payload = {
           post_slug: postSlug,
           author_name: author,
@@ -428,38 +441,29 @@
           .insert([payload]);
 
         if (error) {
-
           console.error("Submitting comment failed:", error);
-
-          msg.textContent = "خطا: " + error.message;
-
+          msg.textContent = t("خطا: ", "Error: ") + error.message;
           btn.disabled = false;
-          btn.textContent =
-            parentId === null ? "ارسال دیدگاه" : "ارسال پاسخ";
-
+          btn.textContent = submitLabel;
           return;
         }
 
         text.value = "";
-        msg.textContent = "با موفقیت ثبت شد.";
+        msg.textContent = t("با موفقیت ثبت شد.", "Your comment was posted.");
 
         await loadComments();
 
         btn.disabled = false;
-        btn.textContent =
-          parentId === null ? "ارسال دیدگاه" : "ارسال پاسخ";
-
+        btn.textContent = submitLabel;
       } catch (error) {
-
         console.error("Unexpected comment submission error:", error);
-
-        msg.textContent =
-          "خطای غیرمنتظره: " +
-          (error?.message || "لطفاً دوباره تلاش کنید.");
+        msg.textContent = t(
+          "خطای غیرمنتظره: ",
+          "Unexpected error: "
+        ) + (error?.message || t("لطفاً دوباره تلاش کنید.", "Please try again."));
 
         btn.disabled = false;
-        btn.textContent =
-          parentId === null ? "ارسال دیدگاه" : "ارسال پاسخ";
+        btn.textContent = submitLabel;
       }
     }
 
@@ -469,9 +473,7 @@
     });
 
     list.addEventListener("click", e => {
-
       const replyBtn = e.target.closest("[data-reply-to]");
-
       if (!replyBtn) return;
 
       const item = replyBtn.closest(".comment-item");
@@ -484,42 +486,34 @@
 
       slot.innerHTML = `
         <form class="comment-reply-form">
-
           <input
             name="author_name"
             type="text"
             maxlength="50"
-            placeholder="نام شما"
+            placeholder="${esc(t("نام شما", "Your name"))}"
             required
           >
-
           <textarea
             name="content"
             maxlength="2000"
             rows="3"
-            placeholder="متن پاسخ..."
+            placeholder="${esc(t("متن پاسخ...", "Write your reply..."))}"
             required
           ></textarea>
-
           <div class="comments-form-footer">
             <span class="comments-message" aria-live="polite"></span>
-            <button type="submit">ارسال پاسخ</button>
+            <button type="submit">${esc(t("ارسال پاسخ", "Post reply"))}</button>
           </div>
-
         </form>
       `;
 
       slot.querySelector("form").addEventListener("submit", e => {
         e.preventDefault();
-
-        submitForm(
-          e.currentTarget,
-          replyBtn.dataset.replyTo
-        );
+        submitForm(e.currentTarget, replyBtn.dataset.replyTo);
       });
-
     });
 
+    updateLanguage();
     loadComments();
 
     db.channel("comments-" + postSlug)
@@ -535,30 +529,27 @@
       )
       .subscribe();
 
+    section._updateCommentsLanguage = updateLanguage;
   }
 
   document.querySelectorAll(".post-card[data-post-slug]").forEach(card => {
-
     const content = card.querySelector(".inline-post-content");
-
-    if (content) {
-      createComments(content, card.dataset.postSlug);
-    }
-
+    if (content) createComments(content, card.dataset.postSlug);
   });
 
-  const article = document.querySelector(
-    ".article-main[data-post-slug]"
-  );
-
+  const article = document.querySelector(".article-main[data-post-slug]");
   if (article) {
-
     const content = article.querySelector(".article-content");
-
-    if (content) {
-      createComments(content, article.dataset.postSlug);
-    }
-
+    if (content) createComments(content, article.dataset.postSlug);
   }
 
+  // Update every comments section when the site language changes.
+  new MutationObserver(() => {
+    document.querySelectorAll(".comments-section").forEach(section => {
+      section._updateCommentsLanguage?.();
+    });
+  }).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"]
+  });
 })();
