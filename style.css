@@ -527,3 +527,9 @@ html[data-theme="light"] .post-card[open] {
   border: 0;
   border-top: 1px solid var(--line);
   border-radius: 0;
+
+/* Change only the sticky top navigation bar */
+.topbar,
+html[data-theme="light"] .topbar {
+  background: rgba(53, 70, 74, 0.96);
+}
