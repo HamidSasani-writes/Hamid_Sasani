@@ -531,8 +531,8 @@ html[data-theme="light"] .post-card[open] {
 /* Sticky top navigation — charcoal navy */
 html body header.topbar,
 html[data-theme="light"] body header.topbar {
-  background: #202331 !important;
-  background-color: #202331 !important;
+  background: #0077B6 !important;
+  background-color: #0077B6 !important;
   background-image: none !important;
 }
 /* Clear and prominent top navigation titles */
