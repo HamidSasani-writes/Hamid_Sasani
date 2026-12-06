@@ -13,6 +13,24 @@
   <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=20261206-blue">
   <link rel="stylesheet" href="{{ '/persian-markdown-italic.css' | relative_url }}?v=20261203-italic-5">
   <link rel="stylesheet" href="{{ '/comments.css' | relative_url }}">
+
+  <style>
+    /* English homepage title: allow the full heading to wrap on narrow screens. */
+    @media (max-width: 600px) {
+      html[lang^="en"] .hero h1 {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        overflow-wrap: normal;
+        word-break: normal;
+        font-size: clamp(1.8rem, 7.2vw, 2.6rem);
+        line-height: 1.25;
+      }
+    }
+  </style>
 </head>
 <body>
   <div class="grain"></div>
@@ -167,7 +185,7 @@
 
       function applyTheme(theme) {
         root.setAttribute('data-theme', theme);
-        button.textContent = theme === 'light' ? '☾' : '☼';
+        button.textContent = theme === 'light' ? '☼' : '☾';
         button.setAttribute('aria-label', theme === 'light' ? 'تغییر به حالت تاریک' : 'تغییر به حالت روشن');
         button.setAttribute('title', theme === 'light' ? 'حالت تاریک' : 'حالت روشن');
       }
@@ -185,6 +203,33 @@
   </script>
 
   <script src="{{ '/script.js' | relative_url }}"></script>
+
+  <script>
+    (function () {
+      const input = document.getElementById('writingSearch');
+      if (!input) return;
+
+      function updateSearchPlaceholder() {
+        const isEnglish = document.documentElement.lang.toLowerCase().startsWith('en');
+
+        input.placeholder = isEnglish
+          ? (input.getAttribute('data-en-placeholder') || 'Search post titles...')
+          : (input.getAttribute('data-fa-placeholder') || 'جست‌وجو در عنوان نوشته‌ها...');
+
+        input.setAttribute(
+          'aria-label',
+          isEnglish ? 'Search post titles' : 'جست‌وجو در عنوان نوشته‌ها'
+        );
+      }
+
+      updateSearchPlaceholder();
+
+      new MutationObserver(updateSearchPlaceholder).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['lang']
+      });
+    })();
+  </script>
 
   <script>
     (function () {
@@ -308,4 +353,4 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="{{ '/comments.js' | relative_url }}"></script>
 </body>
-  </html>
+    </html>
