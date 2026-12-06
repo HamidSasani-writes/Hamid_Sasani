@@ -1,3 +1,4 @@
+
 ---
 ---
 <!doctype html>
@@ -29,6 +30,47 @@
         font-size: clamp(1.8rem, 7.2vw, 2.6rem);
         line-height: 1.25;
       }
+    }
+
+    /* Force English posts to use left-to-right direction.
+       These rules override the Persian RTL rules in style.css. */
+    .post-card[dir="ltr"],
+    .post-card[dir="ltr"] .post-card-summary,
+    .post-card[dir="ltr"] .post-card-summary h3,
+    .post-card[dir="ltr"] .post-card-summary p,
+    .post-card[dir="ltr"] .post-card-summary .post-read-more,
+    .post-card[dir="ltr"] .inline-post-content,
+    .post-card[dir="ltr"] .inline-post-content p,
+    .post-card[dir="ltr"] .inline-post-content li,
+    .post-card[dir="ltr"] .inline-post-content h1,
+    .post-card[dir="ltr"] .inline-post-content h2,
+    .post-card[dir="ltr"] .inline-post-content h3,
+    .post-card[dir="ltr"] .inline-post-content blockquote {
+      direction: ltr !important;
+      text-align: left !important;
+      unicode-bidi: plaintext !important;
+    }
+
+    .post-card[dir="ltr"] .inline-post-content blockquote {
+      border-right: 0 !important;
+      border-left: 2px solid var(--accent) !important;
+      padding-right: 0 !important;
+      padding-left: 20px !important;
+    }
+
+    /* Keep Persian posts right-to-left. */
+    .post-card[dir="rtl"],
+    .post-card[dir="rtl"] .post-card-summary,
+    .post-card[dir="rtl"] .post-card-summary h3,
+    .post-card[dir="rtl"] .post-card-summary p,
+    .post-card[dir="rtl"] .inline-post-content,
+    .post-card[dir="rtl"] .inline-post-content p,
+    .post-card[dir="rtl"] .inline-post-content li,
+    .post-card[dir="rtl"] .inline-post-content h1,
+    .post-card[dir="rtl"] .inline-post-content h2,
+    .post-card[dir="rtl"] .inline-post-content h3 {
+      direction: rtl !important;
+      text-align: right !important;
     }
   </style>
 </head>
@@ -185,7 +227,7 @@
 
       function applyTheme(theme) {
         root.setAttribute('data-theme', theme);
-        button.textContent = theme === 'light' ? '☼' : '☾';
+        button.textContent = theme === 'light' ? '☾' : '☼';
         button.setAttribute('aria-label', theme === 'light' ? 'تغییر به حالت تاریک' : 'تغییر به حالت روشن');
         button.setAttribute('title', theme === 'light' ? 'حالت تاریک' : 'حالت روشن');
       }
@@ -353,4 +395,4 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="{{ '/comments.js' | relative_url }}"></script>
 </body>
-    </html>
+</html>
