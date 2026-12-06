@@ -25,7 +25,9 @@
       <time class="article-date" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y/%m/%d" }}</time>
       <a class="article-back" href="{{ '/' | relative_url }}#writing">← بازگشت به نوشته‌ها</a>
     </header>
-    <article class="article-content">{{ content }}</article>
+    <article class="article-content">
+  {{ content }}
+    </article>
   </main>
   <footer><span>© {{ site.time | date: "%Y" }}</span><span>HAMID SASANI</span><a href="#">↑</a></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
