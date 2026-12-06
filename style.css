@@ -580,13 +580,16 @@ font-weight: 700 !important;
 }
 
 .footnotes li {
-  padding: 5px 0;
-  line-height: 2;
-  text-align: start;
   direction: auto;
   unicode-bidi: plaintext;
+  text-align: start;
+  padding: 5px 0;
+  line-height: 2;
 }
 
+.footnotes li::marker {
+  unicode-bidi: isolate;
+} 
 .footnotes a {
   color: #d5ad70;
   text-decoration: none;
