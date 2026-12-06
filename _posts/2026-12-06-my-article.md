@@ -18,17 +18,31 @@ date: 2026-12-06
 
 پارادوکسِ واقعی جای دیگری است: وقتی نه فقط توزیع، بلکه<sup><a href="#fn3" id="ref3">3</a></sup> تعدادِ آدم‌ها هم تغییردیدگاهِ مجموع‌ر (total view) ممکن است جامعه‌ای بسیار بزرگ، با زندگی‌هایی که به‌زحمت ارزشِ 
 
-<li id="fn1" dir="rtl">
-  برای مطالعه بیشتر، بنگرید به: بحث اخلاق جمعیت و مسئله ارزش زندگی‌های آینده.
-  <a href="#ref1">↩</a>
-</li>
 
-<li id="fn2" dir="ltr">
-  Derek Parfit, Reasons and Persons, 1984, Part IV.
-  <a href="#ref2">↩</a>
-</li>
+<div class="footnotes">
+  <ol>
+    <li id="fn1" dir="rtl">
+      <span class="fn-number">۱.</span>
+      <span class="fn-text">
+        برای مطالعه بیشتر، بنگرید به: بحث اخلاق جمعیت و مسئله ارزش زندگی‌های آینده.
+        <a href="#ref1">↩</a>
+      </span>
+    </li>
 
-<li id="fn3" dir="ltr">
-  Total utilitarianism evaluates outcomes by the sum of individual utilities.
-  <a href="#ref3">↩</a>
-</li>
+    <li id="fn2" dir="ltr">
+      <span class="fn-number">2.</span>
+      <span class="fn-text">
+        Derek Parfit, Reasons and Persons, 1984, Part IV.
+        <a href="#ref2">↩</a>
+      </span>
+    </li>
+
+    <li id="fn3" dir="ltr">
+      <span class="fn-number">3.</span>
+      <span class="fn-text">
+        Total utilitarianism evaluates outcomes by the sum of individual utilities.
+        <a href="#ref3">↩</a>
+      </span>
+    </li>
+  </ol>
+</div>
