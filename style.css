@@ -562,7 +562,15 @@ font-weight: 700 !important;
   font-size: 0.72em;
   vertical-align: super;
   line-height: 0;
-  scroll-margin-top: 100px;
+}
+
+.inline-post-content sup a[id],
+.inline-post-content .footnotes li[id] {
+  scroll-margin-top: 110px;
+}
+
+.inline-post-content sup a[id] {
+  display: inline-block;
 }
 
 .article-content sup a {
