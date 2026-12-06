@@ -554,11 +554,14 @@ font-size: 12px !important;
 font-weight: 700 !important;
 }
 }
+
 /* Footnotes */
+
 .article-content sup {
   font-size: 0.72em;
   vertical-align: super;
   line-height: 0;
+  scroll-margin-top: 100px;
 }
 
 .article-content sup a {
@@ -576,11 +579,6 @@ font-weight: 700 !important;
 }
 
 .footnotes ol {
-  padding-inline-start: 25px;
-  list-style-type: decimal;
-}
-
-.footnotes ol {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -593,11 +591,12 @@ font-weight: 700 !important;
   gap: 8px;
   padding: 5px 0;
   line-height: 2;
+  scroll-margin-top: 20px;
 }
 
 .footnotes li::before {
   content: counter(footnote) ".";
-  font-size: 0.75em;
+  font-size: 0.7em;
   flex-shrink: 0;
 }
 
@@ -611,19 +610,8 @@ font-weight: 700 !important;
   direction: ltr;
   text-align: left;
   flex-direction: row;
-  }
-.footnotes li {
-  direction: auto;
-  unicode-bidi: plaintext;
-  text-align: start;
-  padding: 5px 0;
-  line-height: 2;
 }
 
-.footnotes li::marker {
-  unicode-bidi: isolate;
-  font-size: 0.7em;
-} 
 .footnotes a {
   color: #d5ad70;
   text-decoration: none;
@@ -633,19 +621,6 @@ font-weight: 700 !important;
 .footnotes a:hover,
 .article-content sup a:hover {
   color: #ffffff;
-}
-/* Footnote precise navigation */
-
-.footnotes li {
-  scroll-margin-top: 20px;
-}
-
-.article-content sup {
-  scroll-margin-top: 100px;
-}
-
-.footnotes li a[href^="#ref"] {
-  scroll-margin-top: 100px;
 }
 
 html {
