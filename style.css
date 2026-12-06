@@ -664,19 +664,26 @@ html {
   direction: rtl !important;
   flex-direction: row !important;
   text-align: right !important;
-                  }
+}
+
 /* Blue links only in light mode */
 html[data-theme="light"] .inline-post-content a {
   color: #287EAD !important;
-  }
-.footnotes .fn-text {
-  font-size: 12px !important;
+}
+
+.footnotes .fn-text,
+.footnotes .fn-number {
+  font-size: 15px !important;
   line-height: 1.8;
 }
 
-.footnotes .fn-number {
-  font-size: 12px !important;
+@media (max-width: 650px) {
+  .footnotes .fn-text,
+  .footnotes .fn-number {
+    font-size: 14px !important;
+  }
 }
+
 /* Comment typography */
 #comments .comment-content,
 #comments .comment-body {
@@ -693,4 +700,4 @@ html[data-theme="light"] .inline-post-content a {
 #comments input,
 #comments button {
   font-size: 12px !important;
-  }
+                                                        }
