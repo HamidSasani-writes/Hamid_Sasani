@@ -580,18 +580,38 @@ font-weight: 700 !important;
   list-style-type: decimal;
 }
 
-.footnotes li[dir="ltr"] {
-  direction: ltr;
-  text-align: left;
-  padding-left: 0;
-  padding-right: 0;
+.footnotes ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: footnote;
+}
+
+.footnotes li {
+  counter-increment: footnote;
+  display: flex;
+  gap: 8px;
+  padding: 5px 0;
+  line-height: 2;
+}
+
+.footnotes li::before {
+  content: counter(footnote) ".";
+  font-size: 0.75em;
+  flex-shrink: 0;
 }
 
 .footnotes li[dir="rtl"] {
   direction: rtl;
   text-align: right;
+  flex-direction: row;
 }
 
+.footnotes li[dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+  flex-direction: row;
+  }
 .footnotes li {
   direction: auto;
   unicode-bidi: plaintext;
