@@ -34,7 +34,7 @@
     }
 
     .comments-heading h3 {
-      font-size: 17px;
+      font-size: 17px !important;
       font-weight: 500;
       margin: 0 0 18px;
       color: var(--text,#e9e7e2);
@@ -42,7 +42,7 @@
 
     .comments-count,
     .comment-meta time {
-      font-size: 11px;
+      font-size: 11px !important;
       color: var(--muted,#85878a);
     }
 
@@ -59,14 +59,15 @@
     }
 
     .comment-meta strong {
-      font-size: 11px;
+      font-size: 11px !important;
       color: var(--accent,#d5ad70);
     }
 
-    .comment-item > p {
-      font-size: 12px;
-      line-height: 2;
-      color: var(--text,#e9e7e2);
+    .comments-section .comment-item > p {
+      font-family: "Noto Naskh Arabic", serif !important;
+      font-size: 12px !important;
+      line-height: 1.9 !important;
+      color: var(--text,#e9e7e2) !important;
       white-space: normal;
       overflow-wrap: anywhere;
       margin: 8px 0;
@@ -83,7 +84,7 @@
       background: none;
       color: var(--accent,#d5ad70);
       font: inherit;
-      font-size: 10px;
+      font-size: 10px !important;
       padding: 4px 0;
       cursor: pointer;
     }
