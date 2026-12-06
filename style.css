@@ -527,7 +527,7 @@ html[data-theme="light"] .post-card[open] {
   border: 0;
   border-top: 1px solid var(--line);
   border-radius: 0;
-
+}
 /* Sticky top navigation — soft blue */
 html body header.topbar,
 html[data-theme="light"] body header.topbar {
