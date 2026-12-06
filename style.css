@@ -555,6 +555,7 @@ font-weight: 700 !important;
 }
 }
 
+
 /* Footnotes */
 
 .article-content sup {
@@ -574,19 +575,18 @@ font-weight: 700 !important;
   margin-top: 55px;
   padding-top: 20px;
   border-top: 1px solid #292b2f;
-  font-size: 0.7em;
+  font-size: 0.65em;
   color: #b9b7b2;
 }
 
 .footnotes ol {
-  list-style: none;
-  padding: 0;
+  list-style: none !important;
+  padding: 0 !important;
   margin: 0;
-  counter-reset: footnote;
 }
 
 .footnotes li {
-  counter-increment: footnote;
+  list-style: none !important;
   display: flex;
   gap: 8px;
   padding: 5px 0;
@@ -595,25 +595,26 @@ font-weight: 700 !important;
 }
 
 .footnotes li::before {
-  content: counter(footnote, persian) ".";
-  font-size: 0.7em;
-  flex-shrink: 0;
-}
-
-.footnotes li[dir="ltr"]::before {
-  content: counter(footnote, decimal) ".";
+  content: none !important;
 }
 
 .footnotes li[dir="rtl"] {
   direction: rtl;
   text-align: right;
-  flex-direction: row;
 }
 
 .footnotes li[dir="ltr"] {
   direction: ltr;
   text-align: left;
-  flex-direction: row;
+}
+
+.fn-number {
+  flex-shrink: 0;
+  font-size: 0.85em;
+}
+
+.fn-text {
+  flex: 1;
 }
 
 .footnotes a {
