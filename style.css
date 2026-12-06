@@ -631,3 +631,29 @@ font-weight: 700 !important;
 html {
   scroll-behavior: smooth;
 }
+/* Force English footnotes direction */
+
+.footnotes li[dir="ltr"] {
+  direction: ltr !important;
+  flex-direction: row !important;
+  text-align: left !important;
+  unicode-bidi: isolate;
+}
+
+.footnotes li[dir="ltr"] .fn-number {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+.footnotes li[dir="ltr"] .fn-text {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate;
+  display: block;
+}
+
+.footnotes li[dir="rtl"] {
+  direction: rtl !important;
+  flex-direction: row !important;
+  text-align: right !important;
+                  }
