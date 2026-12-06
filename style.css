@@ -657,3 +657,7 @@ html {
   flex-direction: row !important;
   text-align: right !important;
                   }
+/* Blue links only in light mode */
+html[data-theme="light"] .inline-post-content a {
+  color: #287EAD !important;
+  }
