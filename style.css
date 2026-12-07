@@ -688,31 +688,30 @@ line-height:1.8!important;
   direction: ltr !important;
   unicode-bidi: isolate !important;
 }
-/* Footnotes: layout, direction and typography */
+/* Footnotes — final typography */
 
 .inline-post-content .footnotes {
   margin-top: 55px !important;
   padding-top: 20px !important;
   border-top: 1px solid #292b2f !important;
-  font-size: 16px !important;
 }
 
 .inline-post-content .footnotes p {
   display: block !important;
   width: 100% !important;
-  margin: 0 !important;
-  padding: 8px 0 !important;
-  border: none !important;
-  font-size: 16px !important;
+  font-size: 14px !important;
   line-height: 1.8 !important;
+  margin: 0 !important;
+  padding: 6px 0 !important;
 }
 
+/* Persian footnotes */
 .inline-post-content .footnotes p[dir="rtl"] {
   direction: rtl !important;
   text-align: right !important;
-  unicode-bidi: isolate !important;
 }
 
+/* English footnotes */
 .inline-post-content .footnotes p[dir="ltr"] {
   direction: ltr !important;
   text-align: left !important;
@@ -724,19 +723,8 @@ line-height:1.8!important;
   font-size: inherit !important;
 }
 
-.inline-post-content .footnotes p[dir="ltr"] a {
-  direction: ltr !important;
-  margin-left: 6px !important;
-  margin-right: 0 !important;
-  display: inline-block !important;
-}
-
-/* Mobile */
 @media (max-width: 650px) {
-  .inline-post-content .footnotes,
-  .inline-post-content .footnotes p,
-  .inline-post-content .footnotes p span,
-  .inline-post-content .footnotes p a {
-    font-size: 13px !important;
+  .inline-post-content .footnotes p {
+    font-size: 14px !important;
   }
 }
