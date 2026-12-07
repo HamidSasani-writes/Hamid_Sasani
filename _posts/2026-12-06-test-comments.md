@@ -48,10 +48,12 @@ lang: fa
     <a href="#test-ref1">↩</a>
   </p>
 
-  <p id="test-fn2" dir="ltr">
-    2. English footnote text.
-    <a href="#test-ref2">↩</a>
-  </p>
+  <p id="test-fn2"
+   dir="ltr"
+   style="direction:ltr !important; text-align:left !important; unicode-bidi:embed !important; display:block !important;">
+  <span dir="ltr">2. English footnote text.</span>
+  <a href="#test-ref2">↩</a>
+</p>
 
   <p id="test-fn3" dir="rtl">
     ۳. متن پانویس سوم
