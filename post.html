@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/persian-markdown-italic.css' | relative_url }}?v=20261204-italic-5">
-  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=20261207-footnotes">
+  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=20261207-footnotes-dir">
   <link rel="stylesheet" href="{{ '/comments.css' | relative_url }}">
 </head>
 <body>
@@ -30,6 +30,7 @@
     </article>
   </main>
   <footer><span>© {{ site.time | date: "%Y" }}</span><span>HAMID SASANI</span><a href="#">↑</a></footer>
+  <script src="{{ '/footnotes.js' | relative_url }}?v=20261207-footnotes-dir"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="{{ '/comments.js' | relative_url }}"></script>
   <script>
