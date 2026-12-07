@@ -87,11 +87,11 @@
   <style id="footnote-direction-css">
 /* ==========================================================
    Footnote direction — each footnote follows its own language
-   (direction is set per footnote by footnotes.js)
+   (direction is set per footnote by the footnote script)
    ========================================================== */
 
-/* The list numbers are drawn by us, so the number always sits on the
-   same side as the text of that footnote. */
+/* List numbers are drawn here, so the number always sits on the same
+   side as the text of its footnote, and has the same size as the text. */
 .footnotes ol {
   list-style: none !important;
   margin: 0 !important;
@@ -99,19 +99,42 @@
   counter-reset: fn;
 }
 
-.footnotes li {
+/* One font size for the number and the footnote text */
+html body :is(.article-content, .inline-post-content) .footnotes li[dir] {
   counter-increment: fn;
   position: relative;
   list-style: none !important;
-  padding-inline-start: 2.3em;
+  padding-inline-start: 2em;
+  font-size: 16px !important;
+  line-height: 1.8 !important;
+}
+
+html body :is(.article-content, .inline-post-content)[dir="ltr"] .footnotes li[dir] {
+  font-size: 14px !important;
+}
+
+@media (max-width: 768px) {
+  html body :is(.article-content, .inline-post-content) .footnotes li[dir] {
+    font-size: 13px !important;
+  }
+  html body :is(.article-content, .inline-post-content)[dir="ltr"] .footnotes li[dir] {
+    font-size: 12px !important;
+  }
+}
+
+html body :is(.article-content, .inline-post-content) .footnotes li[dir] > p {
+  font-size: inherit !important;
+  line-height: inherit !important;
+  margin: 0;
+  padding: 6px 0;
 }
 
 .footnotes li::before {
   position: absolute;
   inset-inline-start: 0;
+  top: 6px;
   content: counter(fn) ".";
   opacity: .75;
-  font-variant-numeric: tabular-nums;
 }
 
 /* Persian footnote: right-to-left, Persian digits, Persian font */
@@ -135,12 +158,6 @@ html body :is(.article-content, .inline-post-content) .footnotes :is(li, p)[dir=
 
 html body :is(.article-content, .inline-post-content) .footnotes li[dir="ltr"]::before {
   content: counter(fn) ".";
-}
-
-/* A paragraph inside a list item must not add a second indent */
-.footnotes li > p {
-  padding-inline-start: 0;
-  margin: 0;
 }
 
   </style>
