@@ -582,13 +582,13 @@ body.en .inline-post-content .footnotes p,
 }
 /* English footnotes */
 .article-content[dir="ltr"] .footnotes p {
-  font-size: 14px !important;
+  font-size: 13px !important;
   direction: ltr !important;
   text-align: left !important;
 }
 
 @media (max-width: 768px) {
   .article-content[dir="ltr"] .footnotes p {
-    font-size: 12px !important;
+    font-size: 10px !important;
   }
 }
