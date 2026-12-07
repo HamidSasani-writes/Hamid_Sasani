@@ -760,3 +760,18 @@ html[lang="fa"] .inline-post-content .footnotes p[dir="ltr"] a {
   margin-left: 6px !important;
   margin-right: 0 !important;
   }
+/* Smaller footnotes */
+.inline-post-content .footnotes {
+  font-size: 17px !important;
+}
+
+.inline-post-content .footnotes p {
+  font-size: 17px !important;
+}
+
+@media (max-width: 650px) {
+  .inline-post-content .footnotes,
+  .inline-post-content .footnotes p {
+    font-size: 14px !important;
+  }
+  }
