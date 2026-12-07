@@ -517,9 +517,13 @@ transition:color .25s ease;
   unicode-bidi: isolate;
 }
 
-/* Smaller English footnotes */
-.article-content .footnotes p[dir="ltr"],
-.inline-post-content .footnotes p[dir="ltr"] {
+/* Smaller footnotes in English articles */
+.article-content[dir="ltr"] .footnotes p,
+.article-content[lang="en"] .footnotes p,
+.inline-post-content[dir="ltr"] .footnotes p,
+.inline-post-content[lang="en"] .footnotes p,
+body.en .article-content .footnotes p,
+body.en .inline-post-content .footnotes p {
   font-size: 14px !important;
 }
 
@@ -553,134 +557,4 @@ html[data-theme="light"] .footnotes a {
     font-size: 13px !important;
   }
 
-  .article-content .footnotes p[dir="ltr"],
-  .inline-post-content .footnotes p[dir="ltr"] {
-    font-size: 12px !important;
-  }
-}
-
-/* Comment typography */
-#comments .comment-content,
-#comments .comment-body{font-size:14px!important;line-height:1.9!important}
-#comments .comment-author,
-#comments .comment-date{font-size:11px!important}
-#comments textarea,
-#comments input,
-#comments button{font-size:12px!important}
-
-/* ==========================================
-   ENGLISH ARTICLE TYPOGRAPHY
-   Inter Regular 400
-   Similar to the supplied ChatGPT example
-   ========================================== */
-
-/* English content: inline posts and standalone articles */
-.inline-post-content[dir="ltr"],
-.inline-post-content[lang="en"],
-.article-content[dir="ltr"],
-.article-content[lang="en"],
-body.en .inline-post-content,
-body.en .article-content{
-font-family:"Inter",Arial,sans-serif!important;
-direction:ltr!important;
-text-align:left!important;
-font-weight:400!important;
-line-height:1.85!important;
-letter-spacing:0;
-}
-
-/* English paragraphs, lists and quotations */
-.inline-post-content[dir="ltr"] p,
-.inline-post-content[dir="ltr"] li,
-.inline-post-content[dir="ltr"] blockquote,
-.inline-post-content[dir="ltr"] td,
-.inline-post-content[lang="en"] p,
-.inline-post-content[lang="en"] li,
-.inline-post-content[lang="en"] blockquote,
-.inline-post-content[lang="en"] td,
-.article-content[dir="ltr"] p,
-.article-content[dir="ltr"] li,
-.article-content[dir="ltr"] blockquote,
-.article-content[lang="en"] p,
-.article-content[lang="en"] li,
-.article-content[lang="en"] blockquote,
-body.en .inline-post-content p,
-body.en .inline-post-content li,
-body.en .inline-post-content blockquote,
-body.en .inline-post-content td,
-body.en .article-content p,
-body.en .article-content li,
-body.en .article-content blockquote{
-font-family:"Inter",Arial,sans-serif!important;
-font-size:19px!important;
-font-weight:400!important;
-line-height:1.85!important;
-direction:ltr!important;
-text-align:left!important;
-}
-
-/* English headings */
-.inline-post-content[dir="ltr"] h1,
-.inline-post-content[dir="ltr"] h2,
-.inline-post-content[dir="ltr"] h3,
-.inline-post-content[lang="en"] h1,
-.inline-post-content[lang="en"] h2,
-.inline-post-content[lang="en"] h3,
-.article-content[dir="ltr"] h1,
-.article-content[dir="ltr"] h2,
-.article-content[dir="ltr"] h3,
-.article-content[lang="en"] h1,
-.article-content[lang="en"] h2,
-.article-content[lang="en"] h3,
-body.en .inline-post-content h1,
-body.en .inline-post-content h2,
-body.en .inline-post-content h3,
-body.en .article-content h1,
-body.en .article-content h2,
-body.en .article-content h3{
-font-family:"Inter",Arial,sans-serif!important;
-font-weight:500!important;
-direction:ltr!important;
-text-align:left!important;
-}
-
-/* English quotations */
-.inline-post-content[dir="ltr"] blockquote,
-.inline-post-content[lang="en"] blockquote,
-.article-content[dir="ltr"] blockquote,
-.article-content[lang="en"] blockquote,
-body.en .inline-post-content blockquote,
-body.en .article-content blockquote{
-border-right:none!important;
-border-left:2px solid var(--accent)!important;
-padding:5px 20px;
-}
-
-/* English text color in light mode */
-html[data-theme="light"] .inline-post-content[dir="ltr"],
-html[data-theme="light"] .inline-post-content[lang="en"],
-html[data-theme="light"] .article-content[dir="ltr"],
-html[data-theme="light"] .article-content[lang="en"],
-html[data-theme="light"] body.en .inline-post-content,
-html[data-theme="light"] body.en .article-content{
-color:#292929!important;
-}
-
-/* English mobile typography */
-@media(max-width:650px){
-.inline-post-content[dir="ltr"] p,
-.inline-post-content[dir="ltr"] li,
-.inline-post-content[lang="en"] p,
-.inline-post-content[lang="en"] li,
-.article-content[dir="ltr"] p,
-.article-content[dir="ltr"] li,
-.article-content[lang="en"] p,
-.article-content[lang="en"] li,
-body.en .inline-post-content p,
-body.en .inline-post-content li,
-body.en .article-content p,
-body.en .article-content li{
-font-size:16px!important;
-line-height:1.8!important;
-}
-      }
+  .article-content[dir="ltr"]
