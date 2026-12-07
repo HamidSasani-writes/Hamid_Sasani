@@ -747,3 +747,6 @@ line-height:1.8!important;
     font-size: 13px !important;
   }
 }
+.inline-post-content .footnotes p {
+  background: red !important;
+}
