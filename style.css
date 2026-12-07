@@ -742,3 +742,17 @@ html[lang="fa"] body .inline-post-content .footnotes p a {
     font-size: 13px !important;
   }
 }
+/* Footnotes font size */
+.inline-post-content .footnotes p,
+.inline-post-content .footnotes p span,
+.inline-post-content .footnotes p a {
+  font-size: 16px !important;
+}
+
+@media (max-width: 768px) {
+  .inline-post-content .footnotes p,
+  .inline-post-content .footnotes p span,
+  .inline-post-content .footnotes p a {
+    font-size: 13px !important;
+  }
+  }
