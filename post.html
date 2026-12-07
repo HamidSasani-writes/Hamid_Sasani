@@ -93,6 +93,15 @@ html body :is(.article-content, .inline-post-content) .footnotes li[dir="ltr"] >
   content: counter(fn) ".";
 }
 
+/* In-text reference numbers: gold in dark mode (blue stays in light mode) */
+html:not([data-theme="light"]) :is(.article-content, .inline-post-content) sup a {
+  color: #e8bd7e !important;
+}
+
+html:not([data-theme="light"]) :is(.article-content, .inline-post-content) sup a:hover {
+  color: #ffffff !important;
+}
+
   </style>
 </head>
 <body>
@@ -201,4 +210,4 @@ html body :is(.article-content, .inline-post-content) .footnotes li[dir="ltr"] >
 
   </script>
 </body>
-</html>
+    </html>
