@@ -688,3 +688,23 @@ line-height:1.8!important;
   direction: ltr !important;
   unicode-bidi: isolate !important;
 }
+/* Footnotes: respect the language direction of each footnote */
+.inline-post-content .footnotes p[dir="ltr"] {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate !important;
+  display: block !important;
+}
+
+.inline-post-content .footnotes p[dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: isolate !important;
+  display: block !important;
+}
+
+/* Keep the return arrow next to the footnote text */
+.inline-post-content .footnotes p[dir="ltr"] a,
+.inline-post-content .footnotes p[dir="rtl"] a {
+  unicode-bidi: isolate !important;
+}
