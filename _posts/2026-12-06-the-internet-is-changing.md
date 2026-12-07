@@ -3,7 +3,8 @@ layout: post
 title: "the-internet-is-changing"
 date: 2026-12-06
 lang: en
----The internet is changing.
+---
+The internet is changing.
 
 An important update for readers in the United States.
 
