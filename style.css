@@ -708,3 +708,21 @@ line-height:1.8!important;
 .inline-post-content .footnotes p[dir="rtl"] a {
   unicode-bidi: isolate !important;
 }
+/* Force English footnotes to LTR */
+html[lang="fa"] .inline-post-content .footnotes p[dir="ltr"] {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: embed !important;
+  display: block !important;
+  width: 100% !important;
+  flex-direction: initial !important;
+  justify-content: initial !important;
+}
+
+html[lang="fa"] .inline-post-content .footnotes p[dir="ltr"] a {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  display: inline-block !important;
+  margin-left: 6px !important;
+  margin-right: 0 !important;
+}
