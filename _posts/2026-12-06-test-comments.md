@@ -44,7 +44,7 @@ lang: fa
 
 <div class="footnotes">
 
-  <p id="test-fn1" dir="rtl" style="font-size:13px !important;">
+  <p id="test-fn1" dir="rtl">
     ۱. متن پانویس فارسی
     <a href="#test-ref1">↩</a>
   </p>
