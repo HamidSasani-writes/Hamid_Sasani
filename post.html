@@ -132,7 +132,7 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="{{ '/comments.js' | relative_url }}"></script>
   <script>
-    document.querySelectorAll('.article-content a').forEach(link => {
+    document.querySelectorAll('.article-content a:not([href^="#"])').forEach(link => {
       link.setAttribute('target', '_blank');
       link.setAttribute('rel', 'noopener noreferrer');
     });
@@ -148,6 +148,9 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
   of the footnote it points to.
   To force a direction for one footnote, add data-dir="rtl" or data-dir="ltr"
   to its <li>.
+
+  Short syntax: write  text^[footnote text]  inside a post and the footnote
+  list, numbers and links are built automatically (ids are unique per post).
 */
 (function () {
   var RTL_LETTER = /[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
@@ -184,6 +187,82 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
     });
   }
 
+  // text^[footnote]  ->  numbered reference + footnote list at the end of the post
+  var usedIds = {};
+  var BLOCKS = 'p, li, blockquote, h2, h3, h4, td';
+  var NOTE = /\^\[((?:[^\[\]]|\[[^\[\]]*\])*)\]/g;
+
+  function buildInlineFootnotes() {
+    document.querySelectorAll('.inline-post-content, .article-content').forEach(function (box, index) {
+      if (box.getAttribute('data-fn-built')) return;
+      box.setAttribute('data-fn-built', '1');
+
+      var holder = box.closest('[data-post-slug]');
+      var base = ((holder && holder.getAttribute('data-post-slug')) || '')
+        .replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '');
+      if (!base) base = 'post' + (index + 1);
+      var id = base, n = 2;
+      while (usedIds[id] || document.getElementById(id + '-fn1')) { id = base + '-' + (n++); }
+
+      var notes = [];
+      var existing = box.querySelectorAll('.footnotes li').length;
+
+      box.querySelectorAll(BLOCKS).forEach(function (el) {
+        if (el.closest('.footnotes')) return;
+        if (el.querySelector(BLOCKS)) return;           // only the innermost block
+        if (el.innerHTML.indexOf('^[') === -1) return;
+        el.innerHTML = el.innerHTML.replace(NOTE, function (m, text) {
+          var k = existing + notes.length + 1;
+          notes.push({ k: k, text: text.trim() });
+          return '<sup><a href="#' + id + '-fn' + k + '" id="' + id + '-ref' + k + '">' + k + '</a></sup>';
+        });
+      });
+
+      if (!notes.length) return;
+      usedIds[id] = true;
+
+      var wrap = box.querySelector('.footnotes');
+      var ol;
+      if (wrap) {
+        ol = wrap.querySelector('ol') || wrap.appendChild(document.createElement('ol'));
+      } else {
+        wrap = document.createElement('div');
+        wrap.className = 'footnotes';
+        ol = document.createElement('ol');
+        wrap.appendChild(ol);
+        box.appendChild(wrap);
+      }
+      notes.forEach(function (note) {
+        var li = document.createElement('li');
+        li.id = id + '-fn' + note.k;
+        li.innerHTML = '<p>' + note.text + ' <a href="#' + id + '-ref' + note.k + '">\u21A9</a></p>';
+        ol.appendChild(li);
+      });
+    });
+  }
+
+  // Look for an id only inside the same post as the link, so a link never
+  // jumps to a footnote or reference of another post (even if ids repeat).
+  function findInPost(link, id) {
+    var box = link.closest('.inline-post-content, .article-content');
+    if (!box) return document.getElementById(id);
+    var all = box.querySelectorAll('[id]');
+    for (var i = 0; i < all.length; i++) { if (all[i].id === id) return all[i]; }
+    return null;
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('sup a[href^="#"], .footnotes a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button) return;
+    var id;
+    try { id = decodeURIComponent(a.getAttribute('href').slice(1)); } catch (err) { return; }
+    var target = id && findInPost(a, id);
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    try { history.replaceState(null, '', '#' + encodeURIComponent(id)); } catch (err) {}
+  });
+
   function applyFootnoteDirections(scope) {
     var root = scope || document;
 
@@ -197,7 +276,7 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
     root.querySelectorAll('sup a[href^="#"]').forEach(function (a) {
       var id;
       try { id = decodeURIComponent(a.getAttribute('href').slice(1)); } catch (e) { return; }
-      var target = id && document.getElementById(id);
+      var target = id && findInPost(a, id);
       if (!target || !target.closest('.footnotes')) return;
       var li = target.closest('li') || target;
       var dir = li.getAttribute('dir');
@@ -218,13 +297,15 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
 
   window.applyFootnoteDirections = applyFootnoteDirections;
 
+  function init() { buildInlineFootnotes(); applyFootnoteDirections(); }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { applyFootnoteDirections(); });
+    document.addEventListener('DOMContentLoaded', init);
   } else {
-    applyFootnoteDirections();
+    init();
   }
 })();
 
   </script>
 </body>
-</html>
+  </html>
