@@ -600,3 +600,11 @@ body.en .inline-post-content .footnotes p,
 .inline-post-content [id^="ref"] {
   scroll-margin-top: 130px !important;
     }
+/* Precise return position for footnote references */
+
+.article-content sup a[id^="ref"],
+.inline-post-content sup a[id^="ref"] {
+  display: inline-block !important;
+  scroll-margin-top: 130px !important;
+  scroll-margin-bottom: 130px !important;
+  }
