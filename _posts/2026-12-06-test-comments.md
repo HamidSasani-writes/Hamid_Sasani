@@ -42,20 +42,20 @@ lang: fa
 اگر قرار بر خروج از نابالغی و ترمیمِ کرامتِ آسیب‌دیده باشد، فرافکنی بازی در همان زمینِ حقارتی است که می‌خواهد از آن رهایی یابد. ترمیمِ کرامت تا حدی به ساختِ روایتی جدید نیاز دارد که هویتِ جمعی صرفاً بر محورِ رنج و قربانی‌بودن 
 
 <div class="footnotes">
+
   <p id="test-fn1" dir="rtl">
     ۱. متن پانویس فارسی
     <a href="#test-ref1">↩</a>
   </p>
-</div>
-<div class="footnotes">
+
   <p id="test-fn2" dir="ltr">
     2. English footnote text.
     <a href="#test-ref2">↩</a>
   </p>
-</div>
-<div class="footnotes">
+
   <p id="test-fn3" dir="rtl">
     ۳. متن پانویس سوم
     <a href="#test-ref3">↩</a>
   </p>
+
 </div>
