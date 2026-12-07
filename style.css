@@ -558,3 +558,25 @@ html[data-theme="light"] .footnotes a {
   }
 
   .article-content[dir="ltr"]
+/* English article footnotes — final override */
+body.en .footnotes p,
+body.en .article-content .footnotes p,
+body.en .inline-post-content .footnotes p,
+.article-content[lang="en"] .footnotes p,
+.inline-post-content[lang="en"] .footnotes p,
+.article-content[dir="ltr"] .footnotes p,
+.inline-post-content[dir="ltr"] .footnotes p {
+  font-size: 14px !important;
+}
+
+@media (max-width: 768px) {
+  body.en .footnotes p,
+  body.en .article-content .footnotes p,
+  body.en .inline-post-content .footnotes p,
+  .article-content[lang="en"] .footnotes p,
+  .inline-post-content[lang="en"] .footnotes p,
+  .article-content[dir="ltr"] .footnotes p,
+  .inline-post-content[dir="ltr"] .footnotes p {
+    font-size: 12px !important;
+  }
+}
