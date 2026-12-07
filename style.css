@@ -1,4 +1,3 @@
-
 @import url("https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap");
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Arabic:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
@@ -475,79 +474,78 @@ transition:color .25s ease;
 
 /* Footnotes */
 .article-content sup,
-.inline-post-content sup{
-  font-size:.72em;
-  vertical-align:super;
-  line-height:0;
+.inline-post-content sup {
+  font-size: .72em;
+  vertical-align: super;
+  line-height: 0;
 }
 
 .article-content sup a,
-.inline-post-content sup a{
-  color:#4DA6D9;
-  text-decoration:none;
-  padding:0 2px;
+.inline-post-content sup a {
+  color: #4DA6D9;
+  text-decoration: none;
+  padding: 0 2px;
 }
 
-.footnotes{
-  margin-top:55px;
-  padding-top:20px;
-  border-top:1px solid #292b2f;
-  font-size:15px;
-  color:#b9b7b2;
+.footnotes {
+  margin-top: 55px;
+  padding-top: 20px;
+  border-top: 1px solid #292b2f;
+  color: #b9b7b2;
 }
 
-.footnotes p{
-  display:flex;
-  gap:8px;
-  margin:0;
-  padding:5px 0;
-  line-height:1.8;
-  scroll-margin-top:110px;
+.article-content .footnotes p,
+.inline-post-content .footnotes p {
+  display: block !important;
+  width: 100%;
+  font-size: 16px !important;
+  line-height: 1.8;
+  margin: 0;
+  padding: 6px 0;
+  scroll-margin-top: 110px;
 }
 
-.footnotes p[dir="rtl"]{
-  direction:rtl!important;
-  text-align:right!important;
-  unicode-bidi:isolate;
+.footnotes p[dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: isolate;
 }
 
-.footnotes p[dir="ltr"]{
-  direction:ltr!important;
-  text-align:left!important;
-  unicode-bidi:isolate;
+.footnotes p[dir="ltr"] {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate;
 }
 
-.footnotes a{
-  flex-shrink:0;
-  color:#d5ad70;
-  text-decoration:none;
-  margin-inline-start:6px;
+.footnotes a {
+  color: #d5ad70;
+  text-decoration: none;
+  margin-inline-start: 6px;
 }
 
 .footnotes a:hover,
 .article-content sup a:hover,
-.inline-post-content sup a:hover{
-  color:#ffffff;
+.inline-post-content sup a:hover {
+  color: #ffffff;
 }
 
-html[data-theme="light"] .inline-post-content a{
-  color:#287EAD!important;
+html[data-theme="light"] .inline-post-content a {
+  color: #287EAD !important;
 }
 
-html[data-theme="light"] .footnotes{
-  color:#292929;
+html[data-theme="light"] .footnotes {
+  color: #292929;
 }
 
-html[data-theme="light"] .footnotes a{
-  color:#287EAD;
+html[data-theme="light"] .footnotes a {
+  color: #287EAD;
 }
 
-html{
-  scroll-behavior:smooth;
-}
-
-@media(max-width:650px){
-  .footnotes{font-size:14px}
+@media (max-width: 768px) {
+  .article-content .footnotes p,
+  .inline-post-content .footnotes p {
+    font-size: 13px !important;
+  }
 }
 
 /* Comment typography */
@@ -648,7 +646,7 @@ padding:5px 20px;
 }
 
 /* English text color in light mode */
-html[data-theme="light"] .inline-post-content[dir="ltr],
+html[data-theme="light"] .inline-post-content[dir="ltr"],
 html[data-theme="light"] .inline-post-content[lang="en"],
 html[data-theme="light"] .article-content[dir="ltr"],
 html[data-theme="light"] .article-content[lang="en"],
@@ -674,76 +672,4 @@ body.en .article-content li{
 font-size:16px!important;
 line-height:1.8!important;
 }
-}
-.footnotes p[dir="ltr"] {
-  direction: ltr !important;
-  text-align: left !important;
-  unicode-bidi: isolate !important;
-  display: flex !important;
-  flex-direction: row !important;
-  justify-content: flex-start !important;
-}
-
-.footnotes p[dir="ltr"] a {
-  direction: ltr !important;
-  unicode-bidi: isolate !important;
-}
-/* Footnotes — final typography */
-
-.inline-post-content .footnotes {
-  margin-top: 55px !important;
-  padding-top: 20px !important;
-  border-top: 1px solid #292b2f !important;
-}
-
-.inline-post-content .footnotes p {
-  display: block !important;
-  width: 100% !important;
-  font-size: 14px !important;
-  line-height: 1.8 !important;
-  margin: 0 !important;
-  padding: 6px 0 !important;
-}
-
-/* Persian footnotes */
-.inline-post-content .footnotes p[dir="rtl"] {
-  direction: rtl !important;
-  text-align: right !important;
-}
-
-/* English footnotes */
-.inline-post-content .footnotes p[dir="ltr"] {
-  direction: ltr !important;
-  text-align: left !important;
-  unicode-bidi: embed !important;
-}
-
-.inline-post-content .footnotes p span,
-.inline-post-content .footnotes p a {
-  font-size: inherit !important;
-}
-
-@media (max-width: 650px) {
-  .inline-post-content .footnotes p {
-    font-size: 14px !important;
-  }
-}
-.article-content .footnotes p,
-.article-content .footnotes p span,
-.article-content .footnotes p a,
-.inline-post-content .footnotes p,
-.inline-post-content .footnotes p span,
-.inline-post-content .footnotes p a {
-  font-size: 16px !important;
-}
-
-@media (max-width: 768px) {
-  .article-content .footnotes p,
-  .article-content .footnotes p span,
-  .article-content .footnotes p a,
-  .inline-post-content .footnotes p,
-  .inline-post-content .footnotes p span,
-  .inline-post-content .footnotes p a {
-    font-size: 13px !important;
-  }
 }
