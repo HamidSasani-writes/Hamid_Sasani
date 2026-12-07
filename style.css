@@ -517,6 +517,12 @@ transition:color .25s ease;
   unicode-bidi: isolate;
 }
 
+/* Smaller English footnotes */
+.article-content .footnotes p[dir="ltr"],
+.inline-post-content .footnotes p[dir="ltr"] {
+  font-size: 14px !important;
+}
+
 .footnotes a {
   color: #d5ad70;
   text-decoration: none;
@@ -545,6 +551,11 @@ html[data-theme="light"] .footnotes a {
   .article-content .footnotes p,
   .inline-post-content .footnotes p {
     font-size: 13px !important;
+  }
+
+  .article-content .footnotes p[dir="ltr"],
+  .inline-post-content .footnotes p[dir="ltr"] {
+    font-size: 12px !important;
   }
 }
 
@@ -672,4 +683,4 @@ body.en .article-content li{
 font-size:16px!important;
 line-height:1.8!important;
 }
-}
+      }
