@@ -688,50 +688,13 @@ line-height:1.8!important;
   direction: ltr !important;
   unicode-bidi: isolate !important;
 }
-/* Footnotes: respect the language direction of each footnote */
-.inline-post-content .footnotes p[dir="ltr"] {
-  direction: ltr !important;
-  text-align: left !important;
-  unicode-bidi: isolate !important;
-  display: block !important;
-}
-
-.inline-post-content .footnotes p[dir="rtl"] {
-  direction: rtl !important;
-  text-align: right !important;
-  unicode-bidi: isolate !important;
-  display: block !important;
-}
-
-/* Keep the return arrow next to the footnote text */
-.inline-post-content .footnotes p[dir="ltr"] a,
-.inline-post-content .footnotes p[dir="rtl"] a {
-  unicode-bidi: isolate !important;
-}
-/* Force English footnotes to LTR */
-html[lang="fa"] .inline-post-content .footnotes p[dir="ltr"] {
-  direction: ltr !important;
-  text-align: left !important;
-  unicode-bidi: embed !important;
-  display: block !important;
-  width: 100% !important;
-  flex-direction: initial !important;
-  justify-content: initial !important;
-}
-
-html[lang="fa"] .inline-post-content .footnotes p[dir="ltr"] a {
-  direction: ltr !important;
-  unicode-bidi: isolate !important;
-  display: inline-block !important;
-  margin-left: 6px !important;
-  margin-right: 0 !important;
-}
-/* Footnotes layout and direction */
+/* Footnotes: layout, direction and typography */
 
 .inline-post-content .footnotes {
   margin-top: 55px !important;
   padding-top: 20px !important;
   border-top: 1px solid #292b2f !important;
+  font-size: 16px !important;
 }
 
 .inline-post-content .footnotes p {
@@ -740,6 +703,7 @@ html[lang="fa"] .inline-post-content .footnotes p[dir="ltr"] a {
   margin: 0 !important;
   padding: 8px 0 !important;
   border: none !important;
+  font-size: 16px !important;
   line-height: 1.8 !important;
 }
 
@@ -752,22 +716,27 @@ html[lang="fa"] .inline-post-content .footnotes p[dir="ltr"] a {
 .inline-post-content .footnotes p[dir="ltr"] {
   direction: ltr !important;
   text-align: left !important;
-  unicode-bidi: isolate !important;
+  unicode-bidi: embed !important;
+}
+
+.inline-post-content .footnotes p span,
+.inline-post-content .footnotes p a {
+  font-size: inherit !important;
 }
 
 .inline-post-content .footnotes p[dir="ltr"] a {
   direction: ltr !important;
   margin-left: 6px !important;
   margin-right: 0 !important;
-  }
-/* Footnote font size */
-html[lang="fa"] body .inline-post-content .footnotes p {
-  font-size: 16px !important;
-  line-height: 1.8 !important;
+  display: inline-block !important;
 }
 
+/* Mobile */
 @media (max-width: 650px) {
-  html[lang="fa"] body .inline-post-content .footnotes p {
+  .inline-post-content .footnotes,
+  .inline-post-content .footnotes p,
+  .inline-post-content .footnotes p span,
+  .inline-post-content .footnotes p a {
     font-size: 13px !important;
   }
 }
