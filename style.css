@@ -675,3 +675,16 @@ font-size:16px!important;
 line-height:1.8!important;
 }
 }
+.footnotes p[dir="ltr"] {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate !important;
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+}
+
+.footnotes p[dir="ltr"] a {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
