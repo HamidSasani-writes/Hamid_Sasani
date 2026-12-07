@@ -7,8 +7,9 @@ lang: fa
 
 این [یک](https://bbc.com) نوشتهٔ> آزمایشی برای بررسی عملکرد بخش دیدگاه‌هاست.
 بتزکزکزککزنبتترتلکزنز
-یه پیام تسلیت خودمونی و کمی رسمی بگومتن موردنظ<p id="test-fn1" dir="rtl" style="font-size:13px !important;">
+یه پیام تسلیت خودمونی و کمی رسمی بگومتن موردنظ <sup><a href="#test-fn1" id="test-ref1">۱</a></sup>
  دالاتتلللالللببرللببر.
+ 
  وللخللبیببلبرلمتن 
  تلبلخخ
  الدتتت
@@ -43,7 +44,7 @@ lang: fa
 
 <div class="footnotes">
 
-  <p id="test-fn1" dir="rtl">
+  <p id="test-fn1" dir="rtl" style="font-size:13px !important;">
     ۱. متن پانویس فارسی
     <a href="#test-ref1">↩</a>
   </p>
