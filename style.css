@@ -592,3 +592,11 @@ body.en .inline-post-content .footnotes p,
     font-size: 10px !important;
   }
 }
+/* Footnote anchor offset for sticky navigation */
+
+.article-content [id^="fn"],
+.article-content [id^="ref"],
+.inline-post-content [id^="fn"],
+.inline-post-content [id^="ref"] {
+  scroll-margin-top: 130px !important;
+    }
