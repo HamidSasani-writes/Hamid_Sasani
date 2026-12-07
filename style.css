@@ -472,62 +472,82 @@ transition:color .25s ease;
 .topbar nav a{font-size:12px!important;font-weight:700!important}
 }
 
+
 /* Footnotes */
-.article-content sup{font-size:.72em;vertical-align:super;line-height:0}
-.inline-post-content sup a[id],
-.inline-post-content .footnotes li[id]{scroll-margin-top:110px}
-.inline-post-content sup a[id]{display:inline-block}
-.article-content sup a{color:#4DA6D9;text-decoration:none;padding:0 2px}
+.article-content sup,
+.inline-post-content sup{
+  font-size:.72em;
+  vertical-align:super;
+  line-height:0;
+}
+
+.article-content sup a,
+.inline-post-content sup a{
+  color:#4DA6D9;
+  text-decoration:none;
+  padding:0 2px;
+}
+
 .footnotes{
-margin-top:55px;
-padding-top:20px;
-border-top:1px solid #292b2f;
-font-size:10px;
-color:#b9b7b2;
-}
-.footnotes ol{list-style:none!important;padding:0!important;margin:0}
-.footnotes li{
-list-style:none!important;
-display:flex;
-gap:8px;
-padding:5px 0;
-line-height:2;
-scroll-margin-top:20px;
-}
-.footnotes li::before{content:none!important}
-.footnotes li[dir="rtl"]{direction:rtl;text-align:right}
-.footnotes li[dir="ltr"]{direction:ltr;text-align:left}
-.fn-number{flex-shrink:0;font-size:.85em}
-.fn-text{flex:1}
-.footnotes a{color:#d5ad70;text-decoration:none;margin-inline-start:6px}
-.footnotes a:hover,.article-content sup a:hover{color:#ffffff}
-html{scroll-behavior:smooth}
-
-/* Force English footnotes direction */
-.footnotes li[dir="ltr"]{
-direction:ltr!important;
-flex-direction:row!important;
-text-align:left!important;
-unicode-bidi:isolate;
-}
-.footnotes li[dir="ltr"] .fn-number{direction:ltr!important;text-align:left!important}
-.footnotes li[dir="ltr"] .fn-text{
-direction:ltr!important;
-text-align:left!important;
-unicode-bidi:isolate;
-display:block;
-}
-.footnotes li[dir="rtl"]{
-direction:rtl!important;
-flex-direction:row!important;
-text-align:right!important;
+  margin-top:55px;
+  padding-top:20px;
+  border-top:1px solid #292b2f;
+  font-size:15px;
+  color:#b9b7b2;
 }
 
-/* Blue links only in light mode */
-html[data-theme="light"] .inline-post-content a{color:#287EAD!important}
-.footnotes .fn-text,.footnotes .fn-number{font-size:15px!important;line-height:1.8}
+.footnotes p{
+  display:flex;
+  gap:8px;
+  margin:0;
+  padding:5px 0;
+  line-height:1.8;
+  scroll-margin-top:110px;
+}
+
+.footnotes p[dir="rtl"]{
+  direction:rtl!important;
+  text-align:right!important;
+  unicode-bidi:isolate;
+}
+
+.footnotes p[dir="ltr"]{
+  direction:ltr!important;
+  text-align:left!important;
+  unicode-bidi:isolate;
+}
+
+.footnotes a{
+  flex-shrink:0;
+  color:#d5ad70;
+  text-decoration:none;
+  margin-inline-start:6px;
+}
+
+.footnotes a:hover,
+.article-content sup a:hover,
+.inline-post-content sup a:hover{
+  color:#ffffff;
+}
+
+html[data-theme="light"] .inline-post-content a{
+  color:#287EAD!important;
+}
+
+html[data-theme="light"] .footnotes{
+  color:#292929;
+}
+
+html[data-theme="light"] .footnotes a{
+  color:#287EAD;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
 @media(max-width:650px){
-.footnotes .fn-text,.footnotes .fn-number{font-size:14px!important}
+  .footnotes{font-size:14px}
 }
 
 /* Comment typography */
