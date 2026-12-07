@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="{{ page.lang | default: 'fa' }}" dir="{% if page.lang == 'en' %}ltr{% else %}rtl{% endif %}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,20 +25,18 @@
       <time class="article-date" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y/%m/%d" }}</time>
       <a class="article-back" href="{{ '/' | relative_url }}#writing">← بازگشت به نوشته‌ها</a>
     </header>
-    <article class="article-content">
-  {{ content }}
+    <article class="article-content" dir="{% if page.lang == 'en' %}ltr{% else %}rtl{% endif %}">
+      {{ content }}
     </article>
   </main>
   <footer><span>© {{ site.time | date: "%Y" }}</span><span>HAMID SASANI</span><a href="#">↑</a></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="{{ '/comments.js' | relative_url }}"></script>
-  
-<script>
-document.querySelectorAll('.article-content a').forEach(link => {
-  link.setAttribute('target', '_blank');
-  link.setAttribute('rel', 'noopener noreferrer');
-});
-</script>
-
+  <script>
+    document.querySelectorAll('.article-content a').forEach(link => {
+      link.setAttribute('target', '_blank');
+      link.setAttribute('rel', 'noopener noreferrer');
+    });
+  </script>
 </body>
-</html>
+    </html>
