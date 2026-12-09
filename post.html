@@ -132,7 +132,7 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="{{ '/comments.js' | relative_url }}"></script>
   <script>
-    document.querySelectorAll('.article-content a:not([href^="#"])').forEach(link => {
+    document.querySelectorAll('.article-content a').forEach(link => {
       link.setAttribute('target', '_blank');
       link.setAttribute('rel', 'noopener noreferrer');
     });
@@ -241,28 +241,6 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
     });
   }
 
-  // Look for an id only inside the same post as the link, so a link never
-  // jumps to a footnote or reference of another post (even if ids repeat).
-  function findInPost(link, id) {
-    var box = link.closest('.inline-post-content, .article-content');
-    if (!box) return document.getElementById(id);
-    var all = box.querySelectorAll('[id]');
-    for (var i = 0; i < all.length; i++) { if (all[i].id === id) return all[i]; }
-    return null;
-  }
-
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('sup a[href^="#"], .footnotes a[href^="#"]');
-    if (!a || e.defaultPrevented || e.button) return;
-    var id;
-    try { id = decodeURIComponent(a.getAttribute('href').slice(1)); } catch (err) { return; }
-    var target = id && findInPost(a, id);
-    if (!target) return;
-    e.preventDefault();
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    try { history.replaceState(null, '', '#' + encodeURIComponent(id)); } catch (err) {}
-  });
-
   function applyFootnoteDirections(scope) {
     var root = scope || document;
 
@@ -276,7 +254,7 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
     root.querySelectorAll('sup a[href^="#"]').forEach(function (a) {
       var id;
       try { id = decodeURIComponent(a.getAttribute('href').slice(1)); } catch (e) { return; }
-      var target = id && findInPost(a, id);
+      var target = id && document.getElementById(id);
       if (!target || !target.closest('.footnotes')) return;
       var li = target.closest('li') || target;
       var dir = li.getAttribute('dir');
@@ -297,7 +275,10 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
 
   window.applyFootnoteDirections = applyFootnoteDirections;
 
-  function init() { buildInlineFootnotes(); applyFootnoteDirections(); }
+  function init() {
+    try { buildInlineFootnotes(); } catch (e) { if (window.console) console.warn('footnotes:', e); }
+    try { applyFootnoteDirections(); } catch (e) { if (window.console) console.warn('footnotes:', e); }
+  }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
@@ -308,4 +289,4 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
 
   </script>
 </body>
-    </html>
+  </html>
