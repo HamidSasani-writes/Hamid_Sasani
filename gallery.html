@@ -17,6 +17,7 @@ permalink: /gallery.html
 
   <style>
     * { box-sizing: border-box; }
+
     :root {
       --bg: #0b0c0e;
       --panel: #111316;
@@ -25,7 +26,9 @@ permalink: /gallery.html
       --line: #292b2f;
       --accent: #d5ad70;
     }
+
     html { background: var(--bg); scroll-behavior: smooth; }
+
     body {
       margin: 0;
       background: var(--bg);
@@ -33,9 +36,12 @@ permalink: /gallery.html
       font-family: "Vazirmatn", sans-serif;
       min-height: 100vh;
     }
+
     body.en { direction: ltr; font-family: "DM Sans", sans-serif; }
     a { color: inherit; text-decoration: none; }
+
     .page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
     header {
       min-height: 76px;
       display: flex;
@@ -44,24 +50,106 @@ permalink: /gallery.html
       gap: 18px;
       border-bottom: 1px solid var(--line);
     }
+
     .brand { font-size: 14px; font-weight: 600; letter-spacing: .02em; }
     .actions { display: flex; align-items: center; gap: 18px; }
+
     .back, .lang {
       color: var(--muted);
       font: inherit;
       font-size: 13px;
     }
+
     .back:hover, .lang:hover { color: var(--accent); }
     .lang { border: 0; background: none; cursor: pointer; }
-    main { padding: 58px 0 80px; }
+
+    main { padding: 58px 0 80px; min-height: 65vh; }
     .eyebrow { color: var(--accent); font-size: 12px; margin: 0 0 12px; }
     h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 500; margin: 0; }
     .intro { color: var(--muted); font-size: 14px; margin: 12px 0 34px; }
+
+    /* Album grid */
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px 14px;
+    }
+
+    .album-card {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      overflow: hidden;
+      background: var(--panel);
+      color: var(--text);
+      cursor: pointer;
+      text-align: start;
+      font: inherit;
+    }
+
+    .album-cover {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--panel);
+    }
+
+    .album-cover img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform .35s ease, opacity .35s ease;
+    }
+
+    .album-card:hover .album-cover img { transform: scale(1.035); opacity: .85; }
+
+    .album-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 13px 14px;
+    }
+
+    .album-title { font-size: 14px; font-weight: 500; }
+    .album-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+
+    /* Photos inside an album */
+    .album-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 22px;
+    }
+
+    .album-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+
+    .album-back:hover { border-color: var(--accent); }
+    .album-heading { font-size: 17px; font-weight: 500; margin: 0; }
+
     .photo-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
     }
+
     .photo-card {
       display: block;
       width: 100%;
@@ -73,6 +161,7 @@ permalink: /gallery.html
       cursor: zoom-in;
       aspect-ratio: 4 / 3;
     }
+
     .photo-card img {
       display: block;
       width: 100%;
@@ -80,7 +169,9 @@ permalink: /gallery.html
       object-fit: cover;
       transition: transform .35s ease, opacity .35s ease;
     }
+
     .photo-card:hover img { transform: scale(1.035); opacity: .9; }
+
     .empty {
       border: 1px solid var(--line);
       padding: 28px;
@@ -88,6 +179,7 @@ permalink: /gallery.html
       text-align: center;
       font-size: 14px;
     }
+
     footer {
       border-top: 1px solid var(--line);
       padding: 22px 0 30px;
@@ -97,7 +189,10 @@ permalink: /gallery.html
       justify-content: space-between;
       gap: 15px;
     }
+
     .to-top { color: var(--accent); }
+
+    /* Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -108,12 +203,15 @@ permalink: /gallery.html
       padding: 60px 64px;
       background: rgba(0,0,0,.94);
     }
+
     .lightbox.open { display: flex; }
+
     .lightbox img {
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
     }
+
     .lb-close, .lb-prev, .lb-next {
       position: absolute;
       border: 0;
@@ -124,9 +222,11 @@ permalink: /gallery.html
       font-size: 30px;
       padding: 8px 14px;
     }
+
     .lb-close { top: 12px; inset-inline-end: 18px; font-size: 34px; }
     .lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
     .lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
+
     .lb-count {
       position: absolute;
       bottom: 18px;
@@ -136,16 +236,24 @@ permalink: /gallery.html
       font: 13px "DM Sans", sans-serif;
       direction: ltr;
     }
+
+    [hidden] { display: none !important; }
+
     @media (max-width: 760px) {
+      .album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 9px; }
       .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
       main { padding-top: 42px; }
       .lightbox { padding: 56px 42px; }
     }
+
     @media (max-width: 420px) {
       .page { width: min(100% - 26px, 1120px); }
-      .photo-grid { gap: 7px; }
+      .album-grid, .photo-grid { gap: 7px; }
       header { min-height: 66px; }
       .actions { gap: 12px; }
+      .album-info { padding: 10px 9px; flex-wrap: wrap; }
+      .album-title { font-size: 12px; }
+      .album-count { font-size: 11px; }
     }
   </style>
 </head>
@@ -165,29 +273,34 @@ permalink: /gallery.html
       <h1 data-fa="چیزهایی که دیده‌ام" data-en="Things I've Seen">چیزهایی که دیده‌ام</h1>
       <p class="intro" data-fa="مجموعه‌ای از عکس‌ها و لحظه‌ها." data-en="A collection of photographs and moments.">مجموعه‌ای از عکس‌ها و لحظه‌ها.</p>
 
-      {% assign photos = site.static_files | where_exp: "file", "file.path contains '/photos/'" %}
-      {% assign photo_count = 0 %}
-      {% for photo in photos %}
-        {% assign ext = photo.extname | downcase %}
-        {% if ext == '.jpg' or ext == '.jpeg' or ext == '.png' or ext == '.webp' or ext == '.gif' %}
-          {% assign photo_count = photo_count | plus: 1 %}
-        {% endif %}
-      {% endfor %}
+      <!-- Album list -->
+      <section id="albumView">
+        <div class="album-grid" id="albumGrid"></div>
+        <div class="empty" id="emptyMessage" hidden data-fa="هنوز عکسی اضافه نشده است." data-en="No photographs have been added yet.">هنوز عکسی اضافه نشده است.</div>
+      </section>
 
-      {% if photo_count > 0 %}
-        <div class="photo-grid" id="photoGrid">
-          {% for photo in photos %}
-            {% assign ext = photo.extname | downcase %}
-            {% if ext == '.jpg' or ext == '.jpeg' or ext == '.png' or ext == '.webp' or ext == '.gif' %}
-              <button class="photo-card" type="button" data-full="{{ photo.path | relative_url }}" aria-label="نمایش عکس">
-                <img src="{{ photo.path | relative_url }}" alt="عکس از گالری" loading="lazy">
-              </button>
-            {% endif %}
-          {% endfor %}
+      <!-- Photos inside the selected album -->
+      <section id="photoView" hidden>
+        <div class="album-toolbar">
+          <button class="album-back" id="albumBack" type="button">
+            <span aria-hidden="true">←</span>
+            <span data-fa="بازگشت به آلبوم‌ها" data-en="Back to albums">بازگشت به آلبوم‌ها</span>
+          </button>
+          <h2 class="album-heading" id="albumHeading"></h2>
         </div>
-      {% else %}
-        <div class="empty" data-fa="هنوز عکسی اضافه نشده است." data-en="No photographs have been added yet.">هنوز عکسی اضافه نشده است.</div>
-      {% endif %}
+        <div class="photo-grid" id="photoGrid"></div>
+      </section>
+
+      <!-- Jekyll collects all supported images from /photos/ and its subfolders -->
+      <div id="photoSource" hidden>
+        {% assign photos = site.static_files | where_exp: "file", "file.path contains '/photos/'" | sort: "path" %}
+        {% for photo in photos %}
+          {% assign ext = photo.extname | downcase %}
+          {% if ext == '.jpg' or ext == '.jpeg' or ext == '.png' or ext == '.webp' or ext == '.gif' %}
+            <div class="source-photo" data-full="{{ photo.path | relative_url }}"></div>
+          {% endif %}
+        {% endfor %}
+      </div>
     </main>
 
     <footer>
@@ -196,50 +309,192 @@ permalink: /gallery.html
     </footer>
   </div>
 
+  <!-- Lightbox -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lb-close" id="lbClose" type="button" aria-label="بستن">×</button>
-    <button class="lb-prev" id="lbPrev" type="button" aria-label="عکس قبلی">‹</button>
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close">×</button>
+    <button class="lb-prev" id="lbPrev" type="button" aria-label="Previous photo">‹</button>
     <img id="lightboxImage" src="" alt="نمایش بزرگ عکس">
-    <button class="lb-next" id="lbNext" type="button" aria-label="عکس بعدی">›</button>
+    <button class="lb-next" id="lbNext" type="button" aria-label="Next photo">›</button>
     <div class="lb-count" id="lbCount"></div>
   </div>
 
   <script>
+    // Year
     document.getElementById("year").textContent = new Date().getFullYear();
 
+    // Language
     const langSwitch = document.getElementById("langSwitch");
     let currentLang = "fa";
 
-    langSwitch.addEventListener("click", function () {
-      currentLang = currentLang === "fa" ? "en" : "fa";
-      document.documentElement.lang = currentLang;
-      document.documentElement.dir = currentLang === "fa" ? "rtl" : "ltr";
-      document.body.classList.toggle("en", currentLang === "en");
+    function updateLanguage() {
       document.querySelectorAll("[data-fa][data-en]").forEach(function (el) {
         el.textContent = el.getAttribute("data-" + currentLang);
       });
+
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "fa" ? "rtl" : "ltr";
+      document.body.classList.toggle("en", currentLang === "en");
       langSwitch.textContent = currentLang === "fa" ? "EN" : "FA";
-      document.title = currentLang === "fa" ? "عکس‌ها — Hamid Sasani" : "Photography — Hamid Sasani";
+      document.title = currentLang === "fa"
+        ? "عکس‌ها — Hamid Sasani"
+        : "Photography — Hamid Sasani";
+
+      renderAlbumTitles();
+      if (!photoView.hidden) {
+        albumHeading.textContent = albumName(currentAlbum);
+      }
+    }
+
+    langSwitch.addEventListener("click", function () {
+      currentLang = currentLang === "fa" ? "en" : "fa";
+      updateLanguage();
     });
 
-    const cards = Array.from(document.querySelectorAll(".photo-card"));
+    // Collect photos in alphabetical path order
+    const photoSource = Array.from(document.querySelectorAll(".source-photo"))
+      .map(function (item) { return item.dataset.full; });
+
+    // Every ten photos become one album
+    const ALBUM_SIZE = 10;
+    const albums = [];
+
+    for (let i = 0; i < photoSource.length; i += ALBUM_SIZE) {
+      albums.push(photoSource.slice(i, i + ALBUM_SIZE));
+    }
+
+    const albumGrid = document.getElementById("albumGrid");
+    const albumView = document.getElementById("albumView");
+    const photoView = document.getElementById("photoView");
+    const photoGrid = document.getElementById("photoGrid");
+    const albumHeading = document.getElementById("albumHeading");
+    const emptyMessage = document.getElementById("emptyMessage");
+
+    let currentAlbum = 0;
+    let currentPhotos = [];
+
+    function albumName(index) {
+      return currentLang === "fa" ? "آلبوم " + (index + 1) : "Album " + (index + 1);
+    }
+
+    function photoCountText(count) {
+      if (currentLang === "fa") return count + " عکس";
+      return count + (count === 1 ? " photo" : " photos");
+    }
+
+    // Build album cards
+    function renderAlbums() {
+      albumGrid.innerHTML = "";
+
+      albums.forEach(function (album, index) {
+        const button = document.createElement("button");
+        button.className = "album-card";
+        button.type = "button";
+
+        const cover = document.createElement("span");
+        cover.className = "album-cover";
+
+        const img = document.createElement("img");
+        img.src = album[0];
+        img.alt = albumName(index);
+        img.loading = "lazy";
+        cover.appendChild(img);
+
+        const info = document.createElement("span");
+        info.className = "album-info";
+
+        const title = document.createElement("span");
+        title.className = "album-title";
+
+        const count = document.createElement("span");
+        count.className = "album-count";
+
+        info.appendChild(title);
+        info.appendChild(count);
+        button.appendChild(cover);
+        button.appendChild(info);
+
+        button.addEventListener("click", function () {
+          openAlbum(index);
+        });
+
+        albumGrid.appendChild(button);
+        button._title = title;
+        button._count = count;
+        button._index = index;
+      });
+
+      renderAlbumTitles();
+    }
+
+    function renderAlbumTitles() {
+      albumGrid.querySelectorAll(".album-card").forEach(function (card) {
+        const album = albums[card._index];
+        card._title.textContent = albumName(card._index);
+        card._count.textContent = photoCountText(album.length);
+      });
+    }
+
+    // Open one album
+    function openAlbum(index) {
+      currentAlbum = index;
+      albumView.hidden = true;
+      photoView.hidden = false;
+      renderPhotos();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Back to album list
+    document.getElementById("albumBack").addEventListener("click", function () {
+      closeLightbox();
+      photoView.hidden = true;
+      albumView.hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Render only the selected album's photos
+    function renderPhotos() {
+      photoGrid.innerHTML = "";
+      currentPhotos = albums[currentAlbum] || [];
+      albumHeading.textContent = albumName(currentAlbum);
+
+      currentPhotos.forEach(function (src, index) {
+        const button = document.createElement("button");
+        button.className = "photo-card";
+        button.type = "button";
+
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = "Photograph " + (index + 1);
+        img.loading = "lazy";
+
+        button.appendChild(img);
+        button.addEventListener("click", function () {
+          openLightbox(index);
+        });
+        photoGrid.appendChild(button);
+      });
+    }
+
+    // Lightbox
     const lightbox = document.getElementById("lightbox");
     const lightboxImage = document.getElementById("lightboxImage");
     const lbCount = document.getElementById("lbCount");
     let activeIndex = 0;
 
     function showPhoto(index) {
-      if (!cards.length) return;
-      activeIndex = (index + cards.length) % cards.length;
-      lightboxImage.src = cards[activeIndex].dataset.full;
-      lbCount.textContent = (activeIndex + 1) + " / " + cards.length;
+      if (!currentPhotos.length) return;
+      activeIndex = (index + currentPhotos.length) % currentPhotos.length;
+      lightboxImage.src = currentPhotos[activeIndex];
+      lbCount.textContent = (activeIndex + 1) + " / " + currentPhotos.length;
     }
+
     function openLightbox(index) {
       showPhoto(index);
       lightbox.classList.add("open");
       lightbox.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
     }
+
     function closeLightbox() {
       lightbox.classList.remove("open");
       lightbox.setAttribute("aria-hidden", "true");
@@ -247,21 +502,31 @@ permalink: /gallery.html
       document.body.style.overflow = "";
     }
 
-    cards.forEach(function (card, index) {
-      card.addEventListener("click", function () { openLightbox(index); });
-    });
     document.getElementById("lbClose").addEventListener("click", closeLightbox);
-    document.getElementById("lbPrev").addEventListener("click", function () { showPhoto(activeIndex - 1); });
-    document.getElementById("lbNext").addEventListener("click", function () { showPhoto(activeIndex + 1); });
+    document.getElementById("lbPrev").addEventListener("click", function () {
+      showPhoto(activeIndex - 1);
+    });
+    document.getElementById("lbNext").addEventListener("click", function () {
+      showPhoto(activeIndex + 1);
+    });
+
     lightbox.addEventListener("click", function (event) {
       if (event.target === lightbox) closeLightbox();
     });
+
     document.addEventListener("keydown", function (event) {
       if (!lightbox.classList.contains("open")) return;
       if (event.key === "Escape") closeLightbox();
       if (event.key === "ArrowLeft") showPhoto(activeIndex + 1);
       if (event.key === "ArrowRight") showPhoto(activeIndex - 1);
     });
+
+    // Initial setup
+    if (photoSource.length > 0) {
+      renderAlbums();
+    } else {
+      emptyMessage.hidden = false;
+    }
   </script>
 </body>
-    </html>
+</html>
