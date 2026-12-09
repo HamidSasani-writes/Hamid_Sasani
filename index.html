@@ -82,6 +82,11 @@
         font-size: 14px !important;
       }
     }
+  
+    .older-posts-btn{display:block;width:100%;margin:28px 0 8px;padding:14px 18px;background:transparent;color:var(--accent);border:1px solid var(--line);border-radius:6px;font:inherit;font-size:15px;text-align:center;cursor:pointer;transition:background .2s ease}
+    .older-posts-btn:hover{background:rgba(255,255,255,.05)}
+    html[data-theme="light"] .older-posts-btn:hover{background:rgba(0,0,0,.05)}
+    .older-posts-btn[hidden]{display:none}
   </style>
 
   <style id="footnote-direction-css">
@@ -450,6 +455,23 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
       languageEmpty.textContent = languageEmpty.getAttribute('data-fa');
       list.appendChild(languageEmpty);
 
+      const PAGE_SIZE = 10;
+      const shown = { fa: PAGE_SIZE, en: PAGE_SIZE };
+
+      const olderBtn = document.createElement('button');
+      olderBtn.type = 'button';
+      olderBtn.className = 'older-posts-btn';
+      olderBtn.hidden = true;
+      olderBtn.setAttribute('data-fa', 'نمایش نوشته‌های قدیمی‌تر');
+      olderBtn.setAttribute('data-en', 'Show older posts');
+      olderBtn.textContent = olderBtn.getAttribute('data-fa');
+      olderBtn.addEventListener('click', function () {
+        const lang = document.documentElement.lang.toLowerCase().startsWith('en') ? 'en' : 'fa';
+        shown[lang] += PAGE_SIZE;
+        updatePosts();
+      });
+      list.appendChild(olderBtn);
+
       const normalize = (value) => value
         .toLocaleLowerCase()
         .replace(/[ي]/g, 'ی')
@@ -475,7 +497,8 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
           const matchesSearch = !query ||
             (title && normalize(title.textContent).includes(query));
 
-          const visible = belongsToLanguage && matchesSearch;
+          const visible = belongsToLanguage && matchesSearch &&
+            (!!query || languageCount <= shown[currentLanguage]);
           card.hidden = !visible;
 
           if (visible) visibleCount++;
@@ -486,6 +509,11 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
         }
 
         languageEmpty.hidden = !(languageCount === 0 && !query);
+
+        olderBtn.hidden = !(!query && languageCount > shown[currentLanguage]);
+        olderBtn.textContent = isEnglish
+          ? olderBtn.getAttribute('data-en')
+          : olderBtn.getAttribute('data-fa');
         languageEmpty.textContent = isEnglish
           ? languageEmpty.getAttribute('data-en')
           : languageEmpty.getAttribute('data-fa');
