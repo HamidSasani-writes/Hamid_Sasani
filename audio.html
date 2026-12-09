@@ -351,10 +351,13 @@ permalink: /audio.html
               {% endif %}
             {% endif %}
           {% endfor %}
-          <div class="media-source video-source"
-               data-src="https://www.youtube.com/embed/lskGflqkcC0"
-               data-name="YouTube video"
-               data-youtube="true"></div>
+          {% for video_url in site.data.youtube_videos %}
+            <div class="media-source video-source"
+                 data-src="{{ video_url | escape }}"
+                 data-name-fa="ویدئو {{ forloop.index }}"
+                 data-name-en="Video {{ forloop.index }}"
+                 data-youtube="true"></div>
+          {% endfor %}
         </div>
         <div class="album-list" id="videoAlbums"></div>
         <div class="empty" id="videoEmpty"
@@ -435,6 +438,30 @@ permalink: /audio.html
         : number + (number === 1 ? " album" : " albums") + " · " + total + (total === 1 ? " item" : " items");
     }
 
+    function youtubeEmbedUrl(url) {
+      try {
+        const parsed = new URL(url);
+        const host = parsed.hostname.toLowerCase().replace(/^(www\.|m\.)/, "");
+        let videoId = "";
+
+        if (host === "youtu.be") {
+          videoId = parsed.pathname.split("/").filter(Boolean)[0] || "";
+        } else if (host === "youtube.com") {
+          if (parsed.pathname === "/watch") {
+            videoId = parsed.searchParams.get("v") || "";
+          } else if (/^\/(shorts|embed|live)\//.test(parsed.pathname)) {
+            videoId = parsed.pathname.split("/").filter(Boolean)[1] || "";
+          }
+        }
+
+        return /^[a-zA-Z0-9_-]{11}$/.test(videoId)
+          ? "https://www.youtube.com/embed/" + videoId
+          : "";
+      } catch (error) {
+        return "";
+      }
+    }
+
     function createMediaCard(item, type) {
       const card = document.createElement("article");
       card.className = "media-card" + (type === "video" ? " video-card" : "");
@@ -452,7 +479,9 @@ permalink: /audio.html
 
       const title = document.createElement("h3");
       title.className = "media-title";
-      title.textContent = readableName(item.dataset.name);
+      title.textContent = item.dataset.youtube === "true"
+        ? (currentLang === "fa" ? item.dataset.nameFa : item.dataset.nameEn)
+        : readableName(item.dataset.name);
 
       const subtitle = document.createElement("p");
       subtitle.className = "media-subtitle";
@@ -468,8 +497,8 @@ permalink: /audio.html
 
       if (type === "video" && item.dataset.youtube === "true") {
         player = document.createElement("iframe");
-        player.src = item.dataset.src;
-        player.title = readableName(item.dataset.name);
+        player.src = youtubeEmbedUrl(item.dataset.src);
+        player.title = currentLang === "fa" ? item.dataset.nameFa : item.dataset.nameEn;
         player.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
         player.allowFullscreen = true;
         player.loading = "lazy";
