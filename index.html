@@ -87,6 +87,7 @@
     .older-posts-btn:hover{background:rgba(255,255,255,.05)}
     html[data-theme="light"] .older-posts-btn:hover{background:rgba(0,0,0,.05)}
     .older-posts-btn[hidden]{display:none}
+    .older-posts-back{margin-top:10px;color:var(--muted)}
   </style>
 
   <style id="footnote-direction-css">
@@ -472,6 +473,22 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
       });
       list.appendChild(olderBtn);
 
+      const fewerBtn = document.createElement('button');
+      fewerBtn.type = 'button';
+      fewerBtn.className = 'older-posts-btn older-posts-back';
+      fewerBtn.hidden = true;
+      fewerBtn.setAttribute('data-fa', 'بازگشت به نوشته‌های تازه');
+      fewerBtn.setAttribute('data-en', 'Back to newest posts');
+      fewerBtn.textContent = fewerBtn.getAttribute('data-fa');
+      fewerBtn.addEventListener('click', function () {
+        const lang = document.documentElement.lang.toLowerCase().startsWith('en') ? 'en' : 'fa';
+        shown[lang] = PAGE_SIZE;
+        updatePosts();
+        const top = document.getElementById('writing');
+        if (top) requestAnimationFrame(function () { top.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      });
+      list.appendChild(fewerBtn);
+
       const normalize = (value) => value
         .toLocaleLowerCase()
         .replace(/[ي]/g, 'ی')
@@ -514,6 +531,11 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
         olderBtn.textContent = isEnglish
           ? olderBtn.getAttribute('data-en')
           : olderBtn.getAttribute('data-fa');
+
+        fewerBtn.hidden = !(!query && shown[currentLanguage] > PAGE_SIZE && languageCount > PAGE_SIZE);
+        fewerBtn.textContent = isEnglish
+          ? fewerBtn.getAttribute('data-en')
+          : fewerBtn.getAttribute('data-fa');
         languageEmpty.textContent = isEnglish
           ? languageEmpty.getAttribute('data-en')
           : languageEmpty.getAttribute('data-fa');
@@ -691,15 +713,4 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
 
   window.applyFootnoteDirections = applyFootnoteDirections;
 
-  function init() { buildInlineFootnotes(); applyFootnoteDirections(); }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
-})();
-
-  </script>
-</body>
-    </html>
+  function init()
