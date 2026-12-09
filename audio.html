@@ -240,6 +240,14 @@ permalink: /audio.html
       border: 1px solid var(--line);
     }
 
+    .video-card iframe {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--line);
+      background: #000;
+    }
+
     .empty {
       border: 1px solid var(--line);
       padding: 26px;
@@ -343,6 +351,10 @@ permalink: /audio.html
               {% endif %}
             {% endif %}
           {% endfor %}
+          <div class="media-source video-source"
+               data-src="https://www.youtube.com/embed/lskGflqkcC0"
+               data-name="YouTube video"
+               data-youtube="true"></div>
         </div>
         <div class="album-list" id="videoAlbums"></div>
         <div class="empty" id="videoEmpty"
@@ -452,12 +464,23 @@ permalink: /audio.html
       top.appendChild(textWrap);
       card.appendChild(top);
 
-      const player = document.createElement(type);
-      player.controls = true;
-      player.preload = "metadata";
-      player.src = item.dataset.src;
+      let player;
 
-      if (type === "video") player.playsInline = true;
+      if (type === "video" && item.dataset.youtube === "true") {
+        player = document.createElement("iframe");
+        player.src = item.dataset.src;
+        player.title = readableName(item.dataset.name);
+        player.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        player.allowFullscreen = true;
+        player.loading = "lazy";
+      } else {
+        player = document.createElement(type);
+        player.controls = true;
+        player.preload = "metadata";
+        player.src = item.dataset.src;
+
+        if (type === "video") player.playsInline = true;
+      }
 
       card.appendChild(player);
       return card;
