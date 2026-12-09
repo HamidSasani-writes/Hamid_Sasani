@@ -1,0 +1,420 @@
+---
+layout: null
+permalink: /audio.html
+---
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="صوت‌ها و ویدئوهای حمید ساسانی">
+  <title>صوت‌ها و ویدئوها — Hamid Sasani</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      --bg: #0b0c0e;
+      --panel: #111316;
+      --text: #e9e7e2;
+      --muted: #85878a;
+      --line: #292b2f;
+      --accent: #d5ad70;
+    }
+
+    html { background: var(--bg); scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Vazirmatn", sans-serif;
+    }
+
+    body.en {
+      direction: ltr;
+      font-family: "DM Sans", sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .page {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand { font-size: 14px; font-weight: 600; letter-spacing: .02em; }
+
+    .actions { display: flex; align-items: center; gap: 18px; }
+
+    .back, .lang {
+      color: var(--muted);
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .back:hover, .lang:hover { color: var(--accent); }
+
+    .lang {
+      border: 0;
+      padding: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+    main { padding: 58px 0 80px; min-height: 65vh; }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      margin: 0 0 12px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 46px);
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .intro {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 12px 0 42px;
+    }
+
+    .section { margin-top: 48px; }
+
+    .section:first-of-type { margin-top: 0; }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 500;
+    }
+
+    .section-count {
+      color: var(--muted);
+      font: 12px "DM Sans", sans-serif;
+      direction: ltr;
+    }
+
+    .media-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .media-card {
+      min-width: 0;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--panel);
+    }
+
+    .media-top {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 15px;
+    }
+
+    .media-icon {
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      color: var(--accent);
+      font-size: 20px;
+    }
+
+    .media-title {
+      min-width: 0;
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+
+    .media-subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    audio {
+      display: block;
+      width: 100%;
+      height: 42px;
+    }
+
+    .video-card { padding: 12px; }
+
+    .video-card .media-top {
+      padding: 5px 5px 0;
+      margin-bottom: 12px;
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      max-height: 430px;
+      background: #000;
+      border: 1px solid var(--line);
+    }
+
+    .empty {
+      border: 1px solid var(--line);
+      padding: 26px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+      grid-column: 1 / -1;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 22px 0 30px;
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .to-top { color: var(--accent); }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 760px) {
+      main { padding-top: 42px; }
+      .media-list { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 420px) {
+      .page { width: min(100% - 26px, 1120px); }
+      header { min-height: 66px; }
+      .actions { gap: 12px; }
+      .section { margin-top: 38px; }
+      .media-card { padding: 14px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="{{ '/' | relative_url }}">Hamid Sasani</a>
+      <div class="actions">
+        <a class="back" href="{{ '/' | relative_url }}"
+           data-fa="بازگشت به صفحه اصلی"
+           data-en="Back to home">بازگشت به صفحه اصلی</a>
+        <button class="lang" id="langSwitch" type="button">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <p class="eyebrow" data-fa="صوت و تصویر" data-en="AUDIO & VIDEO">صوت و تصویر</p>
+      <h1 data-fa="صوت‌ها و ویدئوها" data-en="Audio & Video">صوت‌ها و ویدئوها</h1>
+      <p class="intro"
+         data-fa="مجموعه‌ای از صداها، روایت‌ها و تصاویر متحرک."
+         data-en="A collection of sounds, recordings, and moving images.">
+        مجموعه‌ای از صداها، روایت‌ها و تصاویر متحرک.
+      </p>
+
+      {% assign media_files = site.static_files | sort: "path" %}
+
+      <section class="section" aria-labelledby="audioHeading">
+        <div class="section-heading">
+          <h2 id="audioHeading" data-fa="صوت‌ها" data-en="Audio">صوت‌ها</h2>
+          <span class="section-count" id="audioCount"></span>
+        </div>
+
+        <div class="media-list" id="audioList">
+          {% for file in media_files %}
+            {% assign ext = file.extname | downcase %}
+            {% if file.path contains '/audio/' %}
+              {% if ext == '.mp3' or ext == '.m4a' or ext == '.wav' or ext == '.ogg' %}
+                <div class="media-source audio-source"
+                     data-src="{{ file.path | relative_url }}"
+                     data-name="{{ file.basename | escape }}"></div>
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <div class="empty" id="audioEmpty"
+             data-fa="هنوز فایل صوتی اضافه نشده است."
+             data-en="No audio files have been added yet." hidden>
+          هنوز فایل صوتی اضافه نشده است.
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="videoHeading">
+        <div class="section-heading">
+          <h2 id="videoHeading" data-fa="ویدئوها" data-en="Video">ویدئوها</h2>
+          <span class="section-count" id="videoCount"></span>
+        </div>
+
+        <div class="media-list" id="videoList">
+          {% for file in media_files %}
+            {% assign ext = file.extname | downcase %}
+            {% if file.path contains '/videos/' %}
+              {% if ext == '.mp4' or ext == '.webm' or ext == '.ogv' %}
+                <div class="media-source video-source"
+                     data-src="{{ file.path | relative_url }}"
+                     data-name="{{ file.basename | escape }}"></div>
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <div class="empty" id="videoEmpty"
+             data-fa="هنوز ویدئویی اضافه نشده است."
+             data-en="No videos have been added yet." hidden>
+          هنوز ویدئویی اضافه نشده است.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> Hamid Sasani</span>
+      <a class="to-top" href="#"
+         data-fa="بازگشت به بالا ↑"
+         data-en="Back to top ↑">بازگشت به بالا ↑</a>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    const langSwitch = document.getElementById("langSwitch");
+    let currentLang = "fa";
+
+    function updateLanguage() {
+      document.querySelectorAll("[data-fa][data-en]").forEach(function (el) {
+        el.textContent = el.getAttribute("data-" + currentLang);
+      });
+
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "fa" ? "rtl" : "ltr";
+      document.body.classList.toggle("en", currentLang === "en");
+      langSwitch.textContent = currentLang === "fa" ? "EN" : "FA";
+
+      document.title = currentLang === "fa"
+        ? "صوت‌ها و ویدئوها — Hamid Sasani"
+        : "Audio & Video — Hamid Sasani";
+
+      document.querySelectorAll(".media-subtitle").forEach(function (el) {
+        el.textContent = currentLang === "fa" ? "برای پخش کلیک کنید" : "Ready to play";
+      });
+    }
+
+    langSwitch.addEventListener("click", function () {
+      currentLang = currentLang === "fa" ? "en" : "fa";
+      updateLanguage();
+    });
+
+    function readableName(name) {
+      return name
+        .replace(/[-_]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function createMediaCard(item, type) {
+      const card = document.createElement("article");
+      card.className = "media-card" + (type === "video" ? " video-card" : "");
+
+      const top = document.createElement("div");
+      top.className = "media-top";
+
+      const icon = document.createElement("div");
+      icon.className = "media-icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.textContent = type === "audio" ? "♫" : "▶";
+
+      const textWrap = document.createElement("div");
+      textWrap.style.minWidth = "0";
+
+      const title = document.createElement("h3");
+      title.className = "media-title";
+      title.textContent = readableName(item.dataset.name);
+
+      const subtitle = document.createElement("p");
+      subtitle.className = "media-subtitle";
+      subtitle.textContent = currentLang === "fa"
+        ? "برای پخش کلیک کنید"
+        : "Ready to play";
+
+      textWrap.appendChild(title);
+      textWrap.appendChild(subtitle);
+      top.appendChild(icon);
+      top.appendChild(textWrap);
+      card.appendChild(top);
+
+      const player = document.createElement(type);
+      player.controls = true;
+      player.preload = "metadata";
+      player.src = item.dataset.src;
+
+      if (type === "video") {
+        player.playsInline = true;
+      }
+
+      card.appendChild(player);
+      return card;
+    }
+
+    function buildList(sourceSelector, listId, emptyId, countId, type) {
+      const sources = Array.from(document.querySelectorAll(sourceSelector));
+      const list = document.getElementById(listId);
+      const empty = document.getElementById(emptyId);
+      const count = document.getElementById(countId);
+
+      sources.forEach(function (item) {
+        list.appendChild(createMediaCard(item, type));
+      });
+
+      count.textContent = sources.length
+        ? (currentLang === "fa" ? sources.length + " مورد" : sources.length + (sources.length === 1 ? " item" : " items"))
+        : "";
+
+      empty.hidden = sources.length > 0;
+    }
+
+    buildList(".audio-source", "audioList", "audioEmpty", "audioCount", "audio");
+    buildList(".video-source", "videoList", "videoEmpty", "videoCount", "video");
+
+    updateLanguage();
+  </script>
+</body>
+</html>
