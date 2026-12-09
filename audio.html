@@ -59,7 +59,6 @@ permalink: /audio.html
     }
 
     .brand { font-size: 14px; font-weight: 600; letter-spacing: .02em; }
-
     .actions { display: flex; align-items: center; gap: 18px; }
 
     .back, .lang {
@@ -98,7 +97,6 @@ permalink: /audio.html
     }
 
     .section { margin-top: 48px; }
-
     .section:first-of-type { margin-top: 0; }
 
     .section-heading {
@@ -111,11 +109,7 @@ permalink: /audio.html
       border-bottom: 1px solid var(--line);
     }
 
-    h2 {
-      margin: 0;
-      font-size: 21px;
-      font-weight: 500;
-    }
+    h2 { margin: 0; font-size: 21px; font-weight: 500; }
 
     .section-count {
       color: var(--muted);
@@ -123,31 +117,95 @@ permalink: /audio.html
       direction: ltr;
     }
 
-    .media-list {
+    .album-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
     }
 
+    .album {
+      min-width: 0;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .album-toggle {
+      width: 100%;
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px;
+      border: 0;
+      color: var(--text);
+      background: transparent;
+      text-align: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .album-toggle:hover { background: rgba(255,255,255,.025); }
+
+    .album-info { min-width: 0; }
+
+    .album-title {
+      display: block;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .album-meta {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .album-symbol {
+      flex: 0 0 auto;
+      color: var(--accent);
+      font-size: 21px;
+      transition: transform .2s ease;
+    }
+
+    .album-toggle[aria-expanded="true"] .album-symbol {
+      transform: rotate(180deg);
+    }
+
+    .album-content {
+      padding: 0 14px 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .media-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding-top: 14px;
+    }
+
     .media-card {
       min-width: 0;
-      padding: 18px;
+      padding: 16px;
       border: 1px solid var(--line);
       border-radius: 3px;
-      background: var(--panel);
+      background: #0d0f11;
     }
 
     .media-top {
       display: flex;
       align-items: center;
       gap: 13px;
-      margin-bottom: 15px;
+      margin-bottom: 13px;
     }
 
     .media-icon {
-      flex: 0 0 44px;
-      width: 44px;
-      height: 44px;
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
       display: grid;
       place-items: center;
       border: 1px solid var(--line);
@@ -169,18 +227,10 @@ permalink: /audio.html
       font-size: 11px;
     }
 
-    audio {
-      display: block;
-      width: 100%;
-      height: 42px;
-    }
+    audio { display: block; width: 100%; height: 42px; }
 
     .video-card { padding: 12px; }
-
-    .video-card .media-top {
-      padding: 5px 5px 0;
-      margin-bottom: 12px;
-    }
+    .video-card .media-top { padding: 4px 4px 0; }
 
     video {
       display: block;
@@ -196,7 +246,6 @@ permalink: /audio.html
       color: var(--muted);
       text-align: center;
       font-size: 13px;
-      grid-column: 1 / -1;
     }
 
     footer {
@@ -210,12 +259,11 @@ permalink: /audio.html
     }
 
     .to-top { color: var(--accent); }
-
     [hidden] { display: none !important; }
 
     @media (max-width: 760px) {
       main { padding-top: 42px; }
-      .media-list { grid-template-columns: 1fr; }
+      .album-list { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 420px) {
@@ -223,7 +271,8 @@ permalink: /audio.html
       header { min-height: 66px; }
       .actions { gap: 12px; }
       .section { margin-top: 38px; }
-      .media-card { padding: 14px; }
+      .album-toggle { padding: 16px; }
+      .media-card { padding: 13px; }
     }
   </style>
 </head>
@@ -257,7 +306,7 @@ permalink: /audio.html
           <span class="section-count" id="audioCount"></span>
         </div>
 
-        <div class="media-list" id="audioList">
+        <div class="media-sources" id="audioSources" hidden>
           {% for file in media_files %}
             {% assign ext = file.extname | downcase %}
             {% if file.path contains '/audio/' %}
@@ -269,7 +318,7 @@ permalink: /audio.html
             {% endif %}
           {% endfor %}
         </div>
-
+        <div class="album-list" id="audioAlbums"></div>
         <div class="empty" id="audioEmpty"
              data-fa="هنوز فایل صوتی اضافه نشده است."
              data-en="No audio files have been added yet." hidden>
@@ -283,7 +332,7 @@ permalink: /audio.html
           <span class="section-count" id="videoCount"></span>
         </div>
 
-        <div class="media-list" id="videoList">
+        <div class="media-sources" id="videoSources" hidden>
           {% for file in media_files %}
             {% assign ext = file.extname | downcase %}
             {% if file.path contains '/videos/' %}
@@ -295,7 +344,7 @@ permalink: /audio.html
             {% endif %}
           {% endfor %}
         </div>
-
+        <div class="album-list" id="videoAlbums"></div>
         <div class="empty" id="videoEmpty"
              data-fa="هنوز ویدئویی اضافه نشده است."
              data-en="No videos have been added yet." hidden>
@@ -313,8 +362,7 @@ permalink: /audio.html
   </div>
 
   <script>
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
+    document.getElementById("year").textContent = new Date().getFullYear();
 
     const langSwitch = document.getElementById("langSwitch");
     let currentLang = "fa";
@@ -336,6 +384,22 @@ permalink: /audio.html
       document.querySelectorAll(".media-subtitle").forEach(function (el) {
         el.textContent = currentLang === "fa" ? "برای پخش کلیک کنید" : "Ready to play";
       });
+
+      document.querySelectorAll(".album-title").forEach(function (el) {
+        el.textContent = albumLabel(Number(el.dataset.album), currentLang);
+      });
+
+      document.querySelectorAll(".album-meta").forEach(function (el) {
+        const amount = Number(el.dataset.amount);
+        el.textContent = currentLang === "fa"
+          ? amount + " فایل"
+          : amount + (amount === 1 ? " item" : " items");
+      });
+
+      document.getElementById("audioCount").textContent =
+        albumCountText(audioTotal, currentLang);
+      document.getElementById("videoCount").textContent =
+        albumCountText(videoTotal, currentLang);
     }
 
     langSwitch.addEventListener("click", function () {
@@ -344,10 +408,19 @@ permalink: /audio.html
     });
 
     function readableName(name) {
-      return name
-        .replace(/[-_]+/g, " ")
-        .replace(/\s+/g, " ")
-        .trim();
+      return name.replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    function albumLabel(number, language) {
+      return language === "fa" ? "آلبوم " + number : "Album " + number;
+    }
+
+    function albumCountText(total, language) {
+      if (!total) return "";
+      const number = Math.ceil(total / 10);
+      return language === "fa"
+        ? number + " آلبوم · " + total + " فایل"
+        : number + (number === 1 ? " album" : " albums") + " · " + total + (total === 1 ? " item" : " items");
     }
 
     function createMediaCard(item, type) {
@@ -371,9 +444,7 @@ permalink: /audio.html
 
       const subtitle = document.createElement("p");
       subtitle.className = "media-subtitle";
-      subtitle.textContent = currentLang === "fa"
-        ? "برای پخش کلیک کنید"
-        : "Ready to play";
+      subtitle.textContent = currentLang === "fa" ? "برای پخش کلیک کنید" : "Ready to play";
 
       textWrap.appendChild(title);
       textWrap.appendChild(subtitle);
@@ -386,33 +457,95 @@ permalink: /audio.html
       player.preload = "metadata";
       player.src = item.dataset.src;
 
-      if (type === "video") {
-        player.playsInline = true;
-      }
+      if (type === "video") player.playsInline = true;
 
       card.appendChild(player);
       return card;
     }
 
-    function buildList(sourceSelector, listId, emptyId, countId, type) {
+    function buildAlbums(sourceSelector, targetId, emptyId, countId, type) {
       const sources = Array.from(document.querySelectorAll(sourceSelector));
-      const list = document.getElementById(listId);
+      const target = document.getElementById(targetId);
       const empty = document.getElementById(emptyId);
       const count = document.getElementById(countId);
 
-      sources.forEach(function (item) {
-        list.appendChild(createMediaCard(item, type));
-      });
-
-      count.textContent = sources.length
-        ? (currentLang === "fa" ? sources.length + " مورد" : sources.length + (sources.length === 1 ? " item" : " items"))
-        : "";
-
       empty.hidden = sources.length > 0;
+      if (!sources.length) {
+        count.textContent = "";
+        return sources.length;
+      }
+
+      for (let start = 0, albumNumber = 1; start < sources.length; start += 10, albumNumber++) {
+        const group = sources.slice(start, start + 10);
+
+        const album = document.createElement("section");
+        album.className = "album";
+
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "album-toggle";
+        toggle.setAttribute("aria-expanded", "false");
+
+        const info = document.createElement("span");
+        info.className = "album-info";
+
+        const title = document.createElement("span");
+        title.className = "album-title";
+        title.dataset.album = String(albumNumber);
+        title.textContent = albumLabel(albumNumber, currentLang);
+
+        const meta = document.createElement("span");
+        meta.className = "album-meta";
+        meta.dataset.amount = String(group.length);
+        meta.textContent = currentLang === "fa"
+          ? group.length + " فایل"
+          : group.length + (group.length === 1 ? " item" : " items");
+
+        info.appendChild(title);
+        info.appendChild(meta);
+
+        const symbol = document.createElement("span");
+        symbol.className = "album-symbol";
+        symbol.setAttribute("aria-hidden", "true");
+        symbol.textContent = "⌄";
+
+        toggle.appendChild(info);
+        toggle.appendChild(symbol);
+
+        const content = document.createElement("div");
+        content.className = "album-content";
+        content.hidden = true;
+
+        const list = document.createElement("div");
+        list.className = "media-list";
+
+        group.forEach(function (item) {
+          list.appendChild(createMediaCard(item, type));
+        });
+
+        content.appendChild(list);
+        toggle.addEventListener("click", function () {
+          const isOpen = toggle.getAttribute("aria-expanded") === "true";
+          toggle.setAttribute("aria-expanded", String(!isOpen));
+          content.hidden = isOpen;
+        });
+
+        album.appendChild(toggle);
+        album.appendChild(content);
+        target.appendChild(album);
+      }
+
+      count.textContent = albumCountText(sources.length, currentLang);
+      return sources.length;
     }
 
-    buildList(".audio-source", "audioList", "audioEmpty", "audioCount", "audio");
-    buildList(".video-source", "videoList", "videoEmpty", "videoCount", "video");
+    const audioTotal = buildAlbums(
+      ".audio-source", "audioAlbums", "audioEmpty", "audioCount", "audio"
+    );
+
+    const videoTotal = buildAlbums(
+      ".video-source", "videoAlbums", "videoEmpty", "videoCount", "video"
+    );
 
     updateLanguage();
   </script>
