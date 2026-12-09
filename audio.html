@@ -325,6 +325,13 @@ permalink: /audio.html
               {% endif %}
             {% endif %}
           {% endfor %}
+          {% for audio_url in site.data.youtube_audio %}
+            <div class="media-source audio-source"
+                 data-src="{{ audio_url | escape }}"
+                 data-name-fa="صدای یوتیوب {{ forloop.index }}"
+                 data-name-en="YouTube audio {{ forloop.index }}"
+                 data-youtube="true"></div>
+          {% endfor %}
         </div>
         <div class="album-list" id="audioAlbums"></div>
         <div class="empty" id="audioEmpty"
@@ -464,7 +471,8 @@ permalink: /audio.html
 
     function createMediaCard(item, type) {
       const card = document.createElement("article");
-      card.className = "media-card" + (type === "video" ? " video-card" : "");
+      const isYoutube = item.dataset.youtube === "true";
+      card.className = "media-card" + (type === "video" || isYoutube ? " video-card" : "");
 
       const top = document.createElement("div");
       top.className = "media-top";
@@ -495,7 +503,7 @@ permalink: /audio.html
 
       let player;
 
-      if (type === "video" && item.dataset.youtube === "true") {
+      if (isYoutube) {
         player = document.createElement("iframe");
         player.src = youtubeEmbedUrl(item.dataset.src);
         player.title = currentLang === "fa" ? item.dataset.nameFa : item.dataset.nameEn;
