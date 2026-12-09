@@ -1,9 +1,11 @@
+---
+---
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Hamid Sasani's personal website — writing, photography, and audio">
+  <meta name="description" content="Hamid Sasani’s personal website — writing, photography, and audio">
   <title>Hamid Sasani — Writing, Photography & Audio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,6 +82,12 @@
         font-size: 14px !important;
       }
     }
+  
+    .older-posts-btn{display:block;width:100%;margin:28px 0 8px;padding:14px 18px;background:transparent;color:var(--accent);border:1px solid var(--line);border-radius:6px;font:inherit;font-size:15px;text-align:center;cursor:pointer;transition:background .2s ease}
+    .older-posts-btn:hover{background:rgba(255,255,255,.05)}
+    html[data-theme="light"] .older-posts-btn:hover{background:rgba(0,0,0,.05)}
+    .older-posts-btn[hidden]{display:none}
+    .older-posts-back{margin-top:10px;color:var(--muted)}
   </style>
 
   <style id="footnote-direction-css">
@@ -180,6 +188,90 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
 }
 
   </style>
+
+  <style id="heading-ornament-css">
+/* ==========================================================
+   Section headings: ivy vine behind the title + icon beside it
+   ========================================================== */
+.heading-ornament {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 16px;
+  margin-inline: -12px;
+  --vine: #a8883f;
+  --leaf-1: #1b5f6a;
+  --leaf-2: #164a63;
+  --leaf-stroke: #8a7d4e;
+  --dot: #b8935a;
+}
+
+html[data-theme="light"] .heading-ornament {
+  --vine: #9a7430;
+  --leaf-1: #3a909c;
+  --leaf-2: #3b7ea3;
+  --leaf-stroke: #7a6a3a;
+  --dot: #9a7430;
+}
+
+.section .heading-ornament h2 {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  line-height: 1.5;
+  text-shadow: 0 0 2px var(--bg), 0 0 6px var(--bg), 0 0 12px var(--bg), 0 0 18px var(--bg);
+}
+
+.heading-icon {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  color: var(--accent);
+  filter: drop-shadow(0 0 3px var(--bg)) drop-shadow(0 0 7px var(--bg));
+}
+
+.heading-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.heading-vine {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.heading-vine .v-line { fill: none; stroke: var(--vine); stroke-width: 1.05; stroke-linecap: round; opacity: .9; }
+.heading-vine .v-leaf { stroke: var(--leaf-stroke); stroke-width: .9; }
+.heading-vine .v-leaf-a { fill: var(--leaf-1); }
+.heading-vine .v-leaf-b { fill: var(--leaf-2); }
+.heading-vine .v-dot { fill: var(--dot); }
+
+.heading-ornament { flex: none; max-width: 100%; }
+
+.section-heading.has-ornament { align-items: center; margin-bottom: 22px; }
+
+@media (max-width: 650px) {
+  .section-heading.has-ornament { flex-direction: column; align-items: flex-start; gap: 0; }
+  .section-heading.has-ornament > .muted { margin-top: -2px; }
+}
+.about .heading-ornament { margin-bottom: 4px; justify-self: start; width: fit-content; }
+
+  </style>
 </head>
 <body>
   <div class="grain"></div>
@@ -209,7 +301,7 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
     </section>
 
     <section class="section" id="writing">
-      <div class="section-heading"><div><h2 data-fa="نوشته‌ها" data-en="Writing">نوشته‌ها</h2></div></div>
+      <div class="section-heading has-ornament"><div class="heading-ornament"><span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20.6 3.4c-6.8.5-11.7 4.3-13 10.7l-.7 3.2 3.1-.9c6.2-1.6 9.9-6.4 10.6-13z"/><path d="M19.8 4.3 4.6 19.5"/><path d="M4 21l1.2-2.9"/><path d="M15.6 8.4l-4.1.4M13.4 11.2l-3.6.2M11.2 13.9l-2.6 0M16.9 10.2l-.8 3.6M14.2 13l-.8 3.1"/></svg></span><h2 data-fa="نوشته‌ها" data-en="Writing">نوشته‌ها</h2></div></div>
       <div class="writing-search-wrap">
         <input
           class="writing-search"
@@ -265,8 +357,8 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
     </section>
 
     <section class="section" id="gallery">
-      <div class="section-heading">
-        <div><h2 data-fa="عکس‌ها" data-en="Photographs">عکس‌ها</h2></div>
+      <div class="section-heading has-ornament">
+        <div class="heading-ornament"><span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="7.7" stroke-dasharray="1.15 1.65"/><circle cx="12" cy="12" r="4.7"/><path d="M9.5 10.4a3 3 0 0 1 2.3-1.5"/><path d="M12 2v1.9"/></svg></span><h2 data-fa="عکس‌ها" data-en="Photographs">عکس‌ها</h2></div>
         <span class="muted" data-fa="چیزهایی که دیده‌ام" data-en="Scenes and moments worth keeping">چیزهایی که دیده‌ام</span>
       </div>
       <a class="gallery-entry" href="{{ '/gallery.html' | relative_url }}">
@@ -276,8 +368,8 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
     </section>
 
     <section class="section" id="audio">
-      <div class="section-heading">
-        <div><h2 data-fa="صوت‌ها و ویدئوها" data-en="Audio">صوت‌ها و ویدئوها</h2></div>
+      <div class="section-heading has-ornament">
+        <div class="heading-ornament"><span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 15.5V12a8 8 0 0 1 16 0v3.5"/><rect x="2.8" y="14.2" width="4.4" height="6.6" rx="1.7"/><rect x="16.8" y="14.2" width="4.4" height="6.6" rx="1.7"/></svg></span><h2 data-fa="صوت‌ها و ویدئوها" data-en="Audio">صوت‌ها و ویدئوها</h2></div>
         <span class="muted" data-fa="صوت‌ها و ویدئوها" data-en="Audio and video files">صوت‌ها و ویدئوها</span>
       </div>
       <div class="audio-list">
@@ -311,7 +403,7 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
 
     <section class="about section" id="about">
       <div class="about-layout">
-        <h2 data-fa="درباره‌ی من" data-en="A little about me">درباره‌ی من</h2>
+        <div class="heading-ornament"><span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="9.6" r="3.3"/><path d="M5.6 18.7c1.4-2.8 3.6-4.2 6.4-4.2s5 1.4 6.4 4.2"/></svg></span><h2 data-fa="درباره‌ی من" data-en="A little about me">درباره‌ی من</h2></div>
         <div class="about-copy">
           <p data-fa="پیاده‌روی، شنا، فلسفه و فیلم از علایق‌ام هستند." data-en="I enjoy walking, swimming, philosophy, and cinema.">پیاده‌روی، شنا، فلسفه و فیلم از علایق‌ام هستند.</p>
           <p class="email-line"><span data-fa="ایمیل:" data-en="Email:">ایمیل:</span> <a href="mailto:hamidsasani1984@gmail.com">hamidsasani1984@gmail.com</a></p>
@@ -448,6 +540,39 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
       languageEmpty.textContent = languageEmpty.getAttribute('data-fa');
       list.appendChild(languageEmpty);
 
+      const PAGE_SIZE = 10;
+      const shown = { fa: PAGE_SIZE, en: PAGE_SIZE };
+
+      const olderBtn = document.createElement('button');
+      olderBtn.type = 'button';
+      olderBtn.className = 'older-posts-btn';
+      olderBtn.hidden = true;
+      olderBtn.setAttribute('data-fa', 'نمایش نوشته‌های قدیمی‌تر');
+      olderBtn.setAttribute('data-en', 'Show older posts');
+      olderBtn.textContent = olderBtn.getAttribute('data-fa');
+      olderBtn.addEventListener('click', function () {
+        const lang = document.documentElement.lang.toLowerCase().startsWith('en') ? 'en' : 'fa';
+        shown[lang] += PAGE_SIZE;
+        updatePosts();
+      });
+      list.appendChild(olderBtn);
+
+      const fewerBtn = document.createElement('button');
+      fewerBtn.type = 'button';
+      fewerBtn.className = 'older-posts-btn older-posts-back';
+      fewerBtn.hidden = true;
+      fewerBtn.setAttribute('data-fa', 'بازگشت به نوشته‌های تازه');
+      fewerBtn.setAttribute('data-en', 'Back to newest posts');
+      fewerBtn.textContent = fewerBtn.getAttribute('data-fa');
+      fewerBtn.addEventListener('click', function () {
+        const lang = document.documentElement.lang.toLowerCase().startsWith('en') ? 'en' : 'fa';
+        shown[lang] = PAGE_SIZE;
+        updatePosts();
+        const top = document.getElementById('writing');
+        if (top) requestAnimationFrame(function () { top.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      });
+      list.appendChild(fewerBtn);
+
       const normalize = (value) => value
         .toLocaleLowerCase()
         .replace(/[ي]/g, 'ی')
@@ -473,7 +598,8 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
           const matchesSearch = !query ||
             (title && normalize(title.textContent).includes(query));
 
-          const visible = belongsToLanguage && matchesSearch;
+          const visible = belongsToLanguage && matchesSearch &&
+            (!!query || languageCount <= shown[currentLanguage]);
           card.hidden = !visible;
 
           if (visible) visibleCount++;
@@ -484,6 +610,16 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
         }
 
         languageEmpty.hidden = !(languageCount === 0 && !query);
+
+        olderBtn.hidden = !(!query && languageCount > shown[currentLanguage]);
+        olderBtn.textContent = isEnglish
+          ? olderBtn.getAttribute('data-en')
+          : olderBtn.getAttribute('data-fa');
+
+        fewerBtn.hidden = !(!query && shown[currentLanguage] > PAGE_SIZE && languageCount > PAGE_SIZE);
+        fewerBtn.textContent = isEnglish
+          ? fewerBtn.getAttribute('data-en')
+          : fewerBtn.getAttribute('data-fa');
         languageEmpty.textContent = isEnglish
           ? languageEmpty.getAttribute('data-en')
           : languageEmpty.getAttribute('data-fa');
@@ -605,6 +741,28 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
     });
   }
 
+  // Look for an id only inside the same post as the link, so a link never
+  // jumps to a footnote or reference of another post (even if ids repeat).
+  function findInPost(link, id) {
+    var box = link.closest('.inline-post-content, .article-content');
+    if (!box) return document.getElementById(id);
+    var all = box.querySelectorAll('[id]');
+    for (var i = 0; i < all.length; i++) { if (all[i].id === id) return all[i]; }
+    return null;
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('sup a[href^="#"], .footnotes a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button) return;
+    var id;
+    try { id = decodeURIComponent(a.getAttribute('href').slice(1)); } catch (err) { return; }
+    var target = id && findInPost(a, id);
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    try { history.replaceState(null, '', '#' + encodeURIComponent(id)); } catch (err) {}
+  });
+
   function applyFootnoteDirections(scope) {
     var root = scope || document;
 
@@ -618,7 +776,7 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
     root.querySelectorAll('sup a[href^="#"]').forEach(function (a) {
       var id;
       try { id = decodeURIComponent(a.getAttribute('href').slice(1)); } catch (e) { return; }
-      var target = id && document.getElementById(id);
+      var target = id && findInPost(a, id);
       if (!target || !target.closest('.footnotes')) return;
       var li = target.closest('li') || target;
       var dir = li.getAttribute('dir');
@@ -639,10 +797,7 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
 
   window.applyFootnoteDirections = applyFootnoteDirections;
 
-  function init() {
-    try { buildInlineFootnotes(); } catch (e) { if (window.console) console.warn('footnotes:', e); }
-    try { applyFootnoteDirections(); } catch (e) { if (window.console) console.warn('footnotes:', e); }
-  }
+  function init() { buildInlineFootnotes(); applyFootnoteDirections(); }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
@@ -652,5 +807,113 @@ html body :is(.article-content, .inline-post-content) :is(sup a[id], .footnotes 
 })();
 
   </script>
+  <script id="heading-ornament-js">
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  var LEAF = 'M0 0C3 -4.2 8.6 -4.2 11.5 0C8.6 4.2 3 4.2 0 0Z';
+
+  function rnd(n) { var x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); }
+  function mk(name, attrs, parent) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function leaf(g, x, y, ang, s, kind) {
+    mk('path', {
+      d: LEAF,
+      'class': 'v-leaf v-leaf-' + kind,
+      transform: 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ') scale(' + s.toFixed(2) + ')'
+    }, g);
+  }
+  function flower(g, x, y, s) {
+    for (var i = 0; i < 4; i++) leaf(g, x, y, i * 90 + 25, s, i % 2 ? 'a' : 'b');
+    mk('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 1.9, 'class': 'v-dot' }, g);
+  }
+
+  function draw(box, idx) {
+    var h2 = box.querySelector('h2');
+    if (!h2) return;
+    var W = box.offsetWidth, H = box.offsetHeight;
+    if (!W || !H) return;
+
+    var old = box.querySelector(':scope > .heading-vine');
+    if (old) old.remove();
+
+    var br = box.getBoundingClientRect(), hr = h2.getBoundingClientRect();
+    var ic = box.querySelector('.heading-icon'), ir = ic ? ic.getBoundingClientRect() : hr;
+    var tx0 = Math.min(hr.left, ir.left) - br.left - 6, tx1 = Math.max(hr.right, ir.right) - br.left + 6;
+    var y0 = H / 2;
+    var band = parseFloat(getComputedStyle(h2).fontSize) * 0.62;
+    var amp = band + 11;
+
+    var svg = mk('svg', { 'class': 'heading-vine', width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true', focusable: 'false' });
+    var g = mk('g', {}, svg);
+
+    var curves = [
+      { a: amp,        lam: 170, ph: 0.6 + idx,       step: 47, kind: 'a' },
+      { a: amp * 0.82, lam: 215, ph: 2.9 + idx * 0.7, step: 55, kind: 'b' }
+    ];
+
+    var x0 = 8, x1 = W - 8;
+    curves.forEach(function (c, ci) {
+      var d = '';
+      for (var x = x0; x <= x1; x += 3) {
+        var y = y0 + c.a * Math.sin(2 * Math.PI * (x - x0) / c.lam + c.ph);
+        d += (x === x0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
+      }
+      mk('path', { d: d, 'class': 'v-line' }, g);
+
+      var side = ci ? -1 : 1, n = 0;
+      for (var px = x0 + 24 + ci * 19; px < x1 - 14; px += c.step) {
+        var py = y0 + c.a * Math.sin(2 * Math.PI * (px - x0) / c.lam + c.ph);
+        var inText = px > tx0 && px < tx1;
+        if (inText && Math.abs(py - y0) < band - 2) continue;
+        var dy = c.a * 2 * Math.PI / c.lam * Math.cos(2 * Math.PI * (px - x0) / c.lam + c.ph);
+        var tang = Math.atan2(dy, 1) * 180 / Math.PI;
+        var s = 0.85 + rnd(px + ci * 31 + idx * 7) * 0.45;
+        var out = py < y0 ? -1 : 1;
+        var ang = tang + (out < 0 ? -1 : 1) * (48 + rnd(px) * 20) * side * (n % 2 ? -1 : 1);
+        leaf(g, px, py, ang, s, ((n + ci) % 2) ? 'a' : 'b');
+        n++;
+      }
+    });
+
+    for (var i = 0; i < 5; i++) {
+      var dx = 26 + rnd(idx * 11 + i) * (W - 52);
+      var dyy = (i % 2 ? 7 : H - 7) + (rnd(idx + i * 5) - 0.5) * 6;
+      mk('circle', { cx: dx.toFixed(1), cy: dyy.toFixed(1), r: 1.7, 'class': 'v-dot' }, g);
+    }
+
+    flower(g, 9, y0, 0.74);
+    flower(g, W - 9, y0, 0.74);
+
+    box.insertBefore(svg, box.firstChild);
+  }
+
+  function init() {
+    var boxes = document.querySelectorAll('.heading-ornament');
+    boxes.forEach(function (box, idx) {
+      var queued = false;
+      function redraw() {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(function () {
+          queued = false;
+          try { draw(box, idx); } catch (e) {}
+        });
+      }
+      redraw();
+      if (window.ResizeObserver) new ResizeObserver(redraw).observe(box.querySelector('h2'));
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
+      window.addEventListener('resize', redraw);
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+  </script>
 </body>
-                                                                                                                     </html>
+          </html>
