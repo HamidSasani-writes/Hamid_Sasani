@@ -554,7 +554,7 @@ html[data-theme="light"] .heading-ornament {
         .toLocaleLowerCase()
         .replace(/[ي]/g, 'ی')
         .replace(/[ك]/g, 'ک')
-        .replace(/[ً-ٰٟـ]/g, '')
+        .replace(/[ً-ٰٟـ]/g, '')
         .trim();
 
       function updatePosts() {
@@ -784,6 +784,46 @@ html[data-theme="light"] .heading-ornament {
 })();
 
   </script>
+  <script id="footnotes-before-comments-js">
+/* Keep footnotes right under the post text, and the comments after them. */
+(function () {
+  function findCommentsTop(box) {
+    var kids = box.children;
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      if (el.classList.contains('footnotes')) continue;
+      var hit = (el.id && /comment/i.test(el.id)) ||
+                (el.className && typeof el.className === 'string' && /comment/i.test(el.className)) ||
+                el.querySelector('[id*="comment" i], [class*="comment" i]');
+      if (hit) return el;
+    }
+    return null;
+  }
+
+  function fix(box) {
+    var wrap = null;
+    for (var i = 0; i < box.children.length; i++) {
+      if (box.children[i].classList.contains('footnotes')) { wrap = box.children[i]; break; }
+    }
+    if (!wrap) return;
+    var comments = findCommentsTop(box);
+    if (!comments) return;
+    if (wrap.compareDocumentPosition(comments) & Node.DOCUMENT_POSITION_PRECEDING) {
+      box.insertBefore(wrap, comments);
+    }
+  }
+
+  function init() {
+    document.querySelectorAll('.inline-post-content, .article-content').forEach(function (box) {
+      fix(box);
+      new MutationObserver(function () { fix(box); }).observe(box, { childList: true });
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 0); });
+  else setTimeout(init, 0);
+})();
+  </script>
   <script id="heading-ornament-js">
 (function () {
   var NS = 'http://www.w3.org/2000/svg';
@@ -893,4 +933,4 @@ html[data-theme="light"] .heading-ornament {
 
   </script>
 </body>
-          </html>
+  </html>
