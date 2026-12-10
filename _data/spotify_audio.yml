@@ -2,8 +2,9 @@
 # یک مورد جدید با همین ساختار اضافه کن.
 # لینک باید از نوع open.spotify.com باشد.
 
-- title: "عنوان دلخواه اینجا"
-  url: "https://open.spotify.com/track/شناسه-محتوا"
+
 
 - title: "Lana Del Rey"
   url: "https://open.spotify.com/track/761QvVHTibYjEi2r6A4g4Q"
+- title: "mary on a cross"
+  url: https://open.spotify.com/track/6xWbpC8KpcItoGd8ZOKJlU?si=7q3VETqxT2Sy3ar-Ho-DqA&utm_source=copy-link
