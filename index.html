@@ -824,6 +824,129 @@ html[data-theme="light"] .heading-ornament {
   else setTimeout(init, 0);
 })();
   </script>
+  <style id="latin-direction-css">
+/* English text inside a Persian post is left-to-right.
+   - a whole English paragraph: left-to-right and aligned to the left
+   - English words inside a Persian paragraph: kept together as one left-to-right piece */
+html body :is(.article-content, .inline-post-content) [data-auto-dir="ltr"] {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate;
+}
+html body :is(.article-content, .inline-post-content) .ltr-run {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+  </style>
+  <script id="latin-direction-js">
+/*
+  English inside Persian posts.
+  1) A paragraph (or list item, quote, heading, table cell) that is mainly English
+     becomes left-to-right and is aligned to the left.
+  2) English words inside a Persian paragraph are wrapped in a small
+     left-to-right piece, so the words and their punctuation stay in order.
+  Only posts that are right-to-left are touched. Footnotes and comments are not changed.
+*/
+(function () {
+  var RTL_LETTER = /[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
+  var LTR_LETTER = /[A-Za-z\u00C0-\u024F]/;
+  var BLOCKS = 'p, li, blockquote, h2, h3, h4, td';
+  var COMMENTS = '[id*="comment" i], [class*="comment" i]';
+  var SKIP_TAGS = { CODE: 1, PRE: 1, SCRIPT: 1, STYLE: 1, TEXTAREA: 1 };
+
+  var L = 'A-Za-z\\u00C0-\\u024F';
+  var WORD = '[' + L + '][' + L + '0-9\'\\u2019\\-]*(?:\\.[' + L + '0-9]+)*';
+  var NEXT = '(?:' + WORD + '|[0-9]+)';
+  var RUN = new RegExp(WORD + '(?:(?:[ \\u00A0]+|[,;:.!?]+[ \\u00A0]+)' + NEXT + ')*', 'g');
+
+  function isMostlyLatin(text) {
+    var latin = 0, rtl = 0, first = null;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      if (RTL_LETTER.test(ch)) { rtl++; if (!first) first = 'rtl'; }
+      else if (LTR_LETTER.test(ch)) { latin++; if (!first) first = 'ltr'; }
+    }
+    return first === 'ltr' && latin > rtl * 2;
+  }
+
+  function inRtlPost(box) { return box.getAttribute('dir') === 'rtl'; }
+
+  function directBlocks(box) {
+    var out = [];
+    box.querySelectorAll(BLOCKS).forEach(function (el) {
+      if (el.closest('.footnotes') || el.closest(COMMENTS)) return;
+      if (el.querySelector(BLOCKS)) return;             // only the innermost block
+      out.push(el);
+    });
+    return out;
+  }
+
+  function fixBlocks(box) {
+    directBlocks(box).forEach(function (el) {
+      if (isMostlyLatin(el.textContent || '')) {
+        el.setAttribute('dir', 'ltr');
+        el.setAttribute('data-auto-dir', 'ltr');
+      }
+    });
+    // quotes and lists made only of English blocks
+    box.querySelectorAll('blockquote, ul, ol').forEach(function (c) {
+      if (c.closest('.footnotes') || c.closest(COMMENTS)) return;
+      var inner = directBlocks(c);
+      if (!inner.length) return;
+      for (var i = 0; i < inner.length; i++) {
+        if (inner[i].getAttribute('data-auto-dir') !== 'ltr') return;
+      }
+      c.setAttribute('dir', 'ltr');
+      c.setAttribute('data-auto-dir', 'ltr');
+    });
+  }
+
+  function wrapRuns(box) {
+    var walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, null);
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+
+    nodes.forEach(function (node) {
+      var p = node.parentNode;
+      if (!p || !node.nodeValue || !LTR_LETTER.test(node.nodeValue)) return;
+      if (SKIP_TAGS[p.nodeName]) return;
+      if (p.closest && (p.closest('.ltr-run') || p.closest(COMMENTS) || p.closest('code, pre'))) return;
+      var holder = p.closest('[dir]');
+      if (!holder || holder.getAttribute('dir') !== 'rtl') return;   // only inside right-to-left text
+
+      var text = node.nodeValue, last = 0, m, frag = document.createDocumentFragment(), found = false;
+      RUN.lastIndex = 0;
+      while ((m = RUN.exec(text))) {
+        found = true;
+        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        var span = document.createElement('span');
+        span.className = 'ltr-run';
+        span.setAttribute('dir', 'ltr');
+        span.textContent = m[0];
+        frag.appendChild(span);
+        last = m.index + m[0].length;
+      }
+      if (!found) return;
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      p.replaceChild(frag, node);
+    });
+  }
+
+  function apply(scope) {
+    (scope || document).querySelectorAll('.inline-post-content, .article-content').forEach(function (box) {
+      if (!inRtlPost(box) || box.getAttribute('data-latin-fixed')) return;
+      box.setAttribute('data-latin-fixed', '1');
+      fixBlocks(box);
+      wrapRuns(box);
+    });
+  }
+
+  window.applyLatinDirection = apply;
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { apply(); });
+  else apply();
+})();
+  </script>
   <script id="heading-ornament-js">
 (function () {
   var NS = 'http://www.w3.org/2000/svg';
@@ -933,4 +1056,4 @@ html[data-theme="light"] .heading-ornament {
 
   </script>
 </body>
-  </html>
+    </html>
