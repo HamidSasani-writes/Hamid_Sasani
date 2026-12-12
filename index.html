@@ -13,6 +13,21 @@
   <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=20261207-footnotes-dir">
   <link rel="stylesheet" href="{{ '/persian-markdown-italic.css' | relative_url }}?v=20261203-italic-5">
   <link rel="stylesheet" href="{{ '/comments.css' | relative_url }}">
+  <style id="bold-italic-fix-css">
+/* ***text*** : bold and italic together (the browser writes it as em + strong) */
+html body :is(.article-content, .inline-post-content) :is(em > strong, strong > em, em > b, b > em, i > strong, strong > i) {
+  font-style: italic !important;
+  font-weight: 700 !important;
+}
+html body :is(.article-content, .inline-post-content) :is(em, i):has(> strong, > b) {
+  font-style: italic !important;
+  font-weight: 700 !important;
+}
+html body :is(.article-content, .inline-post-content) :is(strong, b):has(> em, > i) {
+  font-style: italic !important;
+  font-weight: 700 !important;
+}
+  </style>
 
   <style>
     /* English homepage title: allow the full heading to wrap on narrow screens. */
@@ -614,6 +629,48 @@ html[data-theme="light"] .heading-ornament {
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="{{ '/comments.js' | relative_url }}"></script>
+  <script id="bold-italic-fix-js">
+/* Safety net: if a literal ***text*** is still visible in a post, turn it into bold + italic.
+   Code blocks, footnote lists and comments are not touched. */
+(function () {
+  var TRIPLE = /\*\*\*(?=\S)([^*\n]+?)(?<=\S)\*\*\*/g;
+  var SKIP = { CODE: 1, PRE: 1, SCRIPT: 1, STYLE: 1, TEXTAREA: 1 };
+  var COMMENTS = '[id*="comment" i], [class*="comment" i]';
+
+  function fix(box) {
+    var walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, null);
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function (node) {
+      var p = node.parentNode;
+      if (!p || !node.nodeValue || node.nodeValue.indexOf('***') === -1) return;
+      if (SKIP[p.nodeName]) return;
+      if (p.closest && (p.closest('code, pre') || p.closest(COMMENTS))) return;
+      var text = node.nodeValue, last = 0, m, found = false, frag = document.createDocumentFragment();
+      TRIPLE.lastIndex = 0;
+      while ((m = TRIPLE.exec(text))) {
+        found = true;
+        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        var strong = document.createElement('strong');
+        var em = document.createElement('em');
+        em.textContent = m[1];
+        strong.appendChild(em);
+        frag.appendChild(strong);
+        last = m.index + m[0].length;
+      }
+      if (!found) return;
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      p.replaceChild(frag, node);
+    });
+  }
+
+  function run() {
+    document.querySelectorAll('.inline-post-content, .article-content').forEach(fix);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+})();
+  </script>
   <script id="footnote-direction-js">
 /*
   Footnote direction: every footnote follows its own language.
@@ -1056,4 +1113,4 @@ html body :is(.article-content, .inline-post-content) .ltr-run {
 
   </script>
 </body>
-    </html>
+        </html>
