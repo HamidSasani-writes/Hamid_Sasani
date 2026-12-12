@@ -27,7 +27,7 @@ html[lang="fa"] .article-content i {
   font-style: italic !important;
   font-weight: inherit !important;
   color: inherit !important;
-  text-shadow: none !important;
+  text-shadow: 0 0 0.3em rgba(128, 128, 128, 0.01) !important;
   filter: none !important;
   transform: none !important;
   letter-spacing: inherit !important;
@@ -57,7 +57,7 @@ html[lang="fa"] body :is([id*="comment" i], [class*="comment" i]) :is(em, i) {
   font-style: italic !important;
   font-weight: inherit !important;
   color: inherit !important;
-  text-shadow: none !important;
+  text-shadow: 0 0 0.3em rgba(128, 128, 128, 0.01) !important;
   filter: none !important;
   transform: none !important;
   letter-spacing: inherit !important;
@@ -70,6 +70,12 @@ html[lang="fa"] body :is([id*="comment" i], [class*="comment" i]) :is(em, i) :is
   font-weight: 700 !important;
 }
 
+/* About the nearly invisible shadow on italic text above:
+   Firefox decides how much room a piece of text may paint in from the width
+   of its letters. The tilted letters lean outside that width, so Firefox cut
+   them off at the start and at the end of each line. A shadow makes the
+   painting area bigger on every side. It is so faint that nobody can see it. */
+
 /* Room around italic text.
    The tilted letters lean outside their own box: the top of a tall letter
    (like the alef in "اشتباه") leans to the right, and the tail of a letter
@@ -81,4 +87,4 @@ html[lang="fa"] body :is(.inline-post-content, .article-content, [id*="comment" 
   padding-inline-end: 0.2em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-}
+   }
