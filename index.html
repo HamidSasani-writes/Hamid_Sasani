@@ -619,7 +619,7 @@ html[data-theme="light"] .heading-ornament {
    with the same look as in posts. Comments load later, so the page is watched. */
 (function () {
   var COMMENTS = '[id*="comment" i], [class*="comment" i]';
-  var SKIP = 'textarea, input, select, option, button, script, style, code, pre, .inline-post-content, .article-content';
+  var SKIP = 'textarea, input, select, option, button, script, style, code, pre';
   var STARS = /(\*\*\*|\*\*|\*)(?!\*)(?=\S)([^*\n]+?)(?<=\S)\1(?!\*)/g;
 
   function convert(node) {
