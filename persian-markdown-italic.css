@@ -1,10 +1,10 @@
 /* Italic for Persian text, made from the site's own font (Noto Naskh Arabic).
-   The two files in the fonts folder are Noto Naskh Arabic itself, tilted 20 degrees.
+   The two files in the fonts folder are Noto Naskh Arabic itself, tilted 20 degrees, around mid-height so the letters do not lean far outside their box.
    They are declared under the same family name, so any italic text that uses
    Noto Naskh Arabic picks them up by itself. */
 @font-face {
   font-family: "Noto Naskh Arabic";
-  src: url("./fonts/NotoNaskhArabic-Italic-Slant20.ttf") format("truetype");
+  src: url("./fonts/NotoNaskhArabic-Italic-Slant20c.ttf") format("truetype");
   font-style: italic;
   font-weight: 400;
   font-display: swap;
@@ -13,7 +13,7 @@
 /* ***text*** : bold + italic together */
 @font-face {
   font-family: "Noto Naskh Arabic";
-  src: url("./fonts/NotoNaskhArabic-BoldItalic-Slant20.ttf") format("truetype");
+  src: url("./fonts/NotoNaskhArabic-BoldItalic-Slant20c.ttf") format("truetype");
   font-style: italic;
   font-weight: 700;
   font-display: swap;
@@ -75,5 +75,5 @@ html[lang="fa"] body :is([id*="comment" i], [class*="comment" i]) :is(em, i) :is
    starts with a tall letter (like the alef in "اشتباه") looks stuck to the
    previous word and its top looks cut. This gap gives it room. */
 html[lang="fa"] body :is(.inline-post-content, .article-content, [id*="comment" i], [class*="comment" i]) :is(em, i) {
-  padding-inline-start: 0.15em;
-}
+  padding-inline-start: 0.04em;
+   }
