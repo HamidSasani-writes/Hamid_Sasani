@@ -2,27 +2,21 @@
    The two files in the fonts folder are Noto Naskh Arabic itself, tilted 20 degrees, around mid-height so the letters do not lean far outside their box.
    They are declared under the same family name, so any italic text that uses
    Noto Naskh Arabic picks them up by itself. */
+@font-face {
+  font-family: "Noto Naskh Arabic";
+  src: url("./fonts/NotoNaskhArabic-Italic-Slant20c.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
 
-
-/* Firefox cuts off the ends of the tilted letters of our own italic font
-   (at the start and the end of each line). So Firefox does not get our
-   italic font: it draws its own tilt from the normal font, which it handles
-   correctly. Every other browser uses our 20 degree italic font. */
-@supports not (-moz-appearance: none) {
-  @font-face {
-    font-family: "Noto Naskh Arabic";
-    src: url("./fonts/NotoNaskhArabic-Italic-Slant20c.ttf") format("truetype");
-    font-style: italic;
-    font-weight: 400;
-    font-display: swap;
-  }
-  @font-face {
-    font-family: "Noto Naskh Arabic";
-    src: url("./fonts/NotoNaskhArabic-BoldItalic-Slant20c.ttf") format("truetype");
-    font-style: italic;
-    font-weight: 700;
-    font-display: swap;
-  }
+/* ***text*** : bold + italic together */
+@font-face {
+  font-family: "Noto Naskh Arabic";
+  src: url("./fonts/NotoNaskhArabic-BoldItalic-Slant20c.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
 }
 
 html[lang="fa"] .inline-post-content em,
@@ -33,7 +27,7 @@ html[lang="fa"] .article-content i {
   font-style: italic !important;
   font-weight: inherit !important;
   color: inherit !important;
-  text-shadow: none !important;
+  text-shadow: 0 0 0.3em rgba(128, 128, 128, 0.01) !important;
   filter: none !important;
   transform: none !important;
   letter-spacing: inherit !important;
@@ -63,7 +57,7 @@ html[lang="fa"] body :is([id*="comment" i], [class*="comment" i]) :is(em, i) {
   font-style: italic !important;
   font-weight: inherit !important;
   color: inherit !important;
-  text-shadow: none !important;
+  text-shadow: 0 0 0.3em rgba(128, 128, 128, 0.01) !important;
   filter: none !important;
   transform: none !important;
   letter-spacing: inherit !important;
@@ -76,16 +70,21 @@ html[lang="fa"] body :is([id*="comment" i], [class*="comment" i]) :is(em, i) :is
   font-weight: 700 !important;
 }
 
-@supports not (-moz-appearance: none) {
-  /* Room around italic text, for the browsers that use our own italic font.
-     The tilted letters lean outside their own box: the top of a tall letter
-     (like the alef in "اشتباه") to the right, and the tail of ر, و, ی or ن
-     to the left (ر the most, about 0.2em). "clone" gives every line of a long
-     italic text the same room. */
-  html[lang="fa"] body :is(.inline-post-content, .article-content, [id*="comment" i], [class*="comment" i]) :is(em, i) {
-    padding-inline-start: 0.05em;
-    padding-inline-end: 0.2em;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-  }
+/* About the nearly invisible shadow on italic text above:
+   Firefox decides how much room a piece of text may paint in from the width
+   of its letters. The tilted letters lean outside that width, so Firefox cut
+   them off at the start and at the end of each line. A shadow makes the
+   painting area bigger on every side. It is so faint that nobody can see it. */
+
+/* Room around italic text.
+   The tilted letters lean outside their own box: the top of a tall letter
+   (like the alef in "اشتباه") leans to the right, and the tail of a letter
+   like ر, و, ی or ن leans to the left (the tail of ر the most, about 0.2em). Without room, a browser can cut them off,
+   at the start of italic text (right side) and at the end of each line
+   (left side). "clone" gives every line of a long italic text the same room. */
+html[lang="fa"] body :is(.inline-post-content, .article-content, [id*="comment" i], [class*="comment" i]) :is(em, i) {
+  padding-inline-start: 0.05em;
+  padding-inline-end: 0.2em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
