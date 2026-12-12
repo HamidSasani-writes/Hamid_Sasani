@@ -70,10 +70,15 @@ html[lang="fa"] body :is([id*="comment" i], [class*="comment" i]) :is(em, i) :is
   font-weight: 700 !important;
 }
 
-/* A small gap before italic text.
-   The tilted letters lean into the space before them, so an italic word that
-   starts with a tall letter (like the alef in "اشتباه") looks stuck to the
-   previous word and its top looks cut. This gap gives it room. */
+/* Room around italic text.
+   The tilted letters lean outside their own box: the top of a tall letter
+   (like the alef in "اشتباه") leans to the right, and the tail of a letter
+   like ی or ن leans to the left. Without room, a browser can cut them off,
+   at the start of italic text (right side) and at the end of each line
+   (left side). "clone" gives every line of a long italic text the same room. */
 html[lang="fa"] body :is(.inline-post-content, .article-content, [id*="comment" i], [class*="comment" i]) :is(em, i) {
   padding-inline-start: 0.04em;
-   }
+  padding-inline-end: 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
