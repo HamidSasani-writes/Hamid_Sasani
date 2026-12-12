@@ -1,25 +1,9 @@
-/* Extra slant added on top of the font's own slant. Bigger number = more slanted. */
-html[lang="fa"] { --fa-extra-slant: 10deg; }
-
-/* Same font file, declared as "upright", so the browser tilts it further. */
-@font-face {
-  font-family: "X Persian Slant";
-  src: url("./fonts/X%20Persian%20Italic.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: "X Persian Slant Bold";
-  src: url("./fonts/X%20Persian%20Italic.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
+/* Extra lean: the font file X-Persian-Italic-Slant10.ttf is the original font tilted
+   10 degrees more. To change the amount, use Slant6 (less) or Slant14 (more) here
+   and in the bold-italic part below. */
 @font-face {
   font-family: "X Persian Italic";
-  src: url("./fonts/X%20Persian%20Italic.ttf") format("truetype");
+  src: url("./fonts/X-Persian-Italic-Slant10.ttf") format("truetype");
   font-style: italic;
   font-weight: 100 900;
   font-display: swap;
@@ -29,8 +13,8 @@ html[lang="fa"] .inline-post-content em,
 html[lang="fa"] .inline-post-content i,
 html[lang="fa"] .article-content em,
 html[lang="fa"] .article-content i {
-  font-family: "X Persian Slant", "X Persian Italic", sans-serif !important;
-  font-style: oblique var(--fa-extra-slant, 10deg) !important;
+  font-family: "X Persian Italic", sans-serif !important;
+  font-style: italic !important;
   font-weight: inherit !important;
   color: inherit !important;
   text-shadow: none !important;
@@ -56,7 +40,7 @@ html[lang="fa"] .article-content i a {
    says "regular only", so a bold request gets a synthetic bold. */
 @font-face {
   font-family: "X Persian Italic Bold";
-  src: url("./fonts/X%20Persian%20Italic.ttf") format("truetype");
+  src: url("./fonts/X-Persian-Italic-Slant10.ttf") format("truetype");
   font-style: italic;
   font-weight: 400;
   font-display: swap;
@@ -64,8 +48,8 @@ html[lang="fa"] .article-content i a {
 
 html[lang="fa"] body :is(.inline-post-content, .article-content) :is(strong, b) :is(em, i),
 html[lang="fa"] body :is(.inline-post-content, .article-content) :is(em, i) :is(strong, b) {
-  font-family: "X Persian Slant Bold", "X Persian Italic", sans-serif !important;
-  font-style: oblique var(--fa-extra-slant, 10deg) !important;
+  font-family: "X Persian Italic Bold", "X Persian Italic", sans-serif !important;
+  font-style: italic !important;
   font-weight: 700 !important;
   font-synthesis: weight style !important;
 }
@@ -75,8 +59,8 @@ html[lang="fa"] body :is(.inline-post-content, .article-content) :is(em, i) :is(
    (Footnotes are inside the post, so the rules above already cover them.)
    ========================================================== */
 html[lang="fa"] body :is([id*="comment" i], [class*="comment" i]) :is(em, i) {
-  font-family: "X Persian Slant", "X Persian Italic", sans-serif !important;
-  font-style: oblique var(--fa-extra-slant, 10deg) !important;
+  font-family: "X Persian Italic", sans-serif !important;
+  font-style: italic !important;
   font-weight: inherit !important;
   color: inherit !important;
   text-shadow: none !important;
@@ -87,8 +71,8 @@ html[lang="fa"] body :is([id*="comment" i], [class*="comment" i]) :is(em, i) {
 
 html[lang="fa"] body :is([id*="comment" i], [class*="comment" i]) :is(strong, b) :is(em, i),
 html[lang="fa"] body :is([id*="comment" i], [class*="comment" i]) :is(em, i) :is(strong, b) {
-  font-family: "X Persian Slant Bold", "X Persian Italic", sans-serif !important;
-  font-style: oblique var(--fa-extra-slant, 10deg) !important;
+  font-family: "X Persian Italic Bold", "X Persian Italic", sans-serif !important;
+  font-style: italic !important;
   font-weight: 700 !important;
   font-synthesis: weight style !important;
-}
+  }
