@@ -1,5 +1,11 @@
+
 title: Hamid Sasani
-url: "https://HamidSasani-Writes.github.io"
+
+url: "https://hamidsasani-writes.github.io"
 baseurl: "/Hamid_Sasani"
+
 markdown: kramdown
 permalink: /:year/:month/:day/:title/
+
+plugins:
+  - jekyll-sitemap
