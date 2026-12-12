@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=20261207-footnotes-dir">
-  <link rel="stylesheet" href="{{ '/persian-markdown-italic.css' | relative_url }}?v=20261203-italic-6">
+  <link rel="stylesheet" href="{{ '/persian-markdown-italic.css' | relative_url }}?v=20261203-italic-8">
   <link rel="stylesheet" href="{{ '/comments.css' | relative_url }}">
 
   <style>
@@ -614,6 +614,68 @@ html[data-theme="light"] .heading-ornament {
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="{{ '/comments.js' | relative_url }}"></script>
+  <script id="comment-stars-js">
+/* Comments: *italic*, **bold** and ***bold italic*** typed by visitors are shown
+   with the same look as in posts. Comments load later, so the page is watched. */
+(function () {
+  var COMMENTS = '[id*="comment" i], [class*="comment" i]';
+  var SKIP = 'textarea, input, select, option, button, script, style, code, pre, .inline-post-content, .article-content';
+  var STARS = /(\*\*\*|\*\*|\*)(?!\*)(?=\S)([^*\n]+?)(?<=\S)\1(?!\*)/g;
+
+  function convert(node) {
+    var text = node.nodeValue, last = 0, m, found = false, frag = document.createDocumentFragment();
+    STARS.lastIndex = 0;
+    while ((m = STARS.exec(text))) {
+      found = true;
+      if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var inner = document.createTextNode(m[2]), out;
+      if (m[1] === '***') {
+        out = document.createElement('strong');
+        var em = document.createElement('em');
+        em.appendChild(inner);
+        out.appendChild(em);
+      } else {
+        out = document.createElement(m[1] === '**' ? 'strong' : 'em');
+        out.appendChild(inner);
+      }
+      frag.appendChild(out);
+      last = m.index + m[0].length;
+    }
+    if (!found) return;
+    if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  }
+
+  function scan() {
+    document.querySelectorAll(COMMENTS).forEach(function (box) {
+      var walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, null);
+      var nodes = [], n;
+      while ((n = walker.nextNode())) {
+        if (n.nodeValue && n.nodeValue.indexOf('*') !== -1) nodes.push(n);
+      }
+      nodes.forEach(function (node) {
+        var p = node.parentNode;
+        if (!p || (p.closest && p.closest(SKIP))) return;
+        convert(node);
+      });
+    });
+  }
+
+  var queued = false;
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; scan(); });
+  }
+
+  function start() {
+    scan();
+    new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+  </script>
   <script id="bold-italic-fix-js">
 /* Safety net: if a literal ***text*** is still visible in a post, turn it into bold + italic.
    Code blocks, footnote lists and comments are not touched. */
@@ -1098,4 +1160,4 @@ html body :is(.article-content, .inline-post-content) .ltr-run {
 
   </script>
 </body>
-    </html>
+  </html>
