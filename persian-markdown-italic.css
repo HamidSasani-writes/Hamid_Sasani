@@ -6,7 +6,7 @@
 
 @font-face {
   font-family: "Noto Naskh Arabic";
-  src: url("./fonts/NotoNaskhArabic-Italic-Slant20L.ttf") format("truetype");
+  src: url("./fonts/NotoNaskhArabic-Italic-Slant20E.ttf") format("truetype");
   font-style: italic;
   font-weight: 400;
   font-display: swap;
@@ -15,7 +15,7 @@
 /* ***text*** : bold + italic together */
 @font-face {
   font-family: "Noto Naskh Arabic";
-  src: url("./fonts/NotoNaskhArabic-BoldItalic-Slant20L.ttf") format("truetype");
+  src: url("./fonts/NotoNaskhArabic-BoldItalic-Slant20E.ttf") format("truetype");
   font-style: italic;
   font-weight: 700;
   font-display: swap;
@@ -79,6 +79,8 @@ html[lang="fa"] body :is([id*="comment" i], [class*="comment" i]) :is(em, i) :is
    painting area bigger on every side. It is so faint that nobody can see it. */
 
 /* Room around italic text, for the browsers that use our own italic font.
+   The italic font itself gives the end of every word a little extra room
+   (about 0.07em on average), so word-spacing takes the same amount away again.
    The tilted letters lean outside their own box: the top of a tall letter
    (like the alef in "اشتباه") to the right, and the tail of ر, و, ی or ن
    to the left (ر the most, about 0.2em). "clone" gives every line of a long
@@ -86,6 +88,7 @@ html[lang="fa"] body :is([id*="comment" i], [class*="comment" i]) :is(em, i) :is
 html[lang="fa"] body :is(.inline-post-content, .article-content, [id*="comment" i], [class*="comment" i]) :is(em, i) {
   padding-inline-start: 0.05em;
   padding-inline-end: 0.05em;
+  word-spacing: -0.07em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
