@@ -69,3 +69,11 @@ html[lang="fa"] body :is([id*="comment" i], [class*="comment" i]) :is(em, i) :is
   font-style: italic !important;
   font-weight: 700 !important;
 }
+
+/* A small gap before italic text.
+   The tilted letters lean into the space before them, so an italic word that
+   starts with a tall letter (like the alef in "اشتباه") looks stuck to the
+   previous word and its top looks cut. This gap gives it room. */
+html[lang="fa"] body :is(.inline-post-content, .article-content, [id*="comment" i], [class*="comment" i]) :is(em, i) {
+  padding-inline-start: 0.15em;
+}
