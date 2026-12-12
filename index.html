@@ -11,23 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=20261207-footnotes-dir">
-  <link rel="stylesheet" href="{{ '/persian-markdown-italic.css' | relative_url }}?v=20261203-italic-5">
+  <link rel="stylesheet" href="{{ '/persian-markdown-italic.css' | relative_url }}?v=20261203-italic-6">
   <link rel="stylesheet" href="{{ '/comments.css' | relative_url }}">
-  <style id="bold-italic-fix-css">
-/* ***text*** : bold and italic together (the browser writes it as em + strong) */
-html body :is(.article-content, .inline-post-content) :is(em > strong, strong > em, em > b, b > em, i > strong, strong > i) {
-  font-style: italic !important;
-  font-weight: 700 !important;
-}
-html body :is(.article-content, .inline-post-content) :is(em, i):has(> strong, > b) {
-  font-style: italic !important;
-  font-weight: 700 !important;
-}
-html body :is(.article-content, .inline-post-content) :is(strong, b):has(> em, > i) {
-  font-style: italic !important;
-  font-weight: 700 !important;
-}
-  </style>
 
   <style>
     /* English homepage title: allow the full heading to wrap on narrow screens. */
@@ -1113,4 +1098,4 @@ html body :is(.article-content, .inline-post-content) .ltr-run {
 
   </script>
 </body>
-        </html>
+    </html>
