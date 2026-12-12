@@ -1,9 +1,9 @@
-/* Extra lean: X-Persian-Italic-Slant17.ttf is the original font tilted 17 degrees more.
+/* Extra lean: X-Persian-Italic-Slant15.ttf is the original font tilted 15 degrees more.
    To change the amount, use another file from the fonts folder here and in the
    bold-italic part below: Slant6, Slant10, Slant14 (less) or Slant20, Slant26, Slant32 (more). */
 @font-face {
   font-family: "X Persian Italic";
-  src: url("./fonts/X-Persian-Italic-Slant17.ttf") format("truetype");
+  src: url("./fonts/X-Persian-Italic-Slant15.ttf") format("truetype");
   font-style: italic;
   font-weight: 100 900;
   font-display: swap;
@@ -40,7 +40,7 @@ html[lang="fa"] .article-content i a {
    says "regular only", so a bold request gets a synthetic bold. */
 @font-face {
   font-family: "X Persian Italic Bold";
-  src: url("./fonts/X-Persian-Italic-Slant17.ttf") format("truetype");
+  src: url("./fonts/X-Persian-Italic-Slant15.ttf") format("truetype");
   font-style: italic;
   font-weight: 400;
   font-display: swap;
