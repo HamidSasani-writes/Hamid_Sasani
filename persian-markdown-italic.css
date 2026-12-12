@@ -1,10 +1,10 @@
 /* Italic for Persian text, made from the site's own font (Noto Naskh Arabic).
-   The two files in the fonts folder are Noto Naskh Arabic itself, tilted 10 degrees.
+   The two files in the fonts folder are Noto Naskh Arabic itself, tilted 14 degrees.
    They are declared under the same family name, so any italic text that uses
    Noto Naskh Arabic picks them up by itself. */
 @font-face {
   font-family: "Noto Naskh Arabic";
-  src: url("./fonts/NotoNaskhArabic-Italic-Slant10.ttf") format("truetype");
+  src: url("./fonts/NotoNaskhArabic-Italic-Slant14.ttf") format("truetype");
   font-style: italic;
   font-weight: 400;
   font-display: swap;
@@ -13,7 +13,7 @@
 /* ***text*** : bold + italic together */
 @font-face {
   font-family: "Noto Naskh Arabic";
-  src: url("./fonts/NotoNaskhArabic-BoldItalic-Slant10.ttf") format("truetype");
+  src: url("./fonts/NotoNaskhArabic-BoldItalic-Slant14.ttf") format("truetype");
   font-style: italic;
   font-weight: 700;
   font-display: swap;
