@@ -1,11 +1,21 @@
-/* Extra lean: X-Persian-Italic-Slant8-v2.ttf is the original font tilted 8 degrees more.
-   To change the amount, use another file from the fonts folder here and in the
-   bold-italic part below: Slant6, Slant10, Slant14 (less) or Slant20, Slant26, Slant32 (more). */
+/* Italic for Persian text, made from the site's own font (Noto Naskh Arabic).
+   The two files in the fonts folder are Noto Naskh Arabic itself, tilted 10 degrees.
+   They are declared under the same family name, so any italic text that uses
+   Noto Naskh Arabic picks them up by itself. */
 @font-face {
-  font-family: "X Persian Italic";
-  src: url("./fonts/X-Persian-Italic-Slant8-v2.ttf") format("truetype");
+  font-family: "Noto Naskh Arabic";
+  src: url("./fonts/NotoNaskhArabic-Italic-Slant10.ttf") format("truetype");
   font-style: italic;
-  font-weight: 100 900;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* ***text*** : bold + italic together */
+@font-face {
+  font-family: "Noto Naskh Arabic";
+  src: url("./fonts/NotoNaskhArabic-BoldItalic-Slant10.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 700;
   font-display: swap;
 }
 
@@ -13,7 +23,7 @@ html[lang="fa"] .inline-post-content em,
 html[lang="fa"] .inline-post-content i,
 html[lang="fa"] .article-content em,
 html[lang="fa"] .article-content i {
-  font-family: "X Persian Italic", sans-serif !important;
+  font-family: "Noto Naskh Arabic", serif !important;
   font-style: italic !important;
   font-weight: inherit !important;
   color: inherit !important;
@@ -34,32 +44,16 @@ html[lang="fa"] .article-content i a {
   color: var(--text) !important;
 }
 
-/* ***text*** : bold + italic together.
-   The italic font above is declared for weights 100-900, so the browser never
-   fakes a bold for it. This second declaration points to the same file but
-   says "regular only", so a bold request gets a synthetic bold. */
-@font-face {
-  font-family: "X Persian Italic Bold";
-  src: url("./fonts/X-Persian-Italic-Slant8-v2.ttf") format("truetype");
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-}
-
 html[lang="fa"] body :is(.inline-post-content, .article-content) :is(strong, b) :is(em, i),
 html[lang="fa"] body :is(.inline-post-content, .article-content) :is(em, i) :is(strong, b) {
-  font-family: "X Persian Italic Bold", "X Persian Italic", sans-serif !important;
+  font-family: "Noto Naskh Arabic", serif !important;
   font-style: italic !important;
   font-weight: 700 !important;
-  font-synthesis: weight style !important;
 }
 
-/* ==========================================================
-   Comments: the same italic and bold-italic look as in posts.
-   (Footnotes are inside the post, so the rules above already cover them.)
-   ========================================================== */
+/* Comments: the same italic and bold-italic look as in posts. */
 html[lang="fa"] body :is([id*="comment" i], [class*="comment" i]) :is(em, i) {
-  font-family: "X Persian Italic", sans-serif !important;
+  font-family: "Noto Naskh Arabic", serif !important;
   font-style: italic !important;
   font-weight: inherit !important;
   color: inherit !important;
@@ -71,8 +65,7 @@ html[lang="fa"] body :is([id*="comment" i], [class*="comment" i]) :is(em, i) {
 
 html[lang="fa"] body :is([id*="comment" i], [class*="comment" i]) :is(strong, b) :is(em, i),
 html[lang="fa"] body :is([id*="comment" i], [class*="comment" i]) :is(em, i) :is(strong, b) {
-  font-family: "X Persian Italic Bold", "X Persian Italic", sans-serif !important;
+  font-family: "Noto Naskh Arabic", serif !important;
   font-style: italic !important;
   font-weight: 700 !important;
-  font-synthesis: weight style !important;
 }
