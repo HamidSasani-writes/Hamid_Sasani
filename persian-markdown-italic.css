@@ -103,3 +103,29 @@ html[lang^="en"] body :is(.inline-post-content, .article-content) :is(em, i) {
   font-weight: inherit !important;
   letter-spacing: inherit !important;
 }
+
+/* The long dash (— and –) of Noto Naskh Arabic sits high above the Persian letters.
+   These two tiny fonts (about 1 KB each) hold only those two dashes, lowered, and are
+   used for the dash and nothing else. The settings of each rule match the rule of the
+   same kind above (or the Google one in style.css), so that this one is the one used. */
+@font-face {
+  font-family: "Noto Naskh Arabic";
+  src: url("./fonts/NotoNaskhDash-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 700;
+  unicode-range: U+2013-2014;
+}
+@font-face {
+  font-family: "Noto Naskh Arabic";
+  src: url("./fonts/NotoNaskhDash-Regular.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 400;
+  unicode-range: U+2013-2014;
+}
+@font-face {
+  font-family: "Noto Naskh Arabic";
+  src: url("./fonts/NotoNaskhDash-Bold.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 700;
+  unicode-range: U+2013-2014;
+   }
