@@ -144,3 +144,17 @@ html[data-theme="light"] .writing-search:focus {
 html[data-theme="light"] .gallery-photo {
   background: #e4e0d6;
 }
+
+/* Dark theme: a little less black and a little less white, easier on the eyes for long reading.
+   Want it softer still? Use these numbers instead:  --bg: #18191c;  --panel: #202225;
+   and for the post text  #d4d1ca  (in the rule below). */
+html:not([data-theme="light"]) {
+  --bg: #131416;
+  --panel: #1a1c1f;
+  --muted: #9a9ca0;
+}
+html:not([data-theme="light"]) .inline-post-content,
+html:not([data-theme="light"]) .inline-post-content p:not([style]),
+html:not([data-theme="light"]) .inline-post-content li {
+  color: #dedad3;
+}
