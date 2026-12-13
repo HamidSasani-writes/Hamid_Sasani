@@ -128,4 +128,15 @@ html[lang^="en"] body :is(.inline-post-content, .article-content) :is(em, i) {
   font-style: italic;
   font-weight: 700;
   unicode-range: U+2013-2014;
-   }
+}
+
+/* Pure black background (dark theme only; the light theme is not touched).
+   --bg is the page background; the faint noise layer (.grain) made the black look grey,
+   so it is switched off. --panel is the colour of cards, a very little lighter. */
+html:not([data-theme="light"]) {
+  --bg: #000000;
+  --panel: #0a0a0a;
+}
+html:not([data-theme="light"]) .grain {
+  opacity: 0 !important;
+}
