@@ -1,12 +1,12 @@
 /* Italic for Persian text, made from the site's own font (Noto Naskh Arabic).
-   The two files in the fonts folder are Noto Naskh Arabic itself, tilted 20 degrees to the left, around mid-height so the letters do not lean far outside their box.
+   The two files in the fonts folder are Noto Naskh Arabic itself, tilted 17 degrees to the left (English letters to the right), around mid-height so the letters do not lean far outside their box.
    They are declared under the same family name, so any italic text that uses
    Noto Naskh Arabic picks them up by itself. */
 
 
 @font-face {
   font-family: "Noto Naskh Arabic";
-  src: url("./fonts/NotoNaskhArabic-Italic-LeftSlant20E.ttf") format("truetype");
+  src: url("./fonts/NotoNaskhArabic-Italic-LeftSlant17E.ttf") format("truetype");
   font-style: italic;
   font-weight: 400;
   font-display: swap;
@@ -15,7 +15,7 @@
 /* ***text*** : bold + italic together */
 @font-face {
   font-family: "Noto Naskh Arabic";
-  src: url("./fonts/NotoNaskhArabic-BoldItalic-LeftSlant20E.ttf") format("truetype");
+  src: url("./fonts/NotoNaskhArabic-BoldItalic-LeftSlant17E.ttf") format("truetype");
   font-style: italic;
   font-weight: 700;
   font-display: swap;
@@ -80,7 +80,7 @@ html[lang="fa"] body :is([id*="comment" i], [class*="comment" i]) :is(em, i) :is
 
 /* Room around italic text, for the browsers that use our own italic font.
    The italic font itself gives the end of every word a little extra room
-   (about 0.035em on average), so word-spacing takes the same amount away again.
+   (about 0.017em on average), so word-spacing takes the same amount away again.
    The tilted letters lean outside their own box: the top of a tall letter
    (like the alef in "اشتباه") to the right, and the tail of ر, و, ی or ن
    to the left (ر the most, about 0.2em). "clone" gives every line of a long
@@ -88,7 +88,7 @@ html[lang="fa"] body :is([id*="comment" i], [class*="comment" i]) :is(em, i) :is
 html[lang="fa"] body :is(.inline-post-content, .article-content, [id*="comment" i], [class*="comment" i]) :is(em, i) {
   padding-inline-start: 0.05em;
   padding-inline-end: 0.05em;
-  word-spacing: -0.035em;
+  word-spacing: -0.017em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-}
+   }
