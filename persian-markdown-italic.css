@@ -91,4 +91,15 @@ html[lang="fa"] body :is(.inline-post-content, .article-content, [id*="comment" 
   word-spacing: -0.017em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-   }
+}
+
+/* English posts: italic words use the same font as the rest of the English text.
+   (style.css gives italic text the Persian font in every language, which makes an
+   English italic word look like it comes from a different font. Inter has no italic
+   of its own on this site, so the browser makes the tilt, to the right.) */
+html[lang^="en"] body :is(.inline-post-content, .article-content) :is(em, i) {
+  font-family: "Inter", Arial, sans-serif !important;
+  font-style: italic !important;
+  font-weight: inherit !important;
+  letter-spacing: inherit !important;
+}
