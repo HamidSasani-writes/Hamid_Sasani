@@ -130,13 +130,17 @@ html[lang^="en"] body :is(.inline-post-content, .article-content) :is(em, i) {
   unicode-range: U+2013-2014;
 }
 
-/* Pure black background (dark theme only; the light theme is not touched).
-   --bg is the page background; the faint noise layer (.grain) made the black look grey,
-   so it is switched off. --panel is the colour of cards, a very little lighter. */
-html:not([data-theme="light"]) {
-  --bg: #000000;
-  --panel: #0a0a0a;
+/* Light theme: a softer paper colour instead of an almost white page, so it is easier on the eyes.
+   Want it even softer? Use these three numbers instead:  --bg: #e2ded1;  --panel: #ece9df;  --line: #c9c4b6; */
+html[data-theme="light"] {
+  --bg: #ece9e0;
+  --panel: #f4f2ec;
+  --line: #d2cec2;
 }
-html:not([data-theme="light"]) .grain {
-  opacity: 0 !important;
+html[data-theme="light"] .writing-search,
+html[data-theme="light"] .writing-search:focus {
+  background: var(--panel);
+}
+html[data-theme="light"] .gallery-photo {
+  background: #e4e0d6;
 }
