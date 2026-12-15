@@ -130,31 +130,43 @@ html[lang^="en"] body :is(.inline-post-content, .article-content) :is(em, i) {
   unicode-range: U+2013-2014;
 }
 
-/* Light theme: a softer paper colour instead of an almost white page, so it is easier on the eyes.
-   Want it even softer? Use these three numbers instead:  --bg: #e2ded1;  --panel: #ece9df;  --line: #c9c4b6; */
+/* Light theme. The page keeps the soft cream. The writing area (and the search box) use a light
+   neutral grey, #d6d6d6, and the text in it is pure black. */
 html[data-theme="light"] {
   --bg: #ece9e0;
-  --panel: #f4f2ec;
-  --line: #d2cec2;
+  --panel: #d6d6d6;
+  --line: #bdbdbd;
+}
+html[data-theme="light"] .post-card,
+html[data-theme="light"] .post-card[open] {
+  background: transparent;
 }
 html[data-theme="light"] .writing-search,
 html[data-theme="light"] .writing-search:focus {
   background: var(--panel);
+  color: #000000;
 }
 html[data-theme="light"] .gallery-photo {
   background: #e4e0d6;
 }
+html[data-theme="light"] .inline-post-content,
+html[data-theme="light"] .inline-post-content p,
+html[data-theme="light"] .inline-post-content li,
+html[data-theme="light"] .inline-post-content blockquote,
+html[data-theme="light"] .inline-post-content td,
+html[data-theme="light"] .article-content,
+html[data-theme="light"] .article-content p,
+html[data-theme="light"] .article-content li,
+html[data-theme="light"] .article-content blockquote {
+  color: #000000 !important;
+}
 
-/* Dark theme: a little less black and a little less white, easier on the eyes for long reading.
-   Want it softer still? Use these numbers instead:  --bg: #18191c;  --panel: #202225;
-   and for the post text  #d4d1ca  (in the rule below). */
+/* Dark theme: pure black, as in the first version. The faint noise layer (.grain) made the
+   black look grey, so it is switched off. --panel is the colour of cards, a very little lighter. */
 html:not([data-theme="light"]) {
-  --bg: #131416;
-  --panel: #1a1c1f;
-  --muted: #9a9ca0;
+  --bg: #000000;
+  --panel: #0a0a0a;
 }
-html:not([data-theme="light"]) .inline-post-content,
-html:not([data-theme="light"]) .inline-post-content p:not([style]),
-html:not([data-theme="light"]) .inline-post-content li {
-  color: #dedad3;
-}
+html:not([data-theme="light"]) .grain {
+  opacity: 0 !important;
+     }
