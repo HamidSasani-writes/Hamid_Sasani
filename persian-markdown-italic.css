@@ -172,19 +172,29 @@ html:not([data-theme="light"]) .grain {
 }
 
 /* Home page: the line under the main title ("وب‌سایتِ شخصیِ حمید ساسانی") uses the same font as the
-   main title (Amiri in Persian, DM Sans in English) and its size is 60% of the title's size.
-   The title size in style.css is clamp(22px, 6vw, 34px) on phones and clamp(27px, 4.3vw, 48px) on
-   wide screens (and clamp(1.8rem, 7.2vw, 2.6rem) for English on small phones), so each number
-   below is 0.6 times the matching number of the title. Want another ratio? Multiply those
-   three clamp() lines by it. */
+   main title (Amiri in Persian, DM Sans in English) and sits centered right under it.
+   Persian size: 70% of the title. The title size in style.css is clamp(22px, 6vw, 34px) on phones
+   and clamp(27px, 4.3vw, 48px) on wide screens, so the Persian numbers below are 0.7 times those.
+   English size: 60% of the title on wide screens, and a little smaller on small phones so that
+   the whole line fits under the title. Want another size? Change the clamp() numbers. */
 .hero .hero-label {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  text-align: center;
   font-family: "Amiri", "Vazirmatn", serif;
   font-weight: 400;
-  font-size: clamp(13.2px, 3.6vw, 20.4px);
+  font-size: clamp(15.4px, 4.2vw, 23.8px);
+}
+.hero .hero-label span {
+  display: block;
+  max-width: 100%;
+  text-align: center;
+  text-wrap: balance;
 }
 @media (min-width: 651px) {
   .hero .hero-label {
-    font-size: clamp(16.2px, 2.58vw, 28.8px);
+    font-size: clamp(18.9px, 3.01vw, 33.6px);
   }
 }
 body.en .hero .hero-label,
@@ -195,7 +205,7 @@ html[lang^="en"] .hero .hero-label {
 @media (max-width: 600px) {
   body.en .hero .hero-label,
   html[lang^="en"] .hero .hero-label {
-    font-size: clamp(1.08rem, 4.32vw, 1.56rem);
+    font-size: clamp(12px, 4.1vw, 1.56rem);
   }
 }
 @media (min-width: 651px) {
@@ -203,4 +213,4 @@ html[lang^="en"] .hero .hero-label {
   html[lang^="en"] .hero .hero-label {
     font-size: clamp(16.2px, 2.58vw, 28.8px);
   }
-}
+   }
