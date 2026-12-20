@@ -1,4 +1,4 @@
-
+```css
 /* Italic for Persian text, made from the site's own font (Noto Naskh Arabic).
    The two files in the fonts folder are Noto Naskh Arabic itself, tilted 17 degrees to the left (English letters to the right), around mid-height so the letters do not lean far outside their box.
    They are declared under the same family name, so any italic text that uses
@@ -239,3 +239,24 @@ html[data-theme="light"] .hero {
     radial-gradient(ellipse 80% 55% at 50% 32%, rgba(18, 124, 134, .20), transparent 70%),
     linear-gradient(180deg, #d9e3df 0%, var(--bg) 100%);
 }
+
+/* Home page: each of the three sections (photos, audio and video, about me) gets its own background
+   colour, so the sections are easy to tell apart. The colour fills the whole width of the screen
+   (the text stays in its normal column). Only these three sections change; the writing section does
+   not. To change a colour, change the --sec value of that section. */
+#gallery,
+#audio,
+#about {
+  background: var(--sec);
+  box-shadow: 0 0 0 100vmax var(--sec);
+  clip-path: inset(0 -100vmax);
+}
+/* dark theme */
+html:not([data-theme="light"]) #gallery { --sec: #0a1f24; } /* deep teal */
+html:not([data-theme="light"]) #audio   { --sec: #12152b; } /* deep indigo */
+html:not([data-theme="light"]) #about   { --sec: #1e1710; } /* deep warm brown */
+/* light theme */
+html[data-theme="light"] #gallery { --sec: #d3e2dd; } /* soft sage */
+html[data-theme="light"] #audio   { --sec: #d7daea; } /* soft periwinkle */
+html[data-theme="light"] #about   { --sec: #eadfca; } /* soft sand */
+```
