@@ -292,3 +292,65 @@ html[data-theme="light"] #about   { --sec: #eadfca; } /* soft sand */
     opacity: .85;
   }
 }
+
+/* Home page: the four links under the title ("رفتن به نوشته‌ها" ...) in one neat frame.
+   A centred card with a thin gold border; every link is a full-width row with a fine divider,
+   the text on one side and the arrow in a small gold circle on the other. When you touch or hover
+   a row the circle fills with gold. Nothing about where the links go has changed. */
+.hero-actions {
+  width: min(100%, 460px);
+  margin-inline: auto;
+  gap: 0;
+  padding: 4px 22px;
+  align-items: stretch;
+  border: 1px solid rgba(213, 173, 112, .40);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .035);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+}
+html[data-theme="light"] .hero-actions {
+  border-color: rgba(138, 90, 36, .45);
+  background: rgba(255, 255, 255, .45);
+  box-shadow: 0 10px 28px rgba(90, 70, 30, .10);
+}
+.hero-actions .text-link {
+  width: 100%;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 17px 2px;
+  border-bottom: 1px solid rgba(213, 173, 112, .22);
+  font-size: 15px;
+}
+html[data-theme="light"] .hero-actions .text-link {
+  border-bottom-color: rgba(138, 90, 36, .28);
+}
+.hero-actions .text-link:last-child {
+  border-bottom: 0;
+}
+.hero-actions .text-link span:last-child {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  font-size: 15px;
+  line-height: 1;
+  border: 1px solid rgba(213, 173, 112, .55);
+  border-radius: 50%;
+  transition: background .2s, color .2s, border-color .2s;
+}
+html[data-theme="light"] .hero-actions .text-link span:last-child {
+  border-color: rgba(138, 90, 36, .6);
+}
+.hero-actions .text-link:hover span:last-child,
+.hero-actions .text-link:focus-visible span:last-child {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #111111;
+}
+@media (min-width: 651px) {
+  .hero-actions .text-link {
+    font-size: 16px;
+    padding: 19px 4px;
+  }
+}
