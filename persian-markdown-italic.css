@@ -293,33 +293,37 @@ html[data-theme="light"] #about   { --sec: #eadfca; } /* soft sand */
   }
 }
 
-/* Home page: the four links under the title ("رفتن به نوشته‌ها" ...) in one neat frame.
-   A centred card with a thin gold border; every link is a full-width row with a fine divider,
-   the text on one side and the arrow in a small gold circle on the other. When you touch or hover
-   a row the circle fills with gold. Nothing about where the links go has changed. */
+/* Home page: the four links under the title ("رفتن به نوشته‌ها" ...) in one small neat frame.
+   The frame sits on the starting side (the right side in Persian, the left side in English).
+   A thin gold border; every link is a full-width row with a fine divider, the text on one side and
+   the arrow in a small gold circle on the other. When you touch or hover a row the circle fills with
+   gold. Nothing about where the links go has changed.
+   To make the frame wider or narrower change the 300px (phones) and 340px (wide screens);
+   for bigger or smaller text change the 13px and 14px. */
 .hero-actions {
-  width: min(100%, 460px);
-  margin-inline: auto;
+  width: min(100%, 300px);
+  margin-inline-start: 0;
+  margin-inline-end: auto;
   gap: 0;
-  padding: 4px 22px;
+  padding: 2px 16px;
   align-items: stretch;
   border: 1px solid rgba(213, 173, 112, .40);
-  border-radius: 14px;
+  border-radius: 12px;
   background: rgba(255, 255, 255, .035);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .22);
 }
 html[data-theme="light"] .hero-actions {
   border-color: rgba(138, 90, 36, .45);
   background: rgba(255, 255, 255, .45);
-  box-shadow: 0 10px 28px rgba(90, 70, 30, .10);
+  box-shadow: 0 8px 22px rgba(90, 70, 30, .10);
 }
 .hero-actions .text-link {
   width: 100%;
   justify-content: space-between;
-  gap: 14px;
-  padding: 17px 2px;
+  gap: 12px;
+  padding: 12px 2px;
   border-bottom: 1px solid rgba(213, 173, 112, .22);
-  font-size: 15px;
+  font-size: 13px;
 }
 html[data-theme="light"] .hero-actions .text-link {
   border-bottom-color: rgba(138, 90, 36, .28);
@@ -331,9 +335,9 @@ html[data-theme="light"] .hero-actions .text-link {
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  font-size: 15px;
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
   line-height: 1;
   border: 1px solid rgba(213, 173, 112, .55);
   border-radius: 50%;
@@ -349,8 +353,11 @@ html[data-theme="light"] .hero-actions .text-link span:last-child {
   color: #111111;
 }
 @media (min-width: 651px) {
+  .hero-actions {
+    width: min(100%, 340px);
+  }
   .hero-actions .text-link {
-    font-size: 16px;
-    padding: 19px 4px;
+    font-size: 14px;
+    padding: 13px 4px;
   }
 }
