@@ -98,7 +98,7 @@ html[lang="fa"] body :is(.inline-post-content, .article-content, [id*="comment" 
    English italic word look like it comes from a different font. Inter has no italic
    of its own on this site, so the browser makes the tilt, to the right.) */
 html[lang^="en"] body :is(.inline-post-content, .article-content) :is(em, i) {
-  font-family: "Inter", Arial, sans-serif !important;
+  font-family: "EN Punct", "Inter", Arial, sans-serif !important;
   font-style: italic !important;
   font-weight: inherit !important;
   letter-spacing: inherit !important;
@@ -199,7 +199,7 @@ html:not([data-theme="light"]) .grain {
 }
 body.en .hero .hero-label,
 html[lang^="en"] .hero .hero-label {
-  font-family: "DM Sans", "Vazirmatn", sans-serif;
+  font-family: "EN Punct", "DM Sans", "Vazirmatn", sans-serif;
   font-size: clamp(13.2px, 3.6vw, 20.4px);
 }
 @media (max-width: 600px) {
@@ -360,4 +360,47 @@ html[data-theme="light"] .hero-actions .text-link span:last-child {
     font-size: 14px;
     padding: 13px 4px;
   }
+}
+
+/* ===== English text: nicer curly quotes, comma and semicolon =====
+   Two tiny fonts (about 1 KB each, made from the free STIX font) hold only these six marks:
+   the curly quotes  ‘ ’ “ ”  and the comma and semicolon, each a little larger than in the
+   normal font so that they look the right size next to it. In English text the browser takes
+   these six marks from them and everything else from the normal font (DM Sans, or Inter in posts).
+   Persian text is not touched. This replaces the .q span: nothing has to be added in the posts.
+   To change the size of the marks, the font would be rebuilt; ask for it. */
+@font-face {
+  font-family: "EN Punct";
+  src: url("./fonts/EN-Punct-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 599;
+}
+@font-face {
+  font-family: "EN Punct";
+  src: url("./fonts/EN-Punct-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600 700;
+}
+html[lang^="en"] body,
+body.en {
+  font-family: "EN Punct", "DM Sans", "Vazirmatn", sans-serif;
+}
+html[lang^="en"] .hero h1,
+body.en .hero h1 {
+  font-family: "EN Punct", "DM Sans", "Vazirmatn", sans-serif;
+}
+/* English posts: the reading text (Inter), and the words that style.css gives the Persian font
+   (bold words and headings), so that all of the English text has the same font. */
+html[lang^="en"] body .inline-post-content[dir="ltr"],
+html[lang^="en"] body .inline-post-content[dir="ltr"] p,
+html[lang^="en"] body .inline-post-content[dir="ltr"] li,
+html[lang^="en"] body .inline-post-content[dir="ltr"] blockquote,
+html[lang^="en"] body .inline-post-content[dir="ltr"] td,
+html[lang^="en"] body .inline-post-content[dir="ltr"] strong,
+html[lang^="en"] body .inline-post-content[dir="ltr"] b,
+html[lang^="en"] body .inline-post-content[dir="ltr"] h1,
+html[lang^="en"] body .inline-post-content[dir="ltr"] h2,
+html[lang^="en"] body .inline-post-content[dir="ltr"] h3,
+html[lang^="en"] body .inline-post-content[dir="ltr"] h4 {
+  font-family: "EN Punct", "Inter", Arial, sans-serif !important;
 }
