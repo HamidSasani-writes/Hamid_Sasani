@@ -361,3 +361,34 @@ html[data-theme="light"] .hero-actions .text-link span:last-child {
     padding: 13px 4px;
   }
 }
+.inline-post-content hr,
+.article-content hr {
+  position: relative;
+  height: 28px;
+  margin: 2.2em 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+.inline-post-content hr::before,
+.article-content hr::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120px;
+  height: 1px;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(90deg, transparent, var(--accent) 30%, transparent 44%, transparent 56%, var(--accent) 70%, transparent);
+}
+.inline-post-content hr::after,
+.article-content hr::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: var(--accent);
+}
