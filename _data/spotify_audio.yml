@@ -1,7 +1,8 @@
 # برای افزودن موسیقی، آلبوم، پادکست یا پلی‌لیست اسپاتیفای،
 # یک مورد جدید با همین ساختار اضافه کن.
 # لینک باید از نوع open.spotify.com باشد.
-
+- title: "Tchaikovsky"
+  url: https://open.spotify.com/track/1TQ2UYCN7nhfj3cfcFC76V?si=82EJrSz5SBSPVjNh4foKXA&utm_source=copy-link
 - title: "Bach"
   url: https://open.spotify.com/track/3Ipltg4CnS9mWTuryrMe3n?si=ulpHNxXcRR2rBRiqVIuYLA&utm_source=copy-link
 - title: "Bach"
