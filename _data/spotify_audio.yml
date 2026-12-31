@@ -2,8 +2,10 @@
 # یک مورد جدید با همین ساختار اضافه کن.
 # لینک باید از نوع open.spotify.com باشد.
 
-
-
+- title: "Bach"
+  url: https://open.spotify.com/track/3Ipltg4CnS9mWTuryrMe3n?si=ulpHNxXcRR2rBRiqVIuYLA&utm_source=copy-link
+- title: "Bach"
+  url: https://open.spotify.com/track/7r8gP4eqFObYfEA5BWfZKb?si=S9PsW9N5RguXANf66QUbUg&utm_source=copy-link
 - title: "Lana Del Rey"
   url: "https://open.spotify.com/track/761QvVHTibYjEi2r6A4g4Q"
 - title: "Mary on a cross"
@@ -24,8 +26,6 @@
   url: https://open.spotify.com/track/7nHvS6UUhz2gJhj8TIROLX?si=8FfKYFpfQoiRm7urta5YzA&utm_source=copy-link
 - title: "Mosseri"
   url: https://open.spotify.com/track/2nltARCkZyrzjQANViDpuX?si=ncEDOE5CRPuQcpyZysKzRQ&utm_source=copy-link
-- title: "Bach"
-  url: https://open.spotify.com/track/7r8gP4eqFObYfEA5BWfZKb?si=S9PsW9N5RguXANf66QUbUg&utm_source=copy-link
 - title: "Newman"
   url: https://open.spotify.com/track/0ahHYr4FL6eJz8ttz1T8PB?si=4AwH09mzSbadu0gL2OZiiQ&utm_source=copy-link
 - title: "Tiersen"
@@ -56,8 +56,6 @@
   url: https://open.spotify.com/track/7EGwDTzGMHVi4v8ZW7wlm5?si=1JWMM_PjRXezsqikQE1NnQ&utm_source=copy-link
 - title: "Bach"
   url: https://open.spotify.com/track/3r0P4RzeU4rnXr199vTSGv?si=j-D0nXoYRJmicnXawXypdQ&utm_source=copy-link
-- title: "Bach"
-  url: https://open.spotify.com/track/3Ipltg4CnS9mWTuryrMe3n?si=ulpHNxXcRR2rBRiqVIuYLA&utm_source=copy-link 
 - title: "Bach BWV 639 "
   url: https://open.spotify.com/track/2X2kviHQUtSDG5WlXhzXjd?si=cand8SgnR0GZ5jubugvkQQ&utm_source=copy-link
 - title: "Euvino"
