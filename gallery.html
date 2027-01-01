@@ -350,11 +350,30 @@ permalink: /gallery.html
       updateLanguage();
     });
 
-    // Collect photos in alphabetical path order
+        // Collect photos, newest first. The date is read from the file name
+    // (2026-12-27, 20261227, 2026_12_27 ...). Files with no date come last.
     const photoSource = Array.from(document.querySelectorAll(".source-photo"))
       .map(function (item) { return item.dataset.full; });
 
-    // Every ten photos become one album
+    function photoDateKey(path) {
+      let name = path.split("/").pop();
+      try { name = decodeURIComponent(name); } catch (e) {}
+      const full = name.match(/(?:^|\D)(20[0-3]\d)[-_.]?(0[1-9]|1[0-2])[-_.]?(0[1-9]|[12]\d|3[01])(?:[-_. T]?([01]\d|2[0-3])[-_.]?([0-5]\d)[-_.]?([0-5]\d))?(?:\D|$)/);
+      if (full) {
+        return Number(full[1] + full[2] + full[3] + (full[4] || "00") + (full[5] || "00") + (full[6] || "00"));
+      }
+      const month = name.match(/(?:^|\D)(20[0-3]\d)[-_.](0[1-9]|1[0-2])(?:\D|$)/);
+      if (month) return Number(month[1] + month[2] + "00000000");
+      const year = name.match(/(?:^|\D)(20[0-3]\d)(?:\D|$)/);
+      return year ? Number(year[1] + "0000000000") : 0;
+    }
+
+    photoSource.sort(function (a, b) {
+      const diff = photoDateKey(b) - photoDateKey(a);
+      if (diff !== 0) return diff;
+      return a < b ? 1 : (a > b ? -1 : 0);
+    });
+    Every ten photos become one album
     const ALBUM_SIZE = 10;
     const albums = [];
 
