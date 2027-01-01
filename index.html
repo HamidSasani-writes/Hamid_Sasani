@@ -627,6 +627,129 @@ html[data-theme="light"] .heading-ornament {
     })();
   </script>
 
+  <script id="post-link-js">
+  /* Links to one post.
+     1) Every post gets a small button that copies a link to that post.
+     2) Opening that link shows the normal home page with that post already open and in view.
+     The link looks like  https://.../Hamid_Sasani/?post=the-post-slug  */
+  (function () {
+    var list = document.getElementById('writingList');
+    if (!list) return;
+    var cards = Array.prototype.slice.call(list.querySelectorAll('.post-card'));
+    if (!cards.length) return;
+
+    function pageLang() {
+      return document.documentElement.lang.toLowerCase().indexOf('en') === 0 ? 'en' : 'fa';
+    }
+    function cardLang(card) {
+      return (card.getAttribute('data-post-lang') || 'fa').toLowerCase().indexOf('en') === 0 ? 'en' : 'fa';
+    }
+    function linkFor(card) {
+      var u = new URL(window.location.href);
+      u.hash = '';
+      u.search = '';
+      u.searchParams.set('post', card.getAttribute('data-post-slug'));
+      return u.toString();
+    }
+
+    /* ---- the share button ---- */
+    var style = document.createElement('style');
+    style.textContent =
+      '.post-share{display:flex;margin:2px 0 6px}' +
+      '.post-share-btn{font:inherit;font-size:13px;color:var(--accent);background:none;border:0;' +
+      'padding:8px 0;cursor:pointer;opacity:.92}' +
+      '.post-share-btn:hover,.post-share-btn:focus-visible{text-decoration:underline;opacity:1}';
+    document.head.appendChild(style);
+
+    var TEXT = {
+      fa: { share: 'کپی لینک این نوشته', done: 'لینک کپی شد ✓' },
+      en: { share: 'Copy link to this post', done: 'Link copied ✓' }
+    };
+
+    function copyText(text, done) {
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    var buttons = [];
+    cards.forEach(function (card) {
+      var summary = card.querySelector('summary');
+      if (!summary) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'post-share';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'post-share-btn';
+      btn.textContent = TEXT[pageLang()].share;
+      btn.addEventListener('click', function () {
+        copyText(linkFor(card), function () {
+          btn.textContent = TEXT[pageLang()].done;
+          setTimeout(function () { btn.textContent = TEXT[pageLang()].share; }, 2200);
+        });
+      });
+      wrap.appendChild(btn);
+      summary.parentNode.insertBefore(wrap, summary.nextSibling);
+      buttons.push(btn);
+    });
+    new MutationObserver(function () {
+      buttons.forEach(function (b) { b.textContent = TEXT[pageLang()].share; });
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+    /* ---- opening a post from a link ---- */
+    function openFromLink() {
+      var slug = null;
+      try { slug = new URL(window.location.href).searchParams.get('post'); } catch (e) {}
+      if (!slug) return;
+      var card = cards.filter(function (c) { return c.getAttribute('data-post-slug') === slug; })[0];
+      if (!card) return;
+
+      var want = cardLang(card);
+      if (pageLang() !== want) {
+        var sw = document.getElementById('langSwitch');
+        if (sw) sw.click();
+        if (pageLang() !== want) document.documentElement.setAttribute('lang', want);
+      }
+
+      var tries = 0;
+      function reveal() {
+        setTimeout(function () {
+          var older = list.querySelector('.older-posts-btn:not(.older-posts-back)');
+          if (card.hidden && older && !older.hidden && tries++ < 60) {
+            older.click();
+            reveal();
+            return;
+          }
+          card.hidden = false;
+          card.open = true;
+          var bar = document.querySelector('.topbar');
+          card.style.scrollMarginTop = ((bar ? bar.offsetHeight : 0) + 12) + 'px';
+          card.scrollIntoView({ block: 'start' });
+          setTimeout(function () { card.scrollIntoView({ block: 'start' }); }, 700);
+        }, 0);
+      }
+      reveal();
+    }
+
+    if (document.readyState === 'complete') openFromLink();
+    else window.addEventListener('load', openFromLink);
+  })();
+  </script>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="{{ '/comments.js' | relative_url }}"></script>
   <script id="comment-stars-js">
