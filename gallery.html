@@ -350,7 +350,7 @@ permalink: /gallery.html
       updateLanguage();
     });
 
-        // Collect photos, newest first. The date is read from the file name
+    // Collect photos, newest first. The date is read from the file name
     // (2026-12-27, 20261227, 2026_12_27 ...). Files with no date come last.
     const photoSource = Array.from(document.querySelectorAll(".source-photo"))
       .map(function (item) { return item.dataset.full; });
@@ -373,8 +373,8 @@ permalink: /gallery.html
       if (diff !== 0) return diff;
       return a < b ? 1 : (a > b ? -1 : 0);
     });
-   
-    Every ten photos become one album
+
+    // Every ten photos become one album
     const ALBUM_SIZE = 10;
     const albums = [];
 
